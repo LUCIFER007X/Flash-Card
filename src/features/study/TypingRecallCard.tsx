@@ -161,7 +161,7 @@ export function TypingRecallCard({
 
   return (
     <div
-      className={`w-full rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-front)] p-5 sm:p-7 ${
+      className={`surface-card w-full rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-front)] p-5 sm:p-7 ${
         isShaking ? 'animate-typing-shake' : ''
       }`}
     >

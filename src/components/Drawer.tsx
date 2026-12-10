@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { IconX } from './Icons';
 
@@ -10,6 +10,8 @@ export interface DrawerProps {
   widthClassName?: string;
   children: ReactNode;
 }
+
+const EXIT_DURATION_MS = 185;
 
 export function Drawer({
   open,
@@ -25,9 +27,21 @@ export function Drawer({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
 
+  // Track rendered presence so closing plays the 180ms ease-in exit animation cleanly
+  const [rendered, setRendered] = useState(open);
+
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
+
+  useEffect(() => {
+    if (open) {
+      const frame = window.requestAnimationFrame(() => setRendered(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
+    const timer = window.setTimeout(() => setRendered(false), EXIT_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [open]);
 
   useEffect(() => {
     if (!open) {
@@ -41,8 +55,10 @@ export function Drawer({
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    const focusTarget = closeButtonRef.current ?? panelRef.current;
-    focusTarget?.focus();
+    const focusTimer = window.setTimeout(() => {
+      const focusTarget = closeButtonRef.current ?? panelRef.current;
+      focusTarget?.focus();
+    }, 10);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -54,20 +70,25 @@ export function Drawer({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
       previousActive?.focus();
     };
   }, [open]);
 
-  if (!open || typeof document === 'undefined') {
+  if ((!open && !rendered) || typeof document === 'undefined') {
     return null;
   }
+
+  const isExiting = !open && rendered;
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className="fixed inset-0 bg-black/40 transition-opacity duration-150 motion-reduce:transition-none"
+        className={`fixed inset-0 bg-black/45 backdrop-blur-[3px] ${
+          isExiting ? 'drawer-backdrop-exit' : 'drawer-backdrop-enter'
+        }`}
         aria-hidden="true"
         onClick={onClose}
       />
@@ -79,13 +100,16 @@ export function Drawer({
         aria-labelledby={titleId}
         aria-describedby={subtitle ? subtitleId : undefined}
         tabIndex={-1}
-        className={`relative z-10 flex h-full flex-col bg-[var(--bg-surface)] text-[var(--ink-primary)] border-l border-[var(--border-hairline)] ${widthClassName}`.trim()}
+        className={`relative z-10 flex h-full flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] ${
+          isExiting ? 'drawer-panel-exit' : 'drawer-panel-enter'
+        } ${widthClassName}`.trim()}
+        style={{ boxShadow: '-12px 0 36px rgba(0, 0, 0, 0.16)' }}
       >
         <header className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
           <div className="min-w-0 flex-1">
             <h2
               id={titleId}
-              className="truncate text-base font-semibold text-[var(--ink-primary)]"
+              className="truncate text-base font-semibold tracking-tight text-[var(--ink-primary)]"
             >
               {title}
             </h2>
@@ -104,13 +128,13 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่าง"
-            className="tactile-press inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] cursor-pointer"
+            className="tactile-press inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
           >
             <IconX size={16} />
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
           {children}
         </div>
       </div>

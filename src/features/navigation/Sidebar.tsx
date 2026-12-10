@@ -1,6 +1,5 @@
 import type { Language, ThemeName } from '../../domain/types';
 import {
-  IconChevronDown,
   IconChevronRight,
   IconDatabase,
   IconLayers,
@@ -110,95 +109,101 @@ export function Sidebar({
                     </span>
                   ) : null}
 
-                  <span className="shrink-0 text-[var(--ink-hint)]">
-                    {isSelectedLang ? (
-                      <IconChevronDown size={15} />
-                    ) : (
-                      <IconChevronRight size={15} />
-                    )}
+                  <span
+                    className={`shrink-0 text-[var(--ink-hint)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      isSelectedLang ? 'rotate-90 text-[var(--ink-primary)]' : ''
+                    }`}
+                  >
+                    <IconChevronRight size={15} />
                   </span>
                 </button>
 
-                {isSelectedLang ? (
-                  <ul className="mt-1 ml-3.5 space-y-1 border-l border-[var(--border-hairline)] pl-2.5">
-                    {summaries.length === 0 ? (
-                      <li className="px-2 py-1.5 text-xs text-[var(--ink-hint)]">
-                        ยังไม่มีระดับภาษา
-                      </li>
-                    ) : (
-                      summaries.map((summary) => {
-                        const isSelectedLevel =
-                          summary.level.id === selectedLevelId;
-                        const masteryPct =
-                          summary.totalCards > 0
-                            ? Math.round(
-                                (summary.masteredCards / summary.totalCards) *
-                                  100,
-                              )
-                            : 0;
-                        const isComplete =
-                          summary.totalCards > 0 &&
-                          summary.masteredCards >= summary.totalCards;
+                <div className="accordion-grid" data-open={isSelectedLang}>
+                  <div className="accordion-inner">
+                    <ul
+                      aria-hidden={!isSelectedLang}
+                      className="mt-1 ml-3.5 space-y-1 border-l border-[var(--border-hairline)] pl-2.5 pb-1"
+                    >
+                      {summaries.length === 0 ? (
+                        <li className="px-2 py-1.5 text-xs text-[var(--ink-hint)]">
+                          ยังไม่มีระดับภาษา
+                        </li>
+                      ) : (
+                        summaries.map((summary) => {
+                          const isSelectedLevel =
+                            summary.level.id === selectedLevelId;
+                          const masteryPct =
+                            summary.totalCards > 0
+                              ? Math.round(
+                                  (summary.masteredCards / summary.totalCards) *
+                                    100,
+                                )
+                              : 0;
+                          const isComplete =
+                            summary.totalCards > 0 &&
+                            summary.masteredCards >= summary.totalCards;
 
-                        return (
-                          <li key={summary.level.id}>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                onSelectLevel(language.id, summary.level.id)
-                              }
-                              aria-current={
-                                isSelectedLevel ? 'page' : undefined
-                              }
-                              className={`tactile-press relative flex w-full cursor-pointer flex-col gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-2 text-left transition-colors ${
-                                isSelectedLevel
-                                  ? 'border-[var(--border-strong)] bg-[var(--bg-active)] text-[var(--ink-primary)]'
-                                  : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
-                              }`}
-                            >
-                              {isSelectedLevel ? (
-                                <span
-                                  aria-hidden="true"
-                                  className="absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-r bg-[var(--accent-primary)]"
-                                />
-                              ) : null}
+                          return (
+                            <li key={summary.level.id}>
+                              <button
+                                type="button"
+                                tabIndex={isSelectedLang ? 0 : -1}
+                                onClick={() =>
+                                  onSelectLevel(language.id, summary.level.id)
+                                }
+                                aria-current={
+                                  isSelectedLevel ? 'page' : undefined
+                                }
+                                className={`tactile-press relative flex w-full cursor-pointer flex-col gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-2 text-left transition-colors ${
+                                  isSelectedLevel
+                                    ? 'border-[var(--border-strong)] bg-[var(--bg-active)] text-[var(--ink-primary)]'
+                                    : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
+                                }`}
+                              >
+                                {isSelectedLevel ? (
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute top-1.5 bottom-1.5 left-0 w-0.5 rounded-r bg-[var(--accent-primary)]"
+                                  />
+                                ) : null}
 
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="truncate text-xs font-semibold leading-tight">
-                                  {summary.level.label}
-                                </span>
-                                <span
-                                  className={`tabular-nums shrink-0 text-xs leading-tight ${
-                                    summary.dueCards > 0
-                                      ? 'font-medium text-[var(--ink-primary)]'
-                                      : 'text-[var(--ink-hint)]'
-                                  }`}
-                                >
-                                  {summary.dueCards > 0
-                                    ? `${summary.dueCards} due`
-                                    : '0 due'}
-                                </span>
-                              </div>
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="truncate text-xs font-semibold leading-tight">
+                                    {summary.level.label}
+                                  </span>
+                                  <span
+                                    className={`tabular-nums shrink-0 text-xs leading-tight ${
+                                      summary.dueCards > 0
+                                        ? 'font-medium text-[var(--ink-primary)]'
+                                        : 'text-[var(--ink-hint)]'
+                                    }`}
+                                  >
+                                    {summary.dueCards > 0
+                                      ? `${summary.dueCards} due`
+                                      : '0 due'}
+                                  </span>
+                                </div>
 
-                              <div className="flex items-center gap-2">
-                                <ProgressBar
-                                  value={masteryPct}
-                                  size="hairline"
-                                  tone={isComplete ? 'good' : 'accent'}
-                                  label={`ความชำนาญ ${summary.level.label} ${masteryPct}%`}
-                                  className="flex-1"
-                                />
-                                <span className="tabular-nums shrink-0 text-xs leading-none text-[var(--ink-hint)]">
-                                  {summary.masteredCards}/{summary.totalCards}
-                                </span>
-                              </div>
-                            </button>
-                          </li>
-                        );
-                      })
-                    )}
-                  </ul>
-                ) : null}
+                                <div className="flex items-center gap-2">
+                                  <ProgressBar
+                                    value={masteryPct}
+                                    size="hairline"
+                                    tone={isComplete ? 'good' : 'accent'}
+                                    label={`ความชำนาญ ${summary.level.label} ${masteryPct}%`}
+                                    className="flex-1"
+                                  />
+                                  <span className="tabular-nums shrink-0 text-xs leading-none text-[var(--ink-hint)]">
+                                    {summary.masteredCards}/{summary.totalCards}
+                                  </span>
+                                </div>
+                              </button>
+                            </li>
+                          );
+                        })
+                      )}
+                    </ul>
+                  </div>
+                </div>
               </li>
             );
           })}

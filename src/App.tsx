@@ -217,6 +217,34 @@ export function App() {
     dayPackId?: string;
   }>({ open: false });
 
+  // Mount lazy drawers on first open and keep mounted so 180ms close animations finish cleanly
+  const [loadedDrawers, setLoadedDrawers] = useState({
+    settings: false,
+    backup: false,
+    bulkImport: false,
+    quickAdd: false,
+  });
+
+  const openSettingsDrawer = useCallback(() => {
+    setLoadedDrawers((prev) => (prev.settings ? prev : { ...prev, settings: true }));
+    setSettingsOpen(true);
+  }, []);
+
+  const openBackupDrawer = useCallback(() => {
+    setLoadedDrawers((prev) => (prev.backup ? prev : { ...prev, backup: true }));
+    setBackupOpen(true);
+  }, []);
+
+  const openBulkImportDrawer = useCallback(() => {
+    setLoadedDrawers((prev) => (prev.bulkImport ? prev : { ...prev, bulkImport: true }));
+    setBulkImportOpen(true);
+  }, []);
+
+  const openQuickAddDrawer = useCallback((dayPackId?: string) => {
+    setLoadedDrawers((prev) => (prev.quickAdd ? prev : { ...prev, quickAdd: true }));
+    setQuickAddState({ open: true, dayPackId });
+  }, []);
+
   const { theme, setTheme } = useTheme('kanso-light');
 
   const refreshData = useCallback(
@@ -559,8 +587,8 @@ export function App() {
         selectedLevelId={selectedLevel.id}
         onSelectLanguage={handleSelectLanguage}
         onSelectLevel={handleSelectLevel}
-        onOpenBackup={() => setBackupOpen(true)}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenBackup={openBackupDrawer}
+        onOpenSettings={openSettingsDrawer}
         needsBackupReminder={needsBackupReminder}
         theme={theme}
         onToggleTheme={handleToggleTheme}
@@ -575,7 +603,7 @@ export function App() {
         onSelectLanguage={handleSelectLanguage}
         onSelectLevel={(levelId) => handleSelectLevel(selectedLanguage.id, levelId)}
         onOpenMenu={() => setMobileMenuOpen(true)}
-        onOpenSettings={() => setSettingsOpen(true)}
+        onOpenSettings={openSettingsDrawer}
         theme={theme}
         onToggleTheme={handleToggleTheme}
       />
@@ -636,7 +664,7 @@ export function App() {
                     aria-current={isActive ? 'page' : undefined}
                     className={`tactile-press inline-flex cursor-pointer items-center justify-center gap-1 rounded-[var(--radius-sm)] px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:gap-1.5 sm:px-3 ${
                       isActive
-                        ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-hairline)]'
+                        ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-hairline)] shadow-[var(--surface-shadow)]'
                         : 'border border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
@@ -715,90 +743,88 @@ export function App() {
           )}
 
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-5 md:px-8 md:py-7">
-          {activeTab === 'study' && (
-            <StudyWorkspace
-              language={selectedLanguage}
-              level={selectedLevel}
-              dayPacks={currentLevelDayPacks}
-              levelCards={currentLevelCards}
-              latestRatings={currentLevelRatings}
-              settings={settings}
-              sessionSource={sessionSource}
-              onClearDaySession={() => setSessionSource({ type: 'daily' })}
-              onSelectDayPacksView={() => setActiveTab('days')}
-              onSelectNextLevel={
-                nextLevel
-                  ? () => handleSelectLevel(selectedLanguage.id, nextLevel.id)
-                  : undefined
-              }
-              onDataMutated={refreshData}
-              onUpdateSettings={handleUpdateSettings}
-            />
-          )}
-
-          {activeTab === 'days' && (
-            <Suspense
-              fallback={
-                <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
-                  กำลังโหลดชุดคำศัพท์รายวัน...
-                </div>
-              }
-            >
-              <DayPackGrid
+          <div key={`${activeTab}-${selectedLevel.id}`} className="view-enter">
+            {activeTab === 'study' && (
+              <StudyWorkspace
+                language={selectedLanguage}
                 level={selectedLevel}
                 dayPacks={currentLevelDayPacks}
                 levelCards={currentLevelCards}
                 latestRatings={currentLevelRatings}
-                onDrillDay={handleDrillDay}
-                onOpenQuickAdd={(dayPackId) =>
-                  setQuickAddState({ open: true, dayPackId })
+                settings={settings}
+                sessionSource={sessionSource}
+                onClearDaySession={() => setSessionSource({ type: 'daily' })}
+                onSelectDayPacksView={() => setActiveTab('days')}
+                onSelectNextLevel={
+                  nextLevel
+                    ? () => handleSelectLevel(selectedLanguage.id, nextLevel.id)
+                    : undefined
                 }
-                onOpenBulkImport={() => setBulkImportOpen(true)}
-              />
-            </Suspense>
-          )}
-
-          {activeTab === 'grammar' && (
-            <Suspense
-              fallback={
-                <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
-                  กำลังโหลดคลังไวยากรณ์...
-                </div>
-              }
-            >
-              <GrammarWorkspace
-                language={selectedLanguage}
-                level={selectedLevel}
-                grammarPoints={currentLevelGrammarPoints}
                 onDataMutated={refreshData}
+                onUpdateSettings={handleUpdateSettings}
               />
-            </Suspense>
-          )}
+            )}
 
-          {activeTab === 'vault' && (
-            <Suspense
-              fallback={
-                <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
-                  กำลังโหลดคลังคำศัพท์...
-                </div>
-              }
-            >
-              <WordVaultView
-                language={selectedLanguage}
-                levels={currentLanguageLevels}
-                selectedLevel={selectedLevel}
-                allLanguageCards={currentLanguageCards}
-                allLanguageDayPacks={currentLanguageDayPacks}
-                latestRatingsByLevel={latestRatingsByLevel}
-                onOpenQuickAdd={(dayPackId) =>
-                  setQuickAddState({ open: true, dayPackId })
+            {activeTab === 'days' && (
+              <Suspense
+                fallback={
+                  <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
+                    กำลังโหลดชุดคำศัพท์รายวัน...
+                  </div>
                 }
-                onOpenBulkImport={() => setBulkImportOpen(true)}
-                onOpenBackup={() => setBackupOpen(true)}
-                onDataMutated={refreshData}
-              />
-            </Suspense>
-          )}
+              >
+                <DayPackGrid
+                  level={selectedLevel}
+                  dayPacks={currentLevelDayPacks}
+                  levelCards={currentLevelCards}
+                  latestRatings={currentLevelRatings}
+                  onDrillDay={handleDrillDay}
+                  onOpenQuickAdd={openQuickAddDrawer}
+                  onOpenBulkImport={openBulkImportDrawer}
+                />
+              </Suspense>
+            )}
+
+            {activeTab === 'grammar' && (
+              <Suspense
+                fallback={
+                  <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
+                    กำลังโหลดคลังไวยากรณ์...
+                  </div>
+                }
+              >
+                <GrammarWorkspace
+                  language={selectedLanguage}
+                  level={selectedLevel}
+                  grammarPoints={currentLevelGrammarPoints}
+                  onDataMutated={refreshData}
+                />
+              </Suspense>
+            )}
+
+            {activeTab === 'vault' && (
+              <Suspense
+                fallback={
+                  <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
+                    กำลังโหลดคลังคำศัพท์...
+                  </div>
+                }
+              >
+                <WordVaultView
+                  language={selectedLanguage}
+                  levels={currentLanguageLevels}
+                  selectedLevel={selectedLevel}
+                  allLanguageCards={currentLanguageCards}
+                  allLanguageDayPacks={currentLanguageDayPacks}
+                  latestRatingsByLevel={latestRatingsByLevel}
+                  onOpenQuickAdd={openQuickAddDrawer}
+                  onOpenBulkImport={openBulkImportDrawer}
+                  onOpenBackup={openBackupDrawer}
+                  onDataMutated={refreshData}
+                />
+              </Suspense>
+            )}
+          </div>
         </main>
       </div>
 
@@ -862,7 +888,7 @@ export function App() {
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                setBackupOpen(true);
+                openBackupDrawer();
               }}
               className="tactile-press flex cursor-pointer items-center justify-between rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-medium text-[var(--ink-primary)]"
             >
@@ -879,7 +905,7 @@ export function App() {
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                setSettingsOpen(true);
+                openSettingsDrawer();
               }}
               className="tactile-press flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-medium text-[var(--ink-primary)]"
             >
@@ -890,9 +916,9 @@ export function App() {
         </div>
       </Drawer>
 
-      {/* Feature Drawers (lazy-loaded on demand) */}
+      {/* Feature Drawers (lazy-loaded on first open, kept mounted for smooth exit motion) */}
       <Suspense fallback={null}>
-        {quickAddState.open && (
+        {loadedDrawers.quickAdd && (
           <QuickAddDrawer
             open={quickAddState.open}
             onClose={() => setQuickAddState({ open: false })}
@@ -906,7 +932,7 @@ export function App() {
           />
         )}
 
-        {bulkImportOpen && (
+        {loadedDrawers.bulkImport && (
           <BulkImportDrawer
             open={bulkImportOpen}
             onClose={() => setBulkImportOpen(false)}
@@ -919,7 +945,7 @@ export function App() {
           />
         )}
 
-        {backupOpen && (
+        {loadedDrawers.backup && (
           <BackupDrawer
             open={backupOpen}
             onClose={() => setBackupOpen(false)}
@@ -931,7 +957,7 @@ export function App() {
           />
         )}
 
-        {settingsOpen && (
+        {loadedDrawers.settings && (
           <SettingsDrawer
             open={settingsOpen}
             onClose={() => setSettingsOpen(false)}
@@ -942,7 +968,7 @@ export function App() {
             onAddCustomLanguage={handleAddCustomLanguage}
             onOpenBackup={() => {
               setSettingsOpen(false);
-              setBackupOpen(true);
+              openBackupDrawer();
             }}
           />
         )}

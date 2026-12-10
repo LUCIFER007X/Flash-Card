@@ -187,7 +187,7 @@ export function Flashcard3D({
         <div
           aria-hidden={isFlipped}
           onClick={handleSurfaceClick}
-          className="card-face-front flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-front)] p-5 sm:min-h-[360px] sm:p-7"
+          className="card-face-front surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-front)] p-5 sm:min-h-[360px] sm:p-7"
         >
           {/* Top metadata row */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -260,7 +260,7 @@ export function Flashcard3D({
         <div
           aria-hidden={!isFlipped}
           onClick={handleSurfaceClick}
-          className="card-face-back flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-back)] p-5 sm:min-h-[360px] sm:p-7"
+          className="card-face-back surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-back)] p-5 sm:min-h-[360px] sm:p-7"
         >
           {/* Top metadata row */}
           <div className="flex flex-wrap items-center justify-between gap-2">

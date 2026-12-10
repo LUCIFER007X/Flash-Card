@@ -6,25 +6,18 @@ export interface ProgressBarProps {
   className?: string;
 }
 
-const SIZE_CLASS_MAP: Record<NonNullable<ProgressBarProps['size']>, string> = {
+const SIZE_CLASSES: Record<NonNullable<ProgressBarProps['size']>, string> = {
   hairline: 'h-[3px]',
   sm: 'h-1.5',
   md: 'h-2',
 };
 
-const TONE_COLOR_MAP: Record<NonNullable<ProgressBarProps['tone']>, string> = {
+const TONE_COLORS: Record<NonNullable<ProgressBarProps['tone']>, string> = {
   accent: 'var(--accent-primary)',
   good: 'var(--status-good-fg)',
   hard: 'var(--status-hard-fg)',
   again: 'var(--status-again-fg)',
 };
-
-function clampPercentage(raw: number): number {
-  if (!Number.isFinite(raw)) {
-    return 0;
-  }
-  return Math.min(100, Math.max(0, raw));
-}
 
 export function ProgressBar({
   value,
@@ -33,23 +26,26 @@ export function ProgressBar({
   tone = 'accent',
   className = '',
 }: ProgressBarProps) {
-  const clamped = clampPercentage(value);
+  const clamped = Number.isFinite(value)
+    ? Math.min(100, Math.max(0, value))
+    : 0;
   const rounded = Math.round(clamped);
+  const scale = clamped / 100;
 
   return (
     <div
       role="progressbar"
-      aria-valuenow={rounded}
+      aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-label={label}
-      className={`w-full overflow-hidden rounded-full bg-[var(--border-hairline)] ${SIZE_CLASS_MAP[size]} ${className}`.trim()}
+      aria-valuenow={rounded}
+      className={`w-full overflow-hidden rounded-full bg-[var(--border-hairline)] ${SIZE_CLASSES[size]} ${className}`.trim()}
     >
       <div
-        className="h-full rounded-full transition-[width] duration-200 ease-out motion-reduce:transition-none"
+        className="h-full w-full origin-left rounded-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
         style={{
-          width: `${clamped}%`,
-          backgroundColor: TONE_COLOR_MAP[tone],
+          transform: `scaleX(${scale})`,
+          backgroundColor: TONE_COLORS[tone],
         }}
       />
     </div>

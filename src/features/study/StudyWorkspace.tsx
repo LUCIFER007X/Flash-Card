@@ -563,9 +563,9 @@ function StudySessionInner({
     isSessionComplete && sessionSource.type === 'daily' ? liveQueue.cards.length : 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      {/* Study Toolbar */}
-      <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
+      {/* Quiet Studio Control Strip (borderless so the flashcard stays the focal hero) */}
+      <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           {/* Session source pill */}
           <div className="flex flex-wrap items-center gap-2">

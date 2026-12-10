@@ -3,6 +3,7 @@ import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
   IconCheck,
+  IconChevronDown,
   IconDownload,
   IconMoon,
   IconPlus,
@@ -30,10 +31,15 @@ export interface SettingsDrawerProps {
   settings: UserSettings;
   languages: Language[];
   onUpdateSettings: (patch: Partial<Omit<UserSettings, 'id'>>) => Promise<void>;
-  onUpdateLanguageVoice: (languageId: string, voiceURI: string | undefined) => Promise<void>;
+  onUpdateLanguageVoice: (
+    languageId: string,
+    voiceURI: string | undefined,
+  ) => Promise<void>;
   onAddCustomLanguage: (language: Language, levels: Level[]) => Promise<void>;
   onOpenBackup: () => void;
 }
+
+type SettingsTab = 'appearance' | 'study' | 'audio' | 'data';
 
 const MIN_NEW_PER_DAY = 1;
 const MAX_NEW_PER_DAY = 50;
@@ -56,10 +62,13 @@ const SAMPLE_PHRASES_BY_PREFIX: Record<string, string> = {
   th: 'สวัสดีครับ มาทบทวนคำศัพท์วันละสิบคำกันเถอะ',
 };
 
-function clampInt(value: number, min: number, max: number, fallback: number): number {
-  if (!Number.isFinite(value)) {
-    return fallback;
-  }
+function clampInt(
+  value: number,
+  min: number,
+  max: number,
+  fallback: number,
+): number {
+  if (!Number.isFinite(value)) return fallback;
   return Math.min(max, Math.max(min, Math.round(value)));
 }
 
@@ -114,6 +123,87 @@ function formatBackupTimestamp(timestamp: number): string {
   }
 }
 
+interface CapStepperRowProps {
+  id: string;
+  label: string;
+  description: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  unitLabel: string;
+  onChange: (next: number) => void;
+}
+
+function CapStepperRow({
+  id,
+  label,
+  description,
+  value,
+  min,
+  max,
+  step = 1,
+  unitLabel,
+  onChange,
+}: CapStepperRowProps) {
+  return (
+    <div className="space-y-2.5 p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <label
+            htmlFor={id}
+            className="block text-sm font-medium text-[var(--ink-primary)]"
+          >
+            {label}
+          </label>
+          <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+            {description}
+          </p>
+        </div>
+
+        <div className="inline-flex shrink-0 items-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0.5">
+          <button
+            type="button"
+            disabled={value <= min}
+            onClick={() => onChange(Math.max(min, value - step))}
+            aria-label={`ลด ${label}`}
+            className="tactile-press inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            −
+          </button>
+          <span className="min-w-[3.75rem] px-1.5 text-center text-xs font-semibold text-[var(--ink-primary)] tabular-nums">
+            {value} {unitLabel}
+          </span>
+          <button
+            type="button"
+            disabled={value >= max}
+            onClick={() => onChange(Math.min(max, value + step))}
+            aria-label={`เพิ่ม ${label}`}
+            className="tactile-press inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[5px] text-sm font-medium text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)] disabled:cursor-not-allowed disabled:opacity-35"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <span className="text-xs text-[var(--ink-hint)] tabular-nums">{min}</span>
+        <input
+          id={id}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          onChange={(e) => onChange(Number(e.target.value))}
+          className="studio-range flex-1"
+        />
+        <span className="text-xs text-[var(--ink-hint)] tabular-nums">{max}</span>
+      </div>
+    </div>
+  );
+}
+
 export function SettingsDrawer({
   open,
   onClose,
@@ -125,19 +215,19 @@ export function SettingsDrawer({
   onOpenBackup,
 }: SettingsDrawerProps) {
   const idPrefix = useId();
-  const { isSupported: ttsSupported, isSpeaking, voices, speak, stop } = useAudioTts();
+  const {
+    isSupported: ttsSupported,
+    isSpeaking,
+    voices,
+    speak,
+    stop,
+  } = useAudioTts();
 
-  // Local numeric input drafts (null = mirror persisted settings value directly)
-  const [wordsPerDayDraft, setWordsPerDayDraft] = useState<string | null>(null);
-  const [maxNewDraft, setMaxNewDraft] = useState<string | null>(null);
-  const [maxReviewsDraft, setMaxReviewsDraft] = useState<string | null>(null);
-
-  // TTS Voice picker state
+  const [activeTab, setActiveTab] = useState<SettingsTab>('appearance');
   const [showAllVoices, setShowAllVoices] = useState(false);
   const [testingLanguageId, setTestingLanguageId] = useState<string | null>(null);
-
-  // Reference timestamp for backup age calculation (refreshed asynchronously when drawer opens)
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [customFormOpen, setCustomFormOpen] = useState(false);
 
   // Custom Language form state
   const [customCode, setCustomCode] = useState('');
@@ -150,7 +240,6 @@ export function SettingsDrawer({
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
   const [isAddingLanguage, setIsAddingLanguage] = useState(false);
 
-  // Stop speech synthesis when drawer closes; refresh clock when opened
   useEffect(() => {
     if (!open) {
       stop();
@@ -159,9 +248,7 @@ export function SettingsDrawer({
     const timer = window.setTimeout(() => {
       setNowMs(Date.now());
     }, 0);
-    return () => {
-      window.clearTimeout(timer);
-    };
+    return () => window.clearTimeout(timer);
   }, [open, stop]);
 
   const activeTestingLanguageId = open && isSpeaking ? testingLanguageId : null;
@@ -179,14 +266,14 @@ export function SettingsDrawer({
         daysAgo: null as number | null,
       };
     }
-    const diffMs = Math.max(0, nowMs - settings.lastBackupAt);
-    const daysAgo = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    const elapsedMs = Math.max(0, nowMs - settings.lastBackupAt);
+    const daysAgo = Math.floor(elapsedMs / 86_400_000);
     return {
       isWarning: daysAgo >= BACKUP_WARNING_DAYS,
       formattedDate: formatBackupTimestamp(settings.lastBackupAt),
       daysAgo,
     };
-  }, [nowMs, settings.lastBackupAt]);
+  }, [settings.lastBackupAt, nowMs]);
 
   function handleDrawerClose() {
     stop();
@@ -195,45 +282,21 @@ export function SettingsDrawer({
   }
 
   function handleThemeChange(theme: ThemeName) {
-    if (settings.theme === theme) return;
+    if (theme === settings.theme) return;
     void onUpdateSettings({ theme });
   }
 
-  function commitWordsPerDay(rawValue: number) {
-    const clamped = clampWordsPerDayPack(rawValue);
-    setWordsPerDayDraft(null);
-    if (clamped !== settings.wordsPerDayPack) {
-      void onUpdateSettings({ wordsPerDayPack: clamped });
-    }
-  }
-
-  function commitMaxNew(rawValue: number) {
-    const clamped = clampInt(rawValue, MIN_NEW_PER_DAY, MAX_NEW_PER_DAY, settings.maxNewPerDay);
-    setMaxNewDraft(null);
-    if (clamped !== settings.maxNewPerDay) {
-      void onUpdateSettings({ maxNewPerDay: clamped });
-    }
-  }
-
-  function commitMaxReviews(rawValue: number) {
-    const clamped = clampInt(
-      rawValue,
-      MIN_REVIEWS_PER_DAY,
-      MAX_REVIEWS_PER_DAY,
-      settings.maxReviewsPerDay,
-    );
-    setMaxReviewsDraft(null);
-    if (clamped !== settings.maxReviewsPerDay) {
-      void onUpdateSettings({ maxReviewsPerDay: clamped });
-    }
-  }
-
   function handleDirectionChange(studyDirection: StudyDirection) {
-    if (settings.studyDirection === studyDirection) return;
+    if (studyDirection === settings.studyDirection) return;
     void onUpdateSettings({ studyDirection });
   }
 
+  function handleToggleAutoPlay() {
+    void onUpdateSettings({ autoPlayAudio: !settings.autoPlayAudio });
+  }
+
   function handleTestVoice(language: Language) {
+    if (!ttsSupported) return;
     if (activeTestingLanguageId === language.id) {
       stop();
       setTestingLanguageId(null);
@@ -253,50 +316,36 @@ export function SettingsDrawer({
 
     const code = customCode.trim().toUpperCase();
     const name = customName.trim();
-    const nativeName = customNativeName.trim();
+    const nativeName = customNativeName.trim() || name;
     const ttsLang = customTtsLang.trim();
-    const levelSystem = customLevelSystem.trim();
+    const levelSystem = customLevelSystem.trim() || 'Custom Levels';
     const levelCodes = parseLevelCodes(customLevelsInput);
 
-    if (!/^[A-Z]{2,4}$/.test(code)) {
-      setFormError('รหัสภาษา (ISO Code) ต้องเป็นตัวอักษรภาษาอังกฤษ 2–4 ตัว เช่น ZH, DE, FR');
+    if (!/^[A-Z0-9]{2,5}$/.test(code)) {
+      setFormError('กรุณากรอกรหัสภาษา ISO 2–5 ตัวอักษรภาษาอังกฤษ (เช่น DE, FR, ES)');
       return;
     }
-
-    if (languages.some((lang) => lang.code.toUpperCase() === code)) {
-      setFormError(`มีรหัสภาษา "${code}" อยู่ในระบบแล้ว กรุณาใช้รหัสอื่น`);
-      return;
-    }
-
     if (!name) {
-      setFormError('กรุณาระบุชื่อภาษา (เช่น Chinese, German)');
+      setFormError('กรุณากรอกชื่อภาษา (เช่น German, French)');
       return;
     }
-
-    if (!nativeName) {
-      setFormError('กรุณาระบุชื่อภาษาท้องถิ่น (เช่น 中文, Deutsch)');
+    if (!ttsLang || !/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(ttsLang)) {
+      setFormError('กรุณากรอกรหัสภาษาเสียงอ่าน TTS ให้ถูกต้อง (เช่น de-DE, fr-FR)');
       return;
     }
-
-    if (!/^[a-zA-Z]{2,3}(-[a-zA-Z0-9]{2,8})*$/.test(ttsLang)) {
-      setFormError('รูปแบบ TTS Locale ไม่ถูกต้อง กรุณาระบุเช่น zh-CN, de-DE, fr-FR');
-      return;
-    }
-
-    if (!levelSystem) {
-      setFormError('กรุณาระบุชื่อระบบระดับภาษา (เช่น HSK 1–6, CEFR A1–B2)');
-      return;
-    }
-
     if (levelCodes.length === 0) {
-      setFormError('กรุณาระบุอย่างน้อย 1 ระดับ คั่นด้วยเครื่องหมายจุลภาค (เช่น HSK 1, HSK 2)');
+      setFormError('กรุณาระบุอย่างน้อย 1 ระดับภาษา คั่นด้วยเครื่องหมายจุลภาค (เช่น A1, A2, B1)');
+      return;
+    }
+    if (languages.some((lang) => lang.code.toUpperCase() === code)) {
+      setFormError(`มีรหัสภาษา "${code}" อยู่ในระบบแล้ว`);
       return;
     }
 
-    const baseLanguageId = slugifyId(code, `lang-${Date.now().toString(36)}`);
-    const languageId = languages.some((lang) => lang.id === baseLanguageId)
-      ? `${baseLanguageId}-${Date.now().toString(36)}`
-      : baseLanguageId;
+    const baseId = slugifyId(code, `lang-${Date.now()}`);
+    const languageId = languages.some((lang) => lang.id === baseId)
+      ? `${baseId}-${Date.now().toString(36)}`
+      : baseId;
 
     const nextOrder =
       languages.reduce((maxOrder, lang) => Math.max(maxOrder, lang.order), -1) + 1;
@@ -356,806 +405,831 @@ export function SettingsDrawer({
     <Drawer
       open={open}
       onClose={handleDrawerClose}
-      title="ตั้งค่า (Settings)"
-      subtitle="ธีมหน้าจอ · คิวรายวัน · เสียงอ่าน TTS · ภาษาเพิ่มเติม · สำรองข้อมูล"
-      widthClassName="w-full max-w-xl"
+      title="ตั้งค่า Studio"
+      subtitle="ปรับธีม เพดานรายวัน เสียงอ่าน TTS และจัดการภาษาในเครื่อง"
+      widthClassName="w-full max-w-[560px]"
     >
-      <div className="space-y-8 pb-4">
-        {/* Section 1: Appearance */}
-        <section aria-labelledby={`${idPrefix}-appearance-heading`} className="space-y-3">
-          <div className="flex items-center gap-2">
-            {settings.theme === 'mono-dark' ? (
-              <IconMoon className="h-4 w-4 text-[var(--accent-primary)]" />
-            ) : (
-              <IconSun className="h-4 w-4 text-[var(--accent-primary)]" />
-            )}
-            <h3
-              id={`${idPrefix}-appearance-heading`}
-              className="text-sm font-semibold text-[var(--ink-primary)]"
-            >
-              ธีมหน้าจอ (Appearance)
-            </h3>
-          </div>
-
-          <div
-            role="radiogroup"
-            aria-labelledby={`${idPrefix}-appearance-heading`}
-            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-          >
-            {/* Kanso Paper (Light) */}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={settings.theme === 'kanso-light'}
-              onClick={() => handleThemeChange('kanso-light')}
-              className={`tactile-press flex flex-col gap-3 rounded-[var(--radius-md)] border p-3.5 text-left transition-colors ${
-                settings.theme === 'kanso-light'
-                  ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
-                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]'
-              }`}
-            >
-              {/* Static color preview swatch representing Kanso Paper */}
-              <div
-                aria-hidden="true"
-                className="flex h-14 w-full flex-col justify-between rounded-[var(--radius-sm)] border p-2.5"
-                style={{
-                  backgroundColor: '#FAF9F5',
-                  borderColor: '#DEDCD1',
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className="inline-block h-2 w-12 rounded-full"
-                    style={{ backgroundColor: '#141413' }}
-                  />
-                  <span
-                    className="inline-block h-2.5 w-6 rounded-full"
-                    style={{ backgroundColor: '#2A5C46' }}
-                  />
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="inline-block h-1.5 w-16 rounded-full"
-                    style={{ backgroundColor: '#C2C0B6' }}
-                  />
-                  <span
-                    className="inline-block h-1.5 w-8 rounded-full"
-                    style={{ backgroundColor: '#DEDCD1' }}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
-                    <IconSun className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
-                    <span>Kanso Paper</span>
-                  </div>
-                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                    สว่าง · โทนกระดาษอ่านสบายตา
-                  </p>
-                </div>
-                {settings.theme === 'kanso-light' && (
-                  <span
-                    aria-label="กำลังใช้งาน"
-                    className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary)] text-white"
-                  >
-                    <IconCheck className="h-3.5 w-3.5" />
-                  </span>
-                )}
-              </div>
-            </button>
-
-            {/* Mono Studio (Dark) */}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={settings.theme === 'mono-dark'}
-              onClick={() => handleThemeChange('mono-dark')}
-              className={`tactile-press flex flex-col gap-3 rounded-[var(--radius-md)] border p-3.5 text-left transition-colors ${
-                settings.theme === 'mono-dark'
-                  ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
-                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]'
-              }`}
-            >
-              {/* Static color preview swatch representing Mono Studio */}
-              <div
-                aria-hidden="true"
-                className="flex h-14 w-full flex-col justify-between rounded-[var(--radius-sm)] border p-2.5"
-                style={{
-                  backgroundColor: '#0B0C0E',
-                  borderColor: '#23252A',
-                }}
-              >
-                <div className="flex items-center justify-between">
-                  <span
-                    className="inline-block h-2 w-12 rounded-full"
-                    style={{ backgroundColor: '#F7F8F8' }}
-                  />
-                  <span
-                    className="inline-block h-2.5 w-6 rounded-full"
-                    style={{ backgroundColor: '#5E6AD2' }}
-                  />
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span
-                    className="inline-block h-1.5 w-16 rounded-full"
-                    style={{ backgroundColor: '#34343A' }}
-                  />
-                  <span
-                    className="inline-block h-1.5 w-8 rounded-full"
-                    style={{ backgroundColor: '#23252A' }}
-                  />
-                </div>
-              </div>
-
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
-                    <IconMoon className="h-3.5 w-3.5 text-[var(--ink-secondary)]" />
-                    <span>Mono Studio</span>
-                  </div>
-                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                    มืด · ลดแสงจ้าตอนกลางคืน
-                  </p>
-                </div>
-                {settings.theme === 'mono-dark' && (
-                  <span
-                    aria-label="กำลังใช้งาน"
-                    className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--accent-primary)] text-white"
-                  >
-                    <IconCheck className="h-3.5 w-3.5" />
-                  </span>
-                )}
-              </div>
-            </button>
-          </div>
-        </section>
-
-        <hr className="border-t border-[var(--border-hairline)]" />
-
-        {/* Section 2: Study & Daily Caps */}
-        <section aria-labelledby={`${idPrefix}-study-heading`} className="space-y-4">
-          <div className="flex items-center gap-2">
-            <IconSliders className="h-4 w-4 text-[var(--accent-primary)]" />
-            <h3
-              id={`${idPrefix}-study-heading`}
-              className="text-sm font-semibold text-[var(--ink-primary)]"
-            >
-              การเรียน &amp; Daily Caps
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            {/* Words per Day Pack */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-3">
-                <label
-                  htmlFor={`${idPrefix}-words-per-day-num`}
-                  className="text-sm font-medium text-[var(--ink-primary)]"
-                >
-                  จำนวนคำต่อ Day Pack (Words per Day Pack)
-                </label>
-                <span className="tabular-nums text-xs font-medium text-[var(--ink-secondary)]">
-                  {MIN_WORDS_PER_DAY_PACK}–{MAX_WORDS_PER_DAY_PACK} คำ
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <input
-                  id={`${idPrefix}-words-per-day-range`}
-                  type="range"
-                  min={MIN_WORDS_PER_DAY_PACK}
-                  max={MAX_WORDS_PER_DAY_PACK}
-                  step={1}
-                  aria-label="จำนวนคำต่อ Day Pack"
-                  value={settings.wordsPerDayPack}
-                  onChange={(e) => commitWordsPerDay(Number(e.target.value))}
-                  className="h-1.5 flex-1 cursor-pointer accent-[var(--accent-primary)]"
-                />
-                <input
-                  id={`${idPrefix}-words-per-day-num`}
-                  type="number"
-                  min={MIN_WORDS_PER_DAY_PACK}
-                  max={MAX_WORDS_PER_DAY_PACK}
-                  value={wordsPerDayDraft ?? String(settings.wordsPerDayPack)}
-                  onChange={(e) => {
-                    const nextStr = e.target.value;
-                    setWordsPerDayDraft(nextStr);
-                    const parsed = Number(nextStr);
-                    if (
-                      nextStr.trim() !== '' &&
-                      Number.isFinite(parsed) &&
-                      parsed >= MIN_WORDS_PER_DAY_PACK &&
-                      parsed <= MAX_WORDS_PER_DAY_PACK
-                    ) {
-                      void onUpdateSettings({ wordsPerDayPack: clampWordsPerDayPack(parsed) });
-                    }
-                  }}
-                  onBlur={() =>
-                    commitWordsPerDay(Number(wordsPerDayDraft ?? settings.wordsPerDayPack))
-                  }
-                  className="tabular-nums w-20 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-center text-sm text-[var(--ink-primary)]"
-                />
-              </div>
-              <p className="text-xs text-[var(--ink-secondary)]">
-                ใช้แบ่งชุดคำศัพท์ใหม่ที่นำเข้าอัตโนมัติ (ค่าเริ่มต้น 10 คำ/Day ไม่ซ้ำข้ามชุด)
-              </p>
-            </div>
-
-            {/* Max New Cards per Day */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-3">
-                <label
-                  htmlFor={`${idPrefix}-max-new-num`}
-                  className="text-sm font-medium text-[var(--ink-primary)]"
-                >
-                  คำใหม่สูงสุดต่อวัน (Max New Cards / Day)
-                </label>
-                <span className="tabular-nums text-xs font-medium text-[var(--ink-secondary)]">
-                  {MIN_NEW_PER_DAY}–{MAX_NEW_PER_DAY} คำ
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <input
-                  id={`${idPrefix}-max-new-range`}
-                  type="range"
-                  min={MIN_NEW_PER_DAY}
-                  max={MAX_NEW_PER_DAY}
-                  step={1}
-                  aria-label="คำใหม่สูงสุดต่อวัน"
-                  value={settings.maxNewPerDay}
-                  onChange={(e) => commitMaxNew(Number(e.target.value))}
-                  className="h-1.5 flex-1 cursor-pointer accent-[var(--accent-primary)]"
-                />
-                <input
-                  id={`${idPrefix}-max-new-num`}
-                  type="number"
-                  min={MIN_NEW_PER_DAY}
-                  max={MAX_NEW_PER_DAY}
-                  value={maxNewDraft ?? String(settings.maxNewPerDay)}
-                  onChange={(e) => {
-                    const nextStr = e.target.value;
-                    setMaxNewDraft(nextStr);
-                    const parsed = Number(nextStr);
-                    if (
-                      nextStr.trim() !== '' &&
-                      Number.isFinite(parsed) &&
-                      parsed >= MIN_NEW_PER_DAY &&
-                      parsed <= MAX_NEW_PER_DAY
-                    ) {
-                      void onUpdateSettings({ maxNewPerDay: Math.round(parsed) });
-                    }
-                  }}
-                  onBlur={() => commitMaxNew(Number(maxNewDraft ?? settings.maxNewPerDay))}
-                  className="tabular-nums w-20 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-center text-sm text-[var(--ink-primary)]"
-                />
-              </div>
-              <p className="text-xs text-[var(--ink-secondary)]">
-                จำนวนคำใหม่ที่ดึงเข้าคิว Daily Routine ในแต่ละวัน (ค่าเริ่มต้น 10 คำ)
-              </p>
-            </div>
-
-            {/* Max Reviews per Day */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between gap-3">
-                <label
-                  htmlFor={`${idPrefix}-max-reviews-num`}
-                  className="text-sm font-medium text-[var(--ink-primary)]"
-                >
-                  เพดานคำทบทวนต่อวัน (Max Reviews / Day)
-                </label>
-                <span className="tabular-nums text-xs font-medium text-[var(--ink-secondary)]">
-                  {MIN_REVIEWS_PER_DAY}–{MAX_REVIEWS_PER_DAY} คำ
-                </span>
-              </div>
-              <div className="flex items-center gap-3">
-                <input
-                  id={`${idPrefix}-max-reviews-range`}
-                  type="range"
-                  min={MIN_REVIEWS_PER_DAY}
-                  max={MAX_REVIEWS_PER_DAY}
-                  step={5}
-                  aria-label="เพดานคำทบทวนต่อวัน"
-                  value={settings.maxReviewsPerDay}
-                  onChange={(e) => commitMaxReviews(Number(e.target.value))}
-                  className="h-1.5 flex-1 cursor-pointer accent-[var(--accent-primary)]"
-                />
-                <input
-                  id={`${idPrefix}-max-reviews-num`}
-                  type="number"
-                  min={MIN_REVIEWS_PER_DAY}
-                  max={MAX_REVIEWS_PER_DAY}
-                  value={maxReviewsDraft ?? String(settings.maxReviewsPerDay)}
-                  onChange={(e) => {
-                    const nextStr = e.target.value;
-                    setMaxReviewsDraft(nextStr);
-                    const parsed = Number(nextStr);
-                    if (
-                      nextStr.trim() !== '' &&
-                      Number.isFinite(parsed) &&
-                      parsed >= MIN_REVIEWS_PER_DAY &&
-                      parsed <= MAX_REVIEWS_PER_DAY
-                    ) {
-                      void onUpdateSettings({ maxReviewsPerDay: Math.round(parsed) });
-                    }
-                  }}
-                  onBlur={() =>
-                    commitMaxReviews(Number(maxReviewsDraft ?? settings.maxReviewsPerDay))
-                  }
-                  className="tabular-nums w-20 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-center text-sm text-[var(--ink-primary)]"
-                />
-              </div>
-              <p className="text-xs text-[var(--ink-secondary)]">
-                คุมยอดทบทวน FSRS ต่อวันเพื่อป้องกันคำค้างสะสมจนล้น (ค่าเริ่มต้น 20 คำ)
-              </p>
-            </div>
-
-            {/* Auto-play Audio on Flip */}
-            <div className="flex items-center justify-between gap-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-3.5 py-3">
-              <div className="space-y-0.5">
-                <span
-                  id={`${idPrefix}-autoplay-label`}
-                  className="block text-sm font-medium text-[var(--ink-primary)]"
-                >
-                  เล่นเสียงอ่านอัตโนมัติเมื่อพลิกการ์ด
-                </span>
-                <span className="block text-xs text-[var(--ink-secondary)]">
-                  Auto-play Audio on Flip (อ่านออกเสียงทันทีเมื่อเปิดด้านเฉลย)
-                </span>
-              </div>
+      <div className="flex flex-col gap-5 pb-4">
+        {/* Segmented Category Tabs (Raycast/Linear-inspired zero-scroll-fatigue nav) */}
+        <div
+          role="tablist"
+          aria-label="หมวดการตั้งค่า"
+          className="grid grid-cols-4 gap-1 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1"
+        >
+          {(
+            [
+              {
+                id: 'appearance',
+                label: 'รูปลักษณ์',
+                mobileLabel: 'รูปลักษณ์',
+                Icon: settings.theme === 'mono-dark' ? IconMoon : IconSun,
+              },
+              { id: 'study', label: 'การเรียน', mobileLabel: 'การเรียน', Icon: IconSliders },
+              { id: 'audio', label: 'เสียงอ่าน', mobileLabel: 'เสียงอ่าน', Icon: IconVolume },
+              {
+                id: 'data',
+                label: 'ภาษา & ข้อมูล',
+                mobileLabel: 'ภาษา',
+                Icon: IconDownload,
+              },
+            ] as const
+          ).map(({ id, label, mobileLabel, Icon }) => {
+            const active = activeTab === id;
+            return (
               <button
+                key={id}
                 type="button"
-                role="switch"
-                aria-checked={settings.autoPlayAudio}
-                aria-labelledby={`${idPrefix}-autoplay-label`}
-                onClick={() => void onUpdateSettings({ autoPlayAudio: !settings.autoPlayAudio })}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors ${
-                  settings.autoPlayAudio
-                    ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]'
-                    : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
+                role="tab"
+                aria-selected={active}
+                onClick={() => setActiveTab(id)}
+                className={`tactile-press flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-2 py-2 text-xs font-medium whitespace-nowrap ${
+                  active
+                    ? 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[var(--surface-shadow)]'
+                    : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
-                <span
-                  className={`pointer-events-none inline-block h-4 w-4 rounded-full transition-transform ${
+                <Icon size={14} className="hidden shrink-0 sm:inline-block" />
+                {mobileLabel !== label ? (
+                  <>
+                    <span className="sm:hidden">{mobileLabel}</span>
+                    <span className="hidden sm:inline">{label}</span>
+                  </>
+                ) : (
+                  <span>{label}</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* TAB 1: Appearance */}
+        {activeTab === 'appearance' && (
+          <div key="tab-appearance" className="view-enter space-y-5">
+            <section
+              aria-labelledby={`${idPrefix}-appearance-heading`}
+              className="space-y-3"
+            >
+              <div>
+                <h3
+                  id={`${idPrefix}-appearance-heading`}
+                  className="text-sm font-semibold text-[var(--ink-primary)]"
+                >
+                  เลือกธีมหน้าจอ
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  ออกแบบคู่สีพิเศษลดอาการล้าตาทั้งกลางวันและกลางคืน (Contrast ≥ 4.5:1)
+                </p>
+              </div>
+
+              <div
+                role="radiogroup"
+                aria-labelledby={`${idPrefix}-appearance-heading`}
+                className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
+              >
+                {/* Kanso Paper Light Preview */}
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={settings.theme === 'kanso-light'}
+                  onClick={() => handleThemeChange('kanso-light')}
+                  className={`tactile-press group flex cursor-pointer flex-col gap-3 rounded-[var(--radius-md)] border p-3.5 text-left ${
+                    settings.theme === 'kanso-light'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  {/* Mini Studio UI Mockup */}
+                  <div
+                    aria-hidden="true"
+                    className="grid h-24 w-full grid-cols-[44px_1fr] overflow-hidden rounded-[var(--radius-sm)] border"
+                    style={{
+                      backgroundColor: '#F8F7F2',
+                      borderColor: '#DFDDD2',
+                    }}
+                  >
+                    <div
+                      className="flex flex-col gap-1.5 border-r p-2"
+                      style={{
+                        backgroundColor: '#F3F1E9',
+                        borderColor: '#DFDDD2',
+                      }}
+                    >
+                      <span
+                        className="h-2 w-5 rounded-full"
+                        style={{ backgroundColor: '#141413' }}
+                      />
+                      <span
+                        className="mt-1 h-1.5 w-6 rounded-full"
+                        style={{ backgroundColor: '#275A44' }}
+                      />
+                      <span
+                        className="h-1.5 w-5 rounded-full"
+                        style={{ backgroundColor: '#C4C1B5' }}
+                      />
+                      <span
+                        className="h-1.5 w-4 rounded-full"
+                        style={{ backgroundColor: '#DFDDD2' }}
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between p-2.5">
+                      <div
+                        className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-[5px] border p-2"
+                        style={{
+                          backgroundColor: '#FFFEFA',
+                          borderColor: '#DFDDD2',
+                        }}
+                      >
+                        <span
+                          className="h-2.5 w-12 rounded-full"
+                          style={{ backgroundColor: '#141413' }}
+                        />
+                        <span
+                          className="h-1.5 w-8 rounded-full"
+                          style={{ backgroundColor: '#585752' }}
+                        />
+                      </div>
+                      <div className="mt-2 grid grid-cols-4 gap-1">
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: '#F3B8B3' }}
+                        />
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: '#F5CAA0' }}
+                        />
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: '#275A44' }}
+                        />
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: '#B6D0F5' }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
+                        <IconSun size={14} className="text-[var(--ink-secondary)]" />
+                        <span>Kanso Paper</span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                        สว่าง · โทนกระดาษอุ่นสบายตา
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                        settings.theme === 'kanso-light'
+                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
+                          : 'border-[var(--border-strong)] bg-transparent'
+                      }`}
+                    >
+                      {settings.theme === 'kanso-light' && <IconCheck size={12} />}
+                    </span>
+                  </div>
+                </button>
+
+                {/* Mono Studio Dark Preview */}
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={settings.theme === 'mono-dark'}
+                  onClick={() => handleThemeChange('mono-dark')}
+                  className={`tactile-press group flex cursor-pointer flex-col gap-3 rounded-[var(--radius-md)] border p-3.5 text-left ${
+                    settings.theme === 'mono-dark'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] hover:border-[var(--border-strong)]'
+                  }`}
+                >
+                  {/* Mini Studio UI Mockup */}
+                  <div
+                    aria-hidden="true"
+                    className="grid h-24 w-full grid-cols-[44px_1fr] overflow-hidden rounded-[var(--radius-sm)] border"
+                    style={{
+                      backgroundColor: '#0B0C0F',
+                      borderColor: '#23262E',
+                    }}
+                  >
+                    <div
+                      className="flex flex-col gap-1.5 border-r p-2"
+                      style={{
+                        backgroundColor: '#0E1013',
+                        borderColor: '#23262E',
+                      }}
+                    >
+                      <span
+                        className="h-2 w-5 rounded-full"
+                        style={{ backgroundColor: '#F5F6F8' }}
+                      />
+                      <span
+                        className="mt-1 h-1.5 w-6 rounded-full"
+                        style={{ backgroundColor: '#6370DC' }}
+                      />
+                      <span
+                        className="h-1.5 w-5 rounded-full"
+                        style={{ backgroundColor: '#353945' }}
+                      />
+                      <span
+                        className="h-1.5 w-4 rounded-full"
+                        style={{ backgroundColor: '#23262E' }}
+                      />
+                    </div>
+                    <div className="flex flex-col justify-between p-2.5">
+                      <div
+                        className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-[5px] border p-2"
+                        style={{
+                          backgroundColor: '#14161B',
+                          borderColor: '#23262E',
+                        }}
+                      >
+                        <span
+                          className="h-2.5 w-12 rounded-full"
+                          style={{ backgroundColor: '#F5F6F8' }}
+                        />
+                        <span
+                          className="h-1.5 w-8 rounded-full"
+                          style={{ backgroundColor: '#8B919D' }}
+                        />
+                      </div>
+                      <div className="mt-2 grid grid-cols-4 gap-1">
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: 'rgba(248,113,113,0.45)' }}
+                        />
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: 'rgba(251,191,36,0.45)' }}
+                        />
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: 'rgba(74,222,128,0.45)' }}
+                        />
+                        <span
+                          className="h-2 rounded-[3px]"
+                          style={{ backgroundColor: '#6370DC' }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
+                        <IconMoon size={14} className="text-[var(--ink-secondary)]" />
+                        <span>Mono Studio</span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                        มืด · ลดแสงจ้าและโฟกัสสูง
+                      </p>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                        settings.theme === 'mono-dark'
+                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
+                          : 'border-[var(--border-strong)] bg-transparent'
+                      }`}
+                    >
+                      {settings.theme === 'mono-dark' && <IconCheck size={12} />}
+                    </span>
+                  </div>
+                </button>
+              </div>
+            </section>
+
+            {/* Typography & Accessibility Specs Card */}
+            <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-4">
+              <div className="text-xs font-semibold text-[var(--ink-primary)]">
+                มาตรฐานการอ่านและการเคลื่อนไหว
+              </div>
+              <dl className="mt-2.5 grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <dt className="text-[var(--ink-hint)]">ความคมชัด (WCAG AA)</dt>
+                  <dd className="mt-0.5 font-medium text-[var(--ink-primary)] tabular-nums">
+                    Contrast ≥ 4.5:1 ทั้ง 2 ธีม
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[var(--ink-hint)]">Anti-Blur 3D Motion</dt>
+                  <dd className="mt-0.5 font-medium text-[var(--ink-primary)]">
+                    รองรับ Reduced Motion อัตโนมัติ
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 2: Study & Daily Caps */}
+        {activeTab === 'study' && (
+          <div key="tab-study" className="view-enter space-y-4">
+            <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] divide-y divide-[var(--border-hairline)]">
+              <CapStepperRow
+                id={`${idPrefix}-words-per-day`}
+                label="จำนวนคำต่อ Day Pack"
+                description="แบ่งชุดคำศัพท์ใหม่ที่นำเข้าอัตโนมัติ ไม่ซ้ำข้ามชุด"
+                value={settings.wordsPerDayPack}
+                min={MIN_WORDS_PER_DAY_PACK}
+                max={MAX_WORDS_PER_DAY_PACK}
+                unitLabel="คำ"
+                onChange={(next) =>
+                  void onUpdateSettings({
+                    wordsPerDayPack: clampWordsPerDayPack(next),
+                  })
+                }
+              />
+
+              <CapStepperRow
+                id={`${idPrefix}-max-new`}
+                label="คำใหม่สูงสุดต่อวัน"
+                description="จำนวนคำใหม่ที่จะดึงเข้าคิว Daily Routine ในแต่ละรอบ"
+                value={settings.maxNewPerDay}
+                min={MIN_NEW_PER_DAY}
+                max={MAX_NEW_PER_DAY}
+                unitLabel="คำ"
+                onChange={(next) =>
+                  void onUpdateSettings({
+                    maxNewPerDay: clampInt(
+                      next,
+                      MIN_NEW_PER_DAY,
+                      MAX_NEW_PER_DAY,
+                      10,
+                    ),
+                  })
+                }
+              />
+
+              <CapStepperRow
+                id={`${idPrefix}-max-reviews`}
+                label="เพดานคำทบทวนต่อวัน (Daily Cap)"
+                description="จำกัดคำค้างทบทวน FSRS ไม่ให้ถล่มหากหยุดพักไปหลายวัน"
+                value={settings.maxReviewsPerDay}
+                min={MIN_REVIEWS_PER_DAY}
+                max={MAX_REVIEWS_PER_DAY}
+                step={5}
+                unitLabel="คำ"
+                onChange={(next) =>
+                  void onUpdateSettings({
+                    maxReviewsPerDay: clampInt(
+                      next,
+                      MIN_REVIEWS_PER_DAY,
+                      MAX_REVIEWS_PER_DAY,
+                      20,
+                    ),
+                  })
+                }
+              />
+            </div>
+
+            {/* Behavior Preferences Group */}
+            <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] divide-y divide-[var(--border-hairline)]">
+              {/* Auto-play Audio Switch */}
+              <div className="flex items-center justify-between gap-4 p-4">
+                <div className="min-w-0">
+                  <span
+                    id={`${idPrefix}-autoplay-label`}
+                    className="block text-sm font-medium text-[var(--ink-primary)]"
+                  >
+                    เล่นเสียงอ่านอัตโนมัติเมื่อพลิกการ์ด
+                  </span>
+                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                    อ่านออกเสียงคำศัพท์ทันทีที่เปิดดูเฉลย
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={settings.autoPlayAudio}
+                  aria-labelledby={`${idPrefix}-autoplay-label`}
+                  onClick={handleToggleAutoPlay}
+                  className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border transition-colors duration-200 ${
                     settings.autoPlayAudio
-                      ? 'translate-x-5.5 bg-white'
-                      : 'translate-x-1 bg-[var(--ink-secondary)]'
+                      ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)]'
+                      : 'border-[var(--border-strong)] bg-[var(--bg-surface)]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                      settings.autoPlayAudio ? 'translate-x-5' : 'translate-x-1'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Default Study Direction */}
+              <div className="space-y-2.5 p-4">
+                <div>
+                  <span
+                    id={`${idPrefix}-direction-label`}
+                    className="block text-sm font-medium text-[var(--ink-primary)]"
+                  >
+                    ทิศทางการทบทวนเริ่มต้น
+                  </span>
+                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                    เลือกด้านที่แสดงก่อนบนหน้าการ์ด (สลับชั่วคราวได้ตลอดขณะทบทวน)
+                  </p>
+                </div>
+
+                <div
+                  role="radiogroup"
+                  aria-labelledby={`${idPrefix}-direction-label`}
+                  className="grid grid-cols-2 gap-2"
+                >
+                  {(
+                    [
+                      { id: 'word-first', label: 'คำศัพท์ → ความหมาย' },
+                      { id: 'meaning-first', label: 'ความหมาย → คำศัพท์' },
+                    ] as const
+                  ).map((opt) => {
+                    const active = settings.studyDirection === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => handleDirectionChange(opt.id)}
+                        className={`tactile-press cursor-pointer rounded-[var(--radius-sm)] border px-3 py-2 text-xs font-medium ${
+                          active
+                            ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* TAB 3: TTS Voice Picker */}
+        {activeTab === 'audio' && (
+          <div key="tab-audio" className="view-enter space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
+                  เลือกเสียงอ่านแยกตามภาษา
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  ใช้ Web Speech API ของระบบปฏิบัติการ ฟรีและรองรับออฟไลน์
+                </p>
+              </div>
+
+              {ttsSupported && voices.length > 0 && (
+                <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
+                  <input
+                    type="checkbox"
+                    checked={showAllVoices}
+                    onChange={(e) => setShowAllVoices(e.target.checked)}
+                    className="h-3.5 w-3.5 accent-[var(--accent-primary)]"
+                  />
+                  <span>แสดงทุกเสียงในเครื่อง</span>
+                </label>
+              )}
+            </div>
+
+            {!ttsSupported ? (
+              <div className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] p-4 text-xs text-[var(--status-hard-fg)]">
+                <IconAlertCircle size={16} className="mt-0.5 shrink-0" />
+                <span>
+                  เบราว์เซอร์นี้ไม่รองรับ Web Speech API (TTS) — แนะนำเปิดบน Chrome, Edge
+                  หรือ Safari เพื่อใช้งานเสียงอ่านฟรี
+                </span>
+              </div>
+            ) : (
+              <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] divide-y divide-[var(--border-hairline)]">
+                {languages.map((language) => {
+                  const prefix = getLangPrefix(language.ttsLang);
+                  const matchingVoices = voices.filter(
+                    (voice) => getLangPrefix(voice.lang) === prefix,
+                  );
+                  const selectableVoices =
+                    showAllVoices || matchingVoices.length === 0
+                      ? voices
+                      : matchingVoices;
+                  const isTestingThis = activeTestingLanguageId === language.id;
+
+                  return (
+                    <div key={language.id} className="space-y-2.5 p-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span className="inline-flex min-w-[2.25rem] shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--ink-primary)]">
+                            {language.code}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-medium text-[var(--ink-primary)]">
+                              {language.name}
+                              <span className="ml-1.5 text-xs font-normal text-[var(--ink-secondary)]">
+                                {language.nativeName}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        <span className="shrink-0 font-mono text-xs text-[var(--ink-hint)]">
+                          {language.ttsLang}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                        <select
+                          aria-label={`เลือกเสียงอ่านภาษา ${language.name}`}
+                          value={language.preferredVoiceURI ?? ''}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            void onUpdateLanguageVoice(
+                              language.id,
+                              val ? val : undefined,
+                            );
+                          }}
+                          className="min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
+                        >
+                          <option value="">ค่าเริ่มต้นของระบบ ({language.ttsLang})</option>
+                          {selectableVoices.map((voice) => (
+                            <option key={voice.voiceURI} value={voice.voiceURI}>
+                              {voice.name} ({voice.lang})
+                            </option>
+                          ))}
+                        </select>
+
+                        <button
+                          type="button"
+                          onClick={() => handleTestVoice(language)}
+                          className={`tactile-press inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium ${
+                            isTestingThis
+                              ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]'
+                          }`}
+                        >
+                          {isTestingThis ? (
+                            <span
+                              className="inline-flex h-3 items-end gap-[2px]"
+                              aria-hidden="true"
+                            >
+                              <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
+                              <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
+                              <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
+                            </span>
+                          ) : (
+                            <IconVolume size={14} />
+                          )}
+                          <span>{isTestingThis ? 'หยุดฟัง' : 'ทดลองฟัง'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* TAB 4: Languages & Backup */}
+        {activeTab === 'data' && (
+          <div key="tab-data" className="view-enter space-y-4">
+            {/* Backup Status Card */}
+            <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="space-y-1">
+                  <div className="text-sm font-semibold text-[var(--ink-primary)]">
+                    สำรองและย้ายข้อมูล (.json / .tsv)
+                  </div>
+                  <p className="text-xs text-[var(--ink-secondary)]">
+                    {backupStatus.formattedDate ? (
+                      <>
+                        สำรองล่าสุดเมื่อ{' '}
+                        <span className="font-medium text-[var(--ink-primary)] tabular-nums">
+                          {backupStatus.formattedDate}
+                        </span>
+                        {backupStatus.daysAgo !== null && (
+                          <span className="ml-1 tabular-nums">
+                            ({backupStatus.daysAgo} วันที่แล้ว)
+                          </span>
+                        )}
+                      </>
+                    ) : (
+                      'ยังไม่มีประวัติการสำรองข้อมูล — แนะนำส่งออกเก็บไว้เป็นระยะ'
+                    )}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onOpenBackup}
+                  className="tactile-press inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-3.5 py-2 text-xs font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
+                >
+                  <IconDownload size={14} />
+                  <span>เปิดหน้าต่างสำรองข้อมูล</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Active Languages List */}
+            <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-4">
+              <div className="text-xs font-semibold text-[var(--ink-secondary)]">
+                ภาษาที่เปิดใช้งานในเครื่อง ({languages.length})
+              </div>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {languages.map((lang) => (
+                  <span
+                    key={lang.id}
+                    className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs"
+                  >
+                    <span className="font-mono font-semibold text-[var(--ink-primary)]">
+                      {lang.code}
+                    </span>
+                    <span className="text-[var(--ink-secondary)]">{lang.name}</span>
+                    <span className="text-[var(--ink-hint)]">· {lang.levelSystem}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Smooth CSS Grid Accordion for Adding Custom Language */}
+            <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)]">
+              <button
+                type="button"
+                aria-expanded={customFormOpen}
+                onClick={() => setCustomFormOpen((v) => !v)}
+                className="flex w-full cursor-pointer items-center justify-between gap-2 px-4 py-3.5 text-left transition-colors hover:bg-[var(--bg-hover)]"
+              >
+                <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--ink-primary)]">
+                  <IconPlus size={15} className="text-[var(--accent-primary)]" />
+                  <span>เพิ่มภาษาและระดับภาษาเอง</span>
+                </span>
+                <IconChevronDown
+                  size={16}
+                  className={`text-[var(--ink-secondary)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                    customFormOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
-            </div>
 
-            {/* Default Study Direction */}
-            <div className="space-y-2">
-              <span
-                id={`${idPrefix}-direction-label`}
-                className="block text-sm font-medium text-[var(--ink-primary)]"
-              >
-                ทิศทางการทบทวนเริ่มต้น (Default Study Direction)
-              </span>
-              <div
-                role="radiogroup"
-                aria-labelledby={`${idPrefix}-direction-label`}
-                className="grid grid-cols-1 gap-2 sm:grid-cols-2"
-              >
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={settings.studyDirection === 'word-first'}
-                  onClick={() => handleDirectionChange('word-first')}
-                  className={`tactile-press flex items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2.5 text-left text-sm transition-colors ${
-                    settings.studyDirection === 'word-first'
-                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] font-medium text-[var(--ink-primary)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <span>คำศัพท์ → ความหมาย</span>
-                  {settings.studyDirection === 'word-first' && (
-                    <IconCheck className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={settings.studyDirection === 'meaning-first'}
-                  onClick={() => handleDirectionChange('meaning-first')}
-                  className={`tactile-press flex items-center justify-between rounded-[var(--radius-sm)] border px-3 py-2.5 text-left text-sm transition-colors ${
-                    settings.studyDirection === 'meaning-first'
-                      ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] font-medium text-[var(--ink-primary)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
-                  }`}
-                >
-                  <span>ความหมาย → คำศัพท์</span>
-                  {settings.studyDirection === 'meaning-first' && (
-                    <IconCheck className="h-4 w-4 shrink-0 text-[var(--accent-primary)]" />
-                  )}
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <hr className="border-t border-[var(--border-hairline)]" />
-
-        {/* Section 3: Per-Language TTS Voice Picker */}
-        <section aria-labelledby={`${idPrefix}-tts-heading`} className="space-y-3.5">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <IconVolume className="h-4 w-4 text-[var(--accent-primary)]" />
-              <h3
-                id={`${idPrefix}-tts-heading`}
-                className="text-sm font-semibold text-[var(--ink-primary)]"
-              >
-                เสียงอ่าน TTS แยกตามภาษา (Voice Picker)
-              </h3>
-            </div>
-
-            {ttsSupported && voices.length > 0 && (
-              <label className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-[var(--ink-secondary)]">
-                <input
-                  type="checkbox"
-                  checked={showAllVoices}
-                  onChange={(e) => setShowAllVoices(e.target.checked)}
-                  className="h-3.5 w-3.5 rounded accent-[var(--accent-primary)]"
-                />
-                <span>แสดงเสียงทั้งหมดในเครื่อง</span>
-              </label>
-            )}
-          </div>
-
-          {!ttsSupported ? (
-            <div className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] p-3 text-xs text-[var(--status-hard-fg)]">
-              <IconAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <p>
-                เบราว์เซอร์นี้ไม่รองรับ Web Speech API (speechSynthesis) จึงไม่สามารถเล่นเสียงอ่าน
-                TTS ได้
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-2.5">
-              {languages.map((language) => {
-                const prefix = getLangPrefix(language.ttsLang);
-                const matchingVoices = voices.filter(
-                  (voice) => getLangPrefix(voice.lang) === prefix,
-                );
-                const usingFallbackAll = showAllVoices || matchingVoices.length === 0;
-                const displayVoices = usingFallbackAll
-                  ? [
-                      ...matchingVoices,
-                      ...voices.filter((voice) => getLangPrefix(voice.lang) !== prefix),
-                    ]
-                  : matchingVoices;
-
-                const selectedURI = language.preferredVoiceURI ?? '';
-                const hasMissingSavedVoice =
-                  selectedURI !== '' &&
-                  !displayVoices.some((voice) => voice.voiceURI === selectedURI);
-                const isTestingThis = activeTestingLanguageId === language.id;
-
-                return (
-                  <div
-                    key={language.id}
-                    className="space-y-2 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-3"
+              <div className="accordion-grid" data-open={customFormOpen}>
+                <div className="accordion-inner">
+                  <form
+                    onSubmit={handleCustomLanguageSubmit}
+                    noValidate
+                    className="space-y-3 border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-xs font-semibold text-[var(--ink-primary)]">
-                          {language.code}
-                        </span>
-                        <span className="truncate text-sm font-medium text-[var(--ink-primary)]">
-                          {language.name}
-                        </span>
-                        <span className="truncate text-xs text-[var(--ink-secondary)]">
-                          {language.nativeName}
-                        </span>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <div className="space-y-1">
+                        <label
+                          htmlFor={`${idPrefix}-custom-code`}
+                          className="block text-xs font-medium text-[var(--ink-secondary)]"
+                        >
+                          รหัสภาษา ISO *
+                        </label>
+                        <input
+                          id={`${idPrefix}-custom-code`}
+                          type="text"
+                          maxLength={5}
+                          placeholder="DE, FR, ES"
+                          value={customCode}
+                          onChange={(e) => setCustomCode(e.target.value.toUpperCase())}
+                          className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-sm uppercase text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
+                        />
                       </div>
-                      <span className="shrink-0 font-mono text-xs text-[var(--ink-hint)]">
-                        {language.ttsLang}
-                      </span>
+
+                      <div className="space-y-1">
+                        <label
+                          htmlFor={`${idPrefix}-custom-tts`}
+                          className="block text-xs font-medium text-[var(--ink-secondary)]"
+                        >
+                          TTS Locale *
+                        </label>
+                        <input
+                          id={`${idPrefix}-custom-tts`}
+                          type="text"
+                          placeholder="de-DE, fr-FR"
+                          value={customTtsLang}
+                          onChange={(e) => setCustomTtsLang(e.target.value)}
+                          className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label
+                          htmlFor={`${idPrefix}-custom-name`}
+                          className="block text-xs font-medium text-[var(--ink-secondary)]"
+                        >
+                          ชื่อภาษา (อังกฤษ) *
+                        </label>
+                        <input
+                          id={`${idPrefix}-custom-name`}
+                          type="text"
+                          placeholder="German"
+                          value={customName}
+                          onChange={(e) => setCustomName(e.target.value)}
+                          className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
+                        />
+                      </div>
+
+                      <div className="space-y-1">
+                        <label
+                          htmlFor={`${idPrefix}-custom-native`}
+                          className="block text-xs font-medium text-[var(--ink-secondary)]"
+                        >
+                          ชื่อภาษาท้องถิ่น
+                        </label>
+                        <input
+                          id={`${idPrefix}-custom-native`}
+                          type="text"
+                          placeholder="Deutsch"
+                          value={customNativeName}
+                          onChange={(e) => setCustomNativeName(e.target.value)}
+                          className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
+                        />
+                      </div>
                     </div>
 
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                      <select
-                        aria-label={`เลือกเสียงอ่านสำหรับ ${language.name}`}
-                        value={selectedURI}
-                        onChange={(e) => {
-                          const nextURI = e.target.value || undefined;
-                          void onUpdateLanguageVoice(language.id, nextURI);
-                        }}
-                        className="min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 text-xs text-[var(--ink-primary)]"
+                    <div className="space-y-1">
+                      <label
+                        htmlFor={`${idPrefix}-custom-system`}
+                        className="block text-xs font-medium text-[var(--ink-secondary)]"
                       >
-                        <option value="">
-                          ค่าเริ่มต้นของระบบ ({language.ttsLang})
-                        </option>
-                        {hasMissingSavedVoice && (
-                          <option value={selectedURI}>
-                            เสียงที่บันทึกไว้ ({selectedURI})
-                          </option>
-                        )}
-                        {displayVoices.map((voice) => (
-                          <option key={voice.voiceURI} value={voice.voiceURI}>
-                            {voice.name} ({voice.lang})
-                            {voice.localService ? ' · Offline' : ''}
-                          </option>
-                        ))}
-                      </select>
-
-                      <button
-                        type="button"
-                        onClick={() => handleTestVoice(language)}
-                        className={`tactile-press inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-2 text-xs font-medium transition-colors ${
-                          isTestingThis
-                            ? 'border-[var(--accent-primary)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
-                            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]'
-                        }`}
-                      >
-                        <IconVolume className="h-3.5 w-3.5" />
-                        <span>{isTestingThis ? 'หยุดฟัง' : 'ทดลองฟัง'}</span>
-                      </button>
+                        ชื่อระบบระดับภาษา
+                      </label>
+                      <input
+                        id={`${idPrefix}-custom-system`}
+                        type="text"
+                        placeholder="Goethe A1–C1"
+                        value={customLevelSystem}
+                        onChange={(e) => setCustomLevelSystem(e.target.value)}
+                        className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
+                      />
                     </div>
 
-                    {matchingVoices.length === 0 && voices.length > 0 && (
-                      <p className="text-xs text-[var(--ink-hint)]">
-                        ไม่พบเสียงที่ตรงกับ {language.ttsLang} ในเครื่อง — แสดงเสียงทั้งหมดให้เลือกแทน
-                      </p>
+                    <div className="space-y-1">
+                      <label
+                        htmlFor={`${idPrefix}-custom-levels`}
+                        className="block text-xs font-medium text-[var(--ink-secondary)]"
+                      >
+                        รายการระดับ (คั่นด้วยจุลภาค) *
+                      </label>
+                      <input
+                        id={`${idPrefix}-custom-levels`}
+                        type="text"
+                        placeholder="A1, A2, B1, B2"
+                        value={customLevelsInput}
+                        onChange={(e) => setCustomLevelsInput(e.target.value)}
+                        className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
+                      />
+                      {parsedCustomLevels.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {parsedCustomLevels.map((lv) => (
+                            <span
+                              key={lv}
+                              className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]"
+                            >
+                              {lv}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {formError && (
+                      <div
+                        role="alert"
+                        className="flex items-start gap-2 rounded-[var(--radius-sm)] border border-[var(--status-again-border)] bg-[var(--status-again-bg)] px-3 py-2 text-xs text-[var(--status-again-fg)]"
+                      >
+                        <IconAlertCircle size={14} className="mt-0.5 shrink-0" />
+                        <span>{formError}</span>
+                      </div>
                     )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </section>
 
-        <hr className="border-t border-[var(--border-hairline)]" />
+                    {formSuccess && (
+                      <div
+                        role="status"
+                        className="flex items-start gap-2 rounded-[var(--radius-sm)] border border-[var(--status-good-border)] bg-[var(--status-good-bg)] px-3 py-2 text-xs text-[var(--status-good-fg)]"
+                      >
+                        <IconCheck size={14} className="mt-0.5 shrink-0" />
+                        <span>{formSuccess}</span>
+                      </div>
+                    )}
 
-        {/* Section 4: Custom Language & Levels */}
-        <section aria-labelledby={`${idPrefix}-custom-lang-heading`} className="space-y-3.5">
-          <div className="flex items-center gap-2">
-            <IconPlus className="h-4 w-4 text-[var(--accent-primary)]" />
-            <h3
-              id={`${idPrefix}-custom-lang-heading`}
-              className="text-sm font-semibold text-[var(--ink-primary)]"
-            >
-              เพิ่มภาษาและระดับภาษาเอง (Custom Language &amp; Levels)
-            </h3>
-          </div>
-
-          <form onSubmit={handleCustomLanguageSubmit} className="space-y-3" noValidate>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="space-y-1">
-                <label
-                  htmlFor={`${idPrefix}-lang-code`}
-                  className="block text-xs font-medium text-[var(--ink-secondary)]"
-                >
-                  รหัสภาษา (ISO Code) *
-                </label>
-                <input
-                  id={`${idPrefix}-lang-code`}
-                  type="text"
-                  maxLength={4}
-                  placeholder="เช่น ZH, DE, FR"
-                  value={customCode}
-                  onChange={(e) => {
-                    setCustomCode(e.target.value.toUpperCase());
-                    if (formError) setFormError(null);
-                  }}
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-sm uppercase text-[var(--ink-primary)] placeholder:normal-case placeholder:text-[var(--ink-hint)]"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor={`${idPrefix}-lang-tts`}
-                  className="block text-xs font-medium text-[var(--ink-secondary)]"
-                >
-                  รหัสเสียงอ่าน (TTS Locale) *
-                </label>
-                <input
-                  id={`${idPrefix}-lang-tts`}
-                  type="text"
-                  placeholder="เช่น zh-CN, de-DE, fr-FR"
-                  value={customTtsLang}
-                  onChange={(e) => {
-                    setCustomTtsLang(e.target.value);
-                    if (formError) setFormError(null);
-                  }}
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 font-mono text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor={`${idPrefix}-lang-name`}
-                  className="block text-xs font-medium text-[var(--ink-secondary)]"
-                >
-                  ชื่อภาษา (Name) *
-                </label>
-                <input
-                  id={`${idPrefix}-lang-name`}
-                  type="text"
-                  placeholder="เช่น Chinese, German"
-                  value={customName}
-                  onChange={(e) => {
-                    setCustomName(e.target.value);
-                    if (formError) setFormError(null);
-                  }}
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
-                />
-              </div>
-
-              <div className="space-y-1">
-                <label
-                  htmlFor={`${idPrefix}-lang-native`}
-                  className="block text-xs font-medium text-[var(--ink-secondary)]"
-                >
-                  ชื่อภาษาท้องถิ่น (Native Name) *
-                </label>
-                <input
-                  id={`${idPrefix}-lang-native`}
-                  type="text"
-                  placeholder="เช่น 中文, Deutsch"
-                  value={customNativeName}
-                  onChange={(e) => {
-                    setCustomNativeName(e.target.value);
-                    if (formError) setFormError(null);
-                  }}
-                  className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-1">
-              <label
-                htmlFor={`${idPrefix}-lang-system`}
-                className="block text-xs font-medium text-[var(--ink-secondary)]"
-              >
-                ชื่อระบบระดับภาษา (Level System) *
-              </label>
-              <input
-                id={`${idPrefix}-lang-system`}
-                type="text"
-                placeholder="เช่น HSK 1–6, Goethe A1–C1"
-                value={customLevelSystem}
-                onChange={(e) => {
-                  setCustomLevelSystem(e.target.value);
-                  if (formError) setFormError(null);
-                }}
-                className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor={`${idPrefix}-lang-levels`}
-                className="block text-xs font-medium text-[var(--ink-secondary)]"
-              >
-                รายการระดับภาษา (คั่นด้วยเครื่องหมายจุลภาค) *
-              </label>
-              <input
-                id={`${idPrefix}-lang-levels`}
-                type="text"
-                placeholder="เช่น HSK 1, HSK 2, HSK 3"
-                value={customLevelsInput}
-                onChange={(e) => {
-                  setCustomLevelsInput(e.target.value);
-                  if (formError) setFormError(null);
-                }}
-                className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
-              />
-              {parsedCustomLevels.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  <span className="tabular-nums text-xs text-[var(--ink-hint)]">
-                    จะสร้าง {parsedCustomLevels.length} ระดับ:
-                  </span>
-                  {parsedCustomLevels.map((lvl) => (
-                    <span
-                      key={lvl}
-                      className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 py-0.5 text-xs text-[var(--ink-primary)]"
+                    <button
+                      type="submit"
+                      disabled={isAddingLanguage}
+                      className="tactile-press inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-3.5 py-2 text-xs font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] disabled:opacity-50"
                     >
-                      {lvl}
-                    </span>
-                  ))}
+                      <IconPlus size={14} />
+                      <span>{isAddingLanguage ? 'กำลังเพิ่ม...' : 'เพิ่มภาษาเข้าแอป'}</span>
+                    </button>
+                  </form>
                 </div>
-              )}
-            </div>
-
-            {formError && (
-              <div
-                role="alert"
-                className="flex items-start gap-2 rounded-[var(--radius-sm)] border border-[var(--status-again-border)] bg-[var(--status-again-bg)] px-3 py-2 text-xs text-[var(--status-again-fg)]"
-              >
-                <IconAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{formError}</span>
               </div>
-            )}
-
-            {formSuccess && (
-              <div
-                role="status"
-                className="flex items-start gap-2 rounded-[var(--radius-sm)] border border-[var(--status-good-border)] bg-[var(--status-good-bg)] px-3 py-2 text-xs text-[var(--status-good-fg)]"
-              >
-                <IconCheck className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>{formSuccess}</span>
-              </div>
-            )}
-
-            <button
-              type="submit"
-              disabled={isAddingLanguage}
-              className="tactile-press inline-flex items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--btn-primary-fg)] transition-colors hover:bg-[var(--btn-primary-hover)] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <IconPlus className="h-4 w-4" />
-              <span>{isAddingLanguage ? 'กำลังบันทึก...' : 'เพิ่มภาษาและระดับ'}</span>
-            </button>
-          </form>
-        </section>
-
-        <hr className="border-t border-[var(--border-hairline)]" />
-
-        {/* Section 5: Backup & Data Portability */}
-        <section aria-labelledby={`${idPrefix}-backup-heading`} className="space-y-3">
-          <div className="flex items-center gap-2">
-            <IconDownload className="h-4 w-4 text-[var(--accent-primary)]" />
-            <h3
-              id={`${idPrefix}-backup-heading`}
-              className="text-sm font-semibold text-[var(--ink-primary)]"
-            >
-              สำรองข้อมูล (Backup &amp; Restore)
-            </h3>
-          </div>
-
-          <div
-            className={`flex items-start gap-2.5 rounded-[var(--radius-md)] border p-3.5 text-xs ${
-              backupStatus.isWarning
-                ? 'border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] text-[var(--status-hard-fg)]'
-                : 'border-[var(--status-good-border)] bg-[var(--status-good-bg)] text-[var(--status-good-fg)]'
-            }`}
-          >
-            {backupStatus.isWarning ? (
-              <IconAlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            ) : (
-              <IconCheck className="mt-0.5 h-4 w-4 shrink-0" />
-            )}
-            <div className="space-y-1">
-              {backupStatus.formattedDate ? (
-                <>
-                  <p className="font-medium">
-                    สำรองข้อมูลล่าสุด:{' '}
-                    <span className="tabular-nums">{backupStatus.formattedDate}</span>
-                    {backupStatus.daysAgo !== null && backupStatus.daysAgo > 0 && (
-                      <span className="tabular-nums"> ({backupStatus.daysAgo} วันที่แล้ว)</span>
-                    )}
-                  </p>
-                  {backupStatus.isWarning ? (
-                    <p>
-                      ไม่ได้สำรองข้อมูลเกิน {BACKUP_WARNING_DAYS} วันแล้ว แนะนำให้ส่งออกไฟล์{' '}
-                      <span className="font-mono">.json</span> เก็บไว้เพื่อความปลอดภัย
-                    </p>
-                  ) : (
-                    <p>ข้อมูลทุกภาษา ประวัติ FSRS และการตั้งค่าอยู่ในเครื่องของคุณพร้อมย้ายได้ตลอดเวลา</p>
-                  )}
-                </>
-              ) : (
-                <>
-                  <p className="font-medium">ยังไม่เคยสำรองข้อมูล</p>
-                  <p>
-                    ข้อมูลทั้งหมดเก็บแบบ Local-First ใน IndexedDB ของเบราว์เซอร์ แนะนำให้ส่งออกไฟล์{' '}
-                    <span className="font-mono">.json</span> เก็บสำรองไว้เป็นระยะ
-                  </p>
-                </>
-              )}
             </div>
           </div>
-
-          <button
-            type="button"
-            onClick={onOpenBackup}
-            className="tactile-press inline-flex w-full items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-medium text-[var(--ink-primary)] transition-colors hover:bg-[var(--bg-hover)]"
-          >
-            <IconDownload className="h-4 w-4" />
-            <span>เปิดหน้าต่างสำรอง/กู้คืน (.json)</span>
-          </button>
-        </section>
+        )}
       </div>
     </Drawer>
   );

@@ -1,7 +1,12 @@
 /* ==========================================================================
    Motion & Chromium Anti-Blur Rules
-   Reference: docs/DESIGN_SPEC.md Section 3
+   Reference: docs/DESIGN_SPEC.md Section 3 + Hallmark Motion Language
    ========================================================================== */
+
+/* Elevated tactile card surface (hairline + whisper shadow + top inset) */
+.surface-card {
+  box-shadow: var(--surface-shadow), var(--surface-inset);
+}
 
 /* 3D Card Flip (Zero Layout Shift via CSS Grid 1/1 stacking) */
 .card-scene {
@@ -12,11 +17,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   transform-style: preserve-3d;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 280ms var(--ease-out);
   transform: none;
 }
 
-/* Never keep will-change: transform permanently; apply only during 260ms flip */
+/* Never keep will-change: transform permanently; apply only during flip */
 .card-3d.is-flipping {
   will-change: transform;
 }
@@ -31,22 +36,122 @@
   min-width: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  box-shadow: var(--surface-shadow), var(--surface-inset);
 }
 
 .card-face-back {
   transform: rotateY(180deg);
 }
 
-/* Tactile Micro-Press: translateY(1px) instead of scale(0.98) to prevent subpixel text blur */
+/* Tactile Micro-Press: GPU-only translateY (never scale(0.98) to prevent text blur) */
 .tactile-press {
   transition:
-    transform 120ms ease,
-    background-color 140ms ease,
-    border-color 140ms ease;
+    transform var(--dur-micro) var(--ease-out),
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    color var(--dur-micro) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out);
+}
+
+.tactile-press:hover:not(:disabled) {
+  transform: translateY(-0.5px);
 }
 
 .tactile-press:active:not(:disabled) {
   transform: translateY(1px);
+}
+
+/* View & Panel Entrance (Smooth orchestrated glide when switching tabs/levels) */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.view-enter {
+  animation: view-enter var(--dur-short) var(--ease-out) both;
+}
+
+/* Drawer Enter / Exit (Exponential ease-out enter, faster ease-in exit) */
+@keyframes drawer-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawer-backdrop-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes drawer-slide-in {
+  from {
+    opacity: 0.4;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawer-slide-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+.drawer-backdrop-enter {
+  animation: drawer-backdrop-in var(--dur-short) var(--ease-out) forwards;
+}
+
+.drawer-backdrop-exit {
+  animation: drawer-backdrop-out 170ms var(--ease-in) forwards;
+}
+
+.drawer-panel-enter {
+  animation: drawer-slide-in 260ms var(--ease-out) forwards;
+}
+
+.drawer-panel-exit {
+  animation: drawer-slide-out 180ms var(--ease-in) forwards;
+}
+
+/* CSS Grid Accordion (Smooth 0fr -> 1fr without animating height) */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-short) var(--ease-in-out),
+    opacity 180ms var(--ease-out);
+}
+
+.accordion-grid[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
 }
 
 /* Deck Advance / Undo transitions (exit faster than enter, settle at transform: none) */
@@ -84,18 +189,18 @@
 }
 
 .deck-exit {
-  animation: deck-exit-left 130ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  animation: deck-exit-left 140ms var(--ease-in) forwards;
 }
 
 .deck-enter {
-  animation: deck-enter-right 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: deck-enter-right 250ms var(--ease-out) forwards;
 }
 
 .deck-enter-undo {
-  animation: deck-enter-undo 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: deck-enter-undo 250ms var(--ease-out) forwards;
 }
 
-/* Active Recall Typing Error Shake (280ms subtle horizontal shake) */
+/* Active Recall Typing Error Shake (260ms subtle horizontal shake) */
 @keyframes typing-shake {
   0%,
   100% {
@@ -116,7 +221,7 @@
 }
 
 .animate-typing-shake {
-  animation: typing-shake 280ms ease-in-out;
+  animation: typing-shake 260ms var(--ease-out);
 }
 
 /* Audio TTS Equalizer Bars */
@@ -132,7 +237,7 @@
 
 .eq-bar {
   transform-origin: bottom;
-  animation: eq-bar 640ms ease-in-out infinite;
+  animation: eq-bar 640ms var(--ease-in-out) infinite;
 }
 
 .eq-bar:nth-child(2) {
@@ -141,6 +246,53 @@
 
 .eq-bar:nth-child(3) {
   animation-delay: 280ms;
+}
+
+/* Refined Studio Range Slider (Clean cross-browser thumb & track) */
+.studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--border-hairline);
+  cursor: pointer;
+}
+
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.studio-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.studio-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-surface);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+/* Hide browser spin buttons on stepped numeric inputs */
+.no-spin::-webkit-inner-spin-button,
+.no-spin::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.no-spin {
+  -moz-appearance: textfield;
 }
 
 /* Reduced Motion: cross-fade 140ms, disable slide/shake/equalizer */
@@ -163,7 +315,7 @@
     transform: none;
     backface-visibility: visible;
     -webkit-backface-visibility: visible;
-    transition: opacity 140ms ease;
+    transition: opacity 140ms linear;
   }
 
   .card-3d .card-face-front {
@@ -186,7 +338,11 @@
     pointer-events: auto;
   }
 
+  .tactile-press:hover:not(:disabled),
   .tactile-press:active:not(:disabled),
+  .view-enter,
+  .drawer-panel-enter,
+  .drawer-panel-exit,
   .deck-exit,
   .deck-enter,
   .deck-enter-undo,
@@ -194,5 +350,9 @@
   .eq-bar {
     animation: none;
     transform: none;
+  }
+
+  .accordion-grid {
+    transition: opacity 140ms linear;
   }
 }
