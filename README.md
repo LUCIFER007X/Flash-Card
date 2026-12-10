@@ -3,6 +3,9 @@
 เว็บแอป Flashcard สำหรับเรียนหลายภาษาแบบ **ใช้งานส่วนตัว ไม่มีค่าใช้จ่าย (0 บาทถาวร)** · **Local-First** · **Offline PWA**  
 Personal Multi-Language Flashcard Web App — Zero-Cost, Local-First, Offline-Ready PWA built with **Day Packs** and **FSRS** (`ts-fsrs`).
 
+- **Live App (Vercel):** https://flash-card-eight-pi.vercel.app
+- **Repository:** https://github.com/LUCIFER007X/Flash-Card
+
 ---
 
 ## ความสามารถหลัก (Features)
@@ -37,7 +40,7 @@ Personal Multi-Language Flashcard Web App — Zero-Cost, Local-First, Offline-Re
 
 ## การติดตั้งและพัฒนาในเครื่อง (Local Development)
 
-ต้องมี **Node.js 20+** และ `npm` ติดตั้งอยู่ในเครื่อง
+ต้องมี **Node.js 24+** (`ts-fsrs` v6) และ `npm` ติดตั้งอยู่ในเครื่อง
 
 ```bash
 # 1. ติดตั้งแพ็กเกจ (Install dependencies)
@@ -103,81 +106,33 @@ resilient	/rɪˈzɪljənt/	adj.	ยืดหยุ่น ฟื้นตัว�
 
 ---
 
-## การ Deploy ฟรี 0 บาท (Free Static Deployment)
+## คลังคำศัพท์มาตรฐานในตัว (Catalog v3 — 24,470+ คำ ครบ 16 ระดับ)
 
-เนื่องจากแอปเป็น Static SPA ที่เก็บข้อมูลในเครื่องผู้ใช้ จึงสามารถ Deploy ฟรีได้ทันทีโดยไม่ต้องตั้งค่า Database หรือ Environment Variable ใดๆ
+แอปมาพร้อม Starter Pack ภาษาไทย + ระบบ **Non-Destructive Auto-Sync** ที่โหลดชุดคำศัพท์มาตรฐาน Open-Source จาก `public/packs/*.json` เข้า IndexedDB อัตโนมัติ (ไม่ทับประวัติ FSRS และไม่ลบคำที่ผู้ใช้เพิ่มเอง) โดยทุกคำของ `JP` และ `KR` มีคำแปลภาษาอังกฤษครบ 100%:
 
-### 1. Deploy บน GitHub Pages (ฟรี)
+| ภาษา | ระดับที่ครอบคลุม | จำนวนคำใน Catalog v3 | แหล่งข้อมูล Open-Source |
+| --- | --- | ---: | --- |
+| **Japanese (`JP`)** | `JLPT N5–N1` (`770 / 714 / 2,127 / 1,858 / 3,061`) | **8,530** | [OpenJLPT](https://github.com/evanclan/OpenJLPT) (`CC-BY-SA-4.0`) + [Open Anki JLPT Decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (`MIT`) |
+| **English (`EN`)** | `CEFR A1–C1` (`947 / 1,002 / 1,308 / 2,531 / 1,878`) | **7,666** | Oxford 3000/5000 + [CEFR-J 1.5 & Octanove C1](https://github.com/openlanguageprofiles/olp-en-cefrj) (`CC-BY-SA-4.0`) + WordNet + [IPA-Dict](https://github.com/open-dict-data/ipa-dict) |
+| **Korean (`KR`)** | `TOPIK Lv.1–6` (`1,330 / 1,167 / 1,114 / 2,642 / 1,257 / 764`) | **8,274** | [Open Yonsei Lv.1–6](https://github.com/Amulopapa67/open-yonsei-korean-vocabulary) + [NIKL/TOPIK Combined List](https://github.com/julienshim/combined_korean_vocabulary_list) (`MIT`) + [kengdic](https://github.com/garfieldnate/kengdic) |
 
-1. Push โค้ดขึ้น GitHub Repository (เช่น `https://github.com/<username>/Flash-Card`)
-2. ตั้งค่า base path ให้ตรงกับชื่อ Repository ตอน Build (หรือกำหนด `base: '/Flash-Card/'` ใน `vite.config.ts`)
-3. สร้างไฟล์ `.github/workflows/deploy.yml`:
+สามารถสร้างไฟล์ชุดข้อมูลใหม่ได้ตลอดด้วยคำสั่ง `node scripts/build-catalog-packs.mjs`
 
-```yaml
-name: Deploy to GitHub Pages
+---
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+## การ Deploy ฟรี 0 บาทบน Vercel (Production)
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+โปรเจกต์ตั้งค่า [vercel.json](./vercel.json) และ `engines.node: "24.x"` ไว้พร้อมใช้งานและเชื่อมต่อ Auto-Deploy กับ GitHub แล้ว:
 
-concurrency:
-  group: pages
-  cancel-in-progress: true
+### วิธีที่ A: Auto-Deploy ผ่าน GitHub (ใช้งานอยู่ปัจจุบัน)
+- ทุกครั้งที่ `git push origin main` ระบบ Vercel จะ build (`npm run build`) และอัปเดตหน้าเว็บที่ https://flash-card-eight-pi.vercel.app ให้อัตโนมัติ
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      - run: npm ci
-      - run: npm run test
-      - run: npm run typecheck
-      - run: npx vite build --base=/${{ github.event.repository.name }}/
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
-
-4. ไปที่ **Repository Settings → Pages → Source** เลือก **GitHub Actions**
-5. ทุกครั้งที่ Push ขึ้น `main` เว็บจะถูก Build และ Deploy อัตโนมัติที่ `https://<username>.github.io/<repo-name>/`
-
-### 2. Deploy บน Cloudflare Pages (ฟรี, Custom Domain & Root Path)
-
-#### วิธีที่ A: เชื่อมต่อผ่าน Git (แนะนำ)
-1. เข้า [Cloudflare Dashboard](https://dash.cloudflare.com/) → **Workers & Pages → Create → Pages → Connect to Git**
-2. เลือก Repository ของคุณ
-3. ตั้งค่า Build ดังนี้:
-   - **Framework preset:** `Vite`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Environment variable (ถ้าจำเป็น):** `NODE_VERSION = 20`
-4. กด **Save and Deploy** — ได้ URL ฟรีแบบ `https://<project>.pages.dev` รองรับ HTTPS และ PWA ทันที
-
-#### วิธีที่ B: Deploy ตรงจากเครื่องด้วย Wrangler CLI
+### วิธีที่ B: Deploy ตรงผ่าน Vercel CLI
 ```bash
-npm run build
-npx wrangler pages deploy dist --project-name=flash-card
+vercel --prod --yes
 ```
+
+*(ทางเลือกอื่น: รองรับ Cloudflare Pages ด้วยเช่นกัน — ตั้งค่า Framework เป็น `Vite`, Build command `npm run build`, Output directory `dist` และ `NODE_VERSION = 24`)*
 
 ---
 

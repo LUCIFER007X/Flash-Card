@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
@@ -20,19 +28,36 @@ import {
   type ThemeName,
   type UserSettings,
 } from '@/domain/types';
-import { DayPackGrid } from '@/features/days/DayPackGrid';
 import { MobileTopBar } from '@/features/navigation/MobileTopBar';
 import { Sidebar } from '@/features/navigation/Sidebar';
 import type { LevelSummary } from '@/features/navigation/types';
-import { SettingsDrawer } from '@/features/settings/SettingsDrawer';
 import {
   StudyWorkspace,
   type StudySessionSource,
 } from '@/features/study/StudyWorkspace';
-import { BackupDrawer } from '@/features/vault/BackupDrawer';
-import { BulkImportDrawer } from '@/features/vault/BulkImportDrawer';
-import { QuickAddDrawer } from '@/features/vault/QuickAddDrawer';
-import { WordVaultView } from '@/features/vault/WordVaultView';
+
+const DayPackGrid = lazy(() =>
+  import('@/features/days/DayPackGrid').then((m) => ({ default: m.DayPackGrid })),
+);
+const WordVaultView = lazy(() =>
+  import('@/features/vault/WordVaultView').then((m) => ({ default: m.WordVaultView })),
+);
+const QuickAddDrawer = lazy(() =>
+  import('@/features/vault/QuickAddDrawer').then((m) => ({ default: m.QuickAddDrawer })),
+);
+const BulkImportDrawer = lazy(() =>
+  import('@/features/vault/BulkImportDrawer').then((m) => ({
+    default: m.BulkImportDrawer,
+  })),
+);
+const BackupDrawer = lazy(() =>
+  import('@/features/vault/BackupDrawer').then((m) => ({ default: m.BackupDrawer })),
+);
+const SettingsDrawer = lazy(() =>
+  import('@/features/settings/SettingsDrawer').then((m) => ({
+    default: m.SettingsDrawer,
+  })),
+);
 import { useTheme } from '@/hooks/useTheme';
 import {
   syncAllCatalogPacks,
@@ -608,34 +633,50 @@ export function App() {
           )}
 
           {activeTab === 'days' && (
-            <DayPackGrid
-              level={selectedLevel}
-              dayPacks={currentLevelDayPacks}
-              levelCards={currentLevelCards}
-              latestRatings={currentLevelRatings}
-              onDrillDay={handleDrillDay}
-              onOpenQuickAdd={(dayPackId) =>
-                setQuickAddState({ open: true, dayPackId })
+            <Suspense
+              fallback={
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
+                  กำลังโหลดชุดคำศัพท์รายวัน...
+                </div>
               }
-              onOpenBulkImport={() => setBulkImportOpen(true)}
-            />
+            >
+              <DayPackGrid
+                level={selectedLevel}
+                dayPacks={currentLevelDayPacks}
+                levelCards={currentLevelCards}
+                latestRatings={currentLevelRatings}
+                onDrillDay={handleDrillDay}
+                onOpenQuickAdd={(dayPackId) =>
+                  setQuickAddState({ open: true, dayPackId })
+                }
+                onOpenBulkImport={() => setBulkImportOpen(true)}
+              />
+            </Suspense>
           )}
 
           {activeTab === 'vault' && (
-            <WordVaultView
-              language={selectedLanguage}
-              levels={currentLanguageLevels}
-              selectedLevel={selectedLevel}
-              allLanguageCards={currentLanguageCards}
-              allLanguageDayPacks={currentLanguageDayPacks}
-              latestRatingsByLevel={latestRatingsByLevel}
-              onOpenQuickAdd={(dayPackId) =>
-                setQuickAddState({ open: true, dayPackId })
+            <Suspense
+              fallback={
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
+                  กำลังโหลดคลังคำศัพท์...
+                </div>
               }
-              onOpenBulkImport={() => setBulkImportOpen(true)}
-              onOpenBackup={() => setBackupOpen(true)}
-              onDataMutated={refreshData}
-            />
+            >
+              <WordVaultView
+                language={selectedLanguage}
+                levels={currentLanguageLevels}
+                selectedLevel={selectedLevel}
+                allLanguageCards={currentLanguageCards}
+                allLanguageDayPacks={currentLanguageDayPacks}
+                latestRatingsByLevel={latestRatingsByLevel}
+                onOpenQuickAdd={(dayPackId) =>
+                  setQuickAddState({ open: true, dayPackId })
+                }
+                onOpenBulkImport={() => setBulkImportOpen(true)}
+                onOpenBackup={() => setBackupOpen(true)}
+                onDataMutated={refreshData}
+              />
+            </Suspense>
           )}
         </main>
       </div>
@@ -728,53 +769,63 @@ export function App() {
         </div>
       </Drawer>
 
-      {/* Feature Drawers */}
-      <QuickAddDrawer
-        open={quickAddState.open}
-        onClose={() => setQuickAddState({ open: false })}
-        language={selectedLanguage}
-        levels={currentLanguageLevels}
-        defaultLevelId={selectedLevel.id}
-        dayPacksByLevel={dayPacksByLevel}
-        defaultDayPackId={quickAddState.dayPackId}
-        wordsPerDayPack={settings.wordsPerDayPack}
-        onCreated={refreshData}
-      />
+      {/* Feature Drawers (lazy-loaded on demand) */}
+      <Suspense fallback={null}>
+        {quickAddState.open && (
+          <QuickAddDrawer
+            open={quickAddState.open}
+            onClose={() => setQuickAddState({ open: false })}
+            language={selectedLanguage}
+            levels={currentLanguageLevels}
+            defaultLevelId={selectedLevel.id}
+            dayPacksByLevel={dayPacksByLevel}
+            defaultDayPackId={quickAddState.dayPackId}
+            wordsPerDayPack={settings.wordsPerDayPack}
+            onCreated={refreshData}
+          />
+        )}
 
-      <BulkImportDrawer
-        open={bulkImportOpen}
-        onClose={() => setBulkImportOpen(false)}
-        language={selectedLanguage}
-        level={selectedLevel}
-        existingDayPacks={currentLevelDayPacks}
-        existingCardCountsByPackId={currentLevelCardCountsByPackId}
-        wordsPerDayPack={settings.wordsPerDayPack}
-        onImported={refreshData}
-      />
+        {bulkImportOpen && (
+          <BulkImportDrawer
+            open={bulkImportOpen}
+            onClose={() => setBulkImportOpen(false)}
+            language={selectedLanguage}
+            level={selectedLevel}
+            existingDayPacks={currentLevelDayPacks}
+            existingCardCountsByPackId={currentLevelCardCountsByPackId}
+            wordsPerDayPack={settings.wordsPerDayPack}
+            onImported={refreshData}
+          />
+        )}
 
-      <BackupDrawer
-        open={backupOpen}
-        onClose={() => setBackupOpen(false)}
-        currentLevel={selectedLevel}
-        currentLevelCards={currentLevelCards}
-        lastBackupAt={settings.lastBackupAt}
-        onRestored={refreshData}
-        onExported={refreshData}
-      />
+        {backupOpen && (
+          <BackupDrawer
+            open={backupOpen}
+            onClose={() => setBackupOpen(false)}
+            currentLevel={selectedLevel}
+            currentLevelCards={currentLevelCards}
+            lastBackupAt={settings.lastBackupAt}
+            onRestored={refreshData}
+            onExported={refreshData}
+          />
+        )}
 
-      <SettingsDrawer
-        open={settingsOpen}
-        onClose={() => setSettingsOpen(false)}
-        settings={settings}
-        languages={languages}
-        onUpdateSettings={handleUpdateSettings}
-        onUpdateLanguageVoice={handleUpdateLanguageVoice}
-        onAddCustomLanguage={handleAddCustomLanguage}
-        onOpenBackup={() => {
-          setSettingsOpen(false);
-          setBackupOpen(true);
-        }}
-      />
+        {settingsOpen && (
+          <SettingsDrawer
+            open={settingsOpen}
+            onClose={() => setSettingsOpen(false)}
+            settings={settings}
+            languages={languages}
+            onUpdateSettings={handleUpdateSettings}
+            onUpdateLanguageVoice={handleUpdateLanguageVoice}
+            onAddCustomLanguage={handleAddCustomLanguage}
+            onOpenBackup={() => {
+              setSettingsOpen(false);
+              setBackupOpen(true);
+            }}
+          />
+        )}
+      </Suspense>
     </div>
   );
 }

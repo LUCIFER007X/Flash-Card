@@ -202,13 +202,11 @@ export function Flashcard3D({
               )}
             </div>
 
-            {studyDirection === 'word-first' ? (
-              renderReadingToggle(frontTabIndex)
-            ) : (
-              <span className="text-xs font-medium text-[var(--ink-hint)]">
-                ความหมาย → คำศัพท์
-              </span>
-            )}
+            <span className="text-xs font-medium text-[var(--ink-hint)]">
+              {studyDirection === 'word-first'
+                ? 'คำศัพท์ → ความหมาย'
+                : 'ความหมาย → คำศัพท์'}
+            </span>
           </div>
 
           {/* Main center content */}

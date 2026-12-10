@@ -32,12 +32,12 @@
 ---
 
 ## 3. Definition of Done (นิยามความสำเร็จของเวอร์ชัน 1.0)
-- [ ] แยกโครงสร้าง **ภาษา → ระดับ (`N5–N1`, `A1–C1`, `TOPIK 1–6`) → `Day 1, Day 2...` (ละ 10 คำ)** ใช้งานได้จริงครบทุกส่วน
-- [ ] มีข้อมูล Starter Pack ตัวอย่างที่ถูกต้องตามภาษาสำหรับ **JP, EN, KR** พร้อมใช้งานทันทีเมื่อเปิดเว็บครั้งแรก
-- [ ] ทบทวนได้ทั้งโหมด **Daily Routine** (FSRS + Daily Cap) และ **Drill by Day** (ทั้งหมด / เฉพาะคำที่พลาด)
-- [ ] รองรับทั้ง **3D Flip Card** และ **Typing Active Recall** + สลับด้านการ์ด (Word ↔ Meaning) + ซ่อน/แสดงคำอ่าน (Furigana / IPA / Romanization)
-- [ ] เสียงอ่าน Web Speech API (`1.0x` / `0.7x`) พร้อมหน้า Settings เลือก Voice แยกต่อภาษา
-- [ ] คลังคำศัพท์ (Word Vault Table) ค้นหา/กรองตาม Level, Day, Status + Quick-Add + Bulk Import TSV/CSV (แบ่งลง Day ละ 10 คำอัตโนมัติ) + Export/Import Full Backup `.json`
-- [ ] สลับธีม **Kanso Paper (Light)** และ **Mono Studio (Dark)** ได้สมบูรณ์ Contrast ≥ 4.5:1 ทั้งสองธีม
-- [ ] ผ่าน Unit Tests (`Vitest`: FSRS queue + Day Pack splitter + TSV/JSON parser) และตรวจสอบ UI จริงบนเบราว์เซอร์ทั้ง Desktop (`1280px+`) และ Mobile (`390px`)
-- [ ] ติดตั้งเป็น PWA Offline ได้และ Build static (`npm run build`) ผ่าน 0 error พร้อม Deploy ฟรีบน GitHub Pages / Cloudflare Pages
+- [x] แยกโครงสร้าง **ภาษา → ระดับ (`N5–N1`, `A1–C1`, `TOPIK 1–6`) → `Day 1, Day 2...` (ละ 10 คำ)** ใช้งานได้จริงครบทุกส่วน
+- [x] มีข้อมูล Starter Pack ตัวอย่างที่ถูกต้องตามภาษาสำหรับ **JP, EN, KR** พร้อมใช้งานทันทีเมื่อเปิดเว็บครั้งแรก (ขยายเพิ่มเป็น Catalog v3 ครบ 24,470+ คำ พร้อมคำแปลอังกฤษครบ 100% สำหรับ JP/KR)
+- [x] ทบทวนได้ทั้งโหมด **Daily Routine** (FSRS + Daily Cap) และ **Drill by Day** (ทั้งหมด / เฉพาะคำที่พลาด)
+- [x] รองรับทั้ง **3D Flip Card** และ **Typing Active Recall** + สลับด้านการ์ด (Word ↔ Meaning) + ซ่อน/แสดงคำอ่าน (Furigana / IPA / Romanization)
+- [x] เสียงอ่าน Web Speech API (`1.0x` / `0.7x`) พร้อมหน้า Settings เลือก Voice แยกต่อภาษา
+- [x] คลังคำศัพท์ (Word Vault Table) ค้นหา/กรองตาม Level, Day, Status + Quick-Add + Bulk Import TSV/CSV (แบ่งลง Day ละ 10 คำอัตโนมัติ) + Export/Import Full Backup `.json`
+- [x] สลับธีม **Kanso Paper (Light)** และ **Mono Studio (Dark)** ได้สมบูรณ์ Contrast ≥ 4.5:1 ทั้งสองธีม
+- [x] ผ่าน Unit Tests (`Vitest`: FSRS queue + Day Pack splitter + TSV/JSON parser + IndexedDB + Catalog Sync) และตรวจสอบ UI จริงบนเบราว์เซอร์ทั้ง Desktop (`1280px+`) และ Mobile (`390px`)
+- [x] ติดตั้งเป็น PWA Offline ได้และ Build static (`npm run build`) ผ่าน 0 error พร้อม Deploy ฟรีบน Vercel (`https://flash-card-eight-pi.vercel.app`)
