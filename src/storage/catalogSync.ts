@@ -3,6 +3,7 @@ import { createInitialSrsState } from '@/domain/srs';
 import type { Card } from '@/domain/types';
 import { db, type FlashcardDB } from './db';
 import { getSettings } from './repositories';
+import { buildStarterDataset } from './seed';
 
 export type CatalogEntryTuple = readonly [
   word: string,
@@ -176,6 +177,37 @@ function yieldToMainThread(): Promise<void> {
 
 let inFlightSync: Promise<CatalogSyncProgress> | null = null;
 
+/**
+ * Non-destructively updates existing JP/KR starter cards in IndexedDB to include
+ * bilingual Thai + English meanings (e.g. "น้ำ · water") without modifying FSRS state.
+ */
+export async function backfillStarterEnglishMeanings(
+  database: FlashcardDB = db,
+): Promise<number> {
+  const starter = buildStarterDataset(0);
+  const targetCards = starter.cards.filter(
+    (card) => card.languageId === 'jp' || card.languageId === 'kr',
+  );
+  let updatedCount = 0;
+
+  await database.transaction('rw', database.cards, async () => {
+    for (const template of targetCards) {
+      const existing = await database.cards.get(template.id);
+      if (!existing) continue;
+      // Only enrich legacy Thai-only starter meanings that lack Latin/English text
+      if (!/[A-Za-z]/.test(existing.meaning) && existing.meaning !== template.meaning) {
+        await database.cards.put({
+          ...existing,
+          meaning: template.meaning,
+        });
+        updatedCount += 1;
+      }
+    }
+  });
+
+  return updatedCount;
+}
+
 export function syncAllCatalogPacks(
   options: SyncAllCatalogPacksOptions = {},
 ): Promise<CatalogSyncProgress> {
@@ -186,6 +218,7 @@ export function syncAllCatalogPacks(
   }
 
   const run = (async (): Promise<CatalogSyncProgress> => {
+    await backfillStarterEnglishMeanings(database);
     const baseUrl = options.baseUrl ?? import.meta.env.BASE_URL ?? '/';
     const fetcher = options.fetcher ?? fetch;
 

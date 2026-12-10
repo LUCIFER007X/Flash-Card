@@ -47,7 +47,7 @@ export default defineConfig({
             urlPattern: /\/packs\/.*\.json$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'flashcard-catalog-packs-v2',
+              cacheName: 'flashcard-catalog-packs-v3',
               expiration: {
                 maxEntries: 32,
                 maxAgeSeconds: 60 * 60 * 24 * 90,

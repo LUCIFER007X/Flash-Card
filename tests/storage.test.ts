@@ -54,6 +54,9 @@ describe('storage/seed & repositories (IndexedDB)', () => {
         expect(card.word.trim().length).toBeGreaterThan(0);
         expect(card.reading.trim().length).toBeGreaterThan(0);
         expect(card.meaning.trim().length).toBeGreaterThan(0);
+        if (card.languageId === 'jp' || card.languageId === 'kr') {
+          expect(card.meaning).toMatch(/[A-Za-z]/);
+        }
         expect(card.example.trim().length).toBeGreaterThan(0);
         expect(card.exampleTrans.trim().length).toBeGreaterThan(0);
       }

@@ -1,6 +1,7 @@
 import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
+  backfillStarterEnglishMeanings,
   mergeCatalogPackIntoLevel,
   syncAllCatalogPacks,
   type CatalogLevelPack,
@@ -86,7 +87,7 @@ describe('storage/catalogSync', () => {
     expect(afterN5).toHaveLength(20 + 1 + 12);
 
     const mizuAfter = afterN5.find((c) => c.id === mizu.id)!;
-    expect(mizuAfter.meaning).toBe('น้ำ');
+    expect(mizuAfter.meaning).toBe('น้ำ · water');
     expect(mizuAfter.srs.state).toBe('Review');
     expect(mizuAfter.srs.reps).toBe(1);
 
@@ -165,5 +166,24 @@ describe('storage/catalogSync', () => {
       database: testDb,
     });
     expect(offline.status).toBe('offline');
+  });
+
+  it('backfills English glosses onto legacy Thai-only JP/KR starter cards without altering SRS progress', async () => {
+    await seedDatabaseIfEmpty(testDb);
+    const legacy = (await testDb.cards.get('jp-n5-day-1-01'))!;
+    await testDb.cards.put({
+      ...legacy,
+      meaning: 'น้ำ',
+      srs: { ...legacy.srs, state: 'Review', reps: 5, stability: 12 },
+    });
+
+    const updated = await backfillStarterEnglishMeanings(testDb);
+    expect(updated).toBe(1);
+
+    const after = (await testDb.cards.get('jp-n5-day-1-01'))!;
+    expect(after.meaning).toBe('น้ำ · water');
+    expect(after.srs.state).toBe('Review');
+    expect(after.srs.reps).toBe(5);
+    expect(after.srs.stability).toBe(12);
   });
 });

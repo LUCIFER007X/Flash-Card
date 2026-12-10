@@ -1,106 +1,106 @@
 {
-  "catalogVersion": 2,
-  "generatedAt": "2026-12-10T08:37:01.279Z",
-  "totalWords": 17014,
+  "catalogVersion": 3,
+  "generatedAt": "2026-12-10T08:59:50.683Z",
+  "totalWords": 24470,
   "sources": [
     {
       "languageId": "jp",
-      "name": "OpenJLPT (JMdict / Tatoeba)",
+      "name": "OpenJLPT (JMdict / Tatoeba) + Open Anki JLPT Decks (Tanos)",
       "url": "https://github.com/evanclan/OpenJLPT",
-      "license": "CC-BY-SA-4.0"
+      "license": "CC-BY-SA-4.0 / MIT"
     },
     {
       "languageId": "en",
-      "name": "Oxford 3000 & 5000 CEFR Wordlist",
-      "url": "https://github.com/winterdl/oxford-5000-vocabulary-audio-definition",
-      "license": "Open Educational Reference"
+      "name": "Oxford 3000/5000 + CEFR-J 1.5 + Octanove C1 + WordNet + IPA-Dict",
+      "url": "https://github.com/openlanguageprofiles/olp-en-cefrj",
+      "license": "CC-BY-SA-4.0 / Open Educational"
     },
     {
       "languageId": "kr",
-      "name": "Open Yonsei Korean Vocabulary (Lv.1–6 / NIKL)",
-      "url": "https://github.com/Amulopapa67/open-yonsei-korean-vocabulary",
-      "license": "Open Source"
+      "name": "Open Yonsei Lv.1–6 + Official NIKL/TOPIK Combined List + kengdic (EN)",
+      "url": "https://github.com/julienshim/combined_korean_vocabulary_list",
+      "license": "MIT / Open Source"
     }
   ],
   "levels": {
     "jp-n5": {
       "languageId": "jp",
-      "count": 674,
+      "count": 770,
       "file": "packs/jp-n5.json"
     },
     "jp-n4": {
       "languageId": "jp",
-      "count": 628,
+      "count": 714,
       "file": "packs/jp-n4.json"
     },
     "jp-n3": {
       "languageId": "jp",
-      "count": 1641,
+      "count": 2127,
       "file": "packs/jp-n3.json"
     },
     "jp-n2": {
       "languageId": "jp",
-      "count": 1776,
+      "count": 1858,
       "file": "packs/jp-n2.json"
     },
     "jp-n1": {
       "languageId": "jp",
-      "count": 2976,
+      "count": 3061,
       "file": "packs/jp-n1.json"
     },
     "en-a1": {
       "languageId": "en",
-      "count": 883,
+      "count": 947,
       "file": "packs/en-a1.json"
     },
     "en-a2": {
       "languageId": "en",
-      "count": 864,
+      "count": 1002,
       "file": "packs/en-a2.json"
     },
     "en-b1": {
       "languageId": "en",
-      "count": 792,
+      "count": 1308,
       "file": "packs/en-b1.json"
     },
     "en-b2": {
       "languageId": "en",
-      "count": 1415,
+      "count": 2531,
       "file": "packs/en-b2.json"
     },
     "en-c1": {
       "languageId": "en",
-      "count": 1309,
+      "count": 1878,
       "file": "packs/en-c1.json"
     },
     "kr-t1": {
       "languageId": "kr",
-      "count": 989,
+      "count": 1330,
       "file": "packs/kr-t1.json"
     },
     "kr-t2": {
       "languageId": "kr",
-      "count": 785,
+      "count": 1167,
       "file": "packs/kr-t2.json"
     },
     "kr-t3": {
       "languageId": "kr",
-      "count": 578,
+      "count": 1114,
       "file": "packs/kr-t3.json"
     },
     "kr-t4": {
       "languageId": "kr",
-      "count": 485,
+      "count": 2642,
       "file": "packs/kr-t4.json"
     },
     "kr-t5": {
       "languageId": "kr",
-      "count": 783,
+      "count": 1257,
       "file": "packs/kr-t5.json"
     },
     "kr-t6": {
       "languageId": "kr",
-      "count": 436,
+      "count": 764,
       "file": "packs/kr-t6.json"
     }
   }
