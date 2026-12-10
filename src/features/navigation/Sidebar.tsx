@@ -42,18 +42,21 @@ export function Sidebar({
   return (
     <aside
       aria-label="เมนูภาษาและระดับ"
-      className="hidden md:flex md:sticky md:top-0 md:h-screen w-[248px] shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-sidebar)] text-[var(--ink-primary)]"
+      className="apple-glass hidden md:flex md:sticky md:top-0 md:h-screen w-[252px] shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-sidebar)] text-[var(--ink-primary)]"
     >
-      <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] px-4 py-3.5">
-        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]">
-          <IconLayers size={15} />
+      <div className="flex items-center gap-2.5 px-4 pt-4 pb-3.5">
+        <span
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]"
+          style={{ boxShadow: '0 2px 8px rgba(0, 122, 255, 0.28)' }}
+        >
+          <IconLayers size={16} />
         </span>
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-semibold leading-tight tracking-tight text-[var(--ink-primary)]">
             Flash-Card
           </div>
           <div className="truncate text-xs leading-tight text-[var(--ink-hint)]">
-            Mono Studio · Local-First
+            Local-First · Offline
           </div>
         </div>
       </div>
@@ -78,17 +81,17 @@ export function Sidebar({
                   type="button"
                   onClick={() => onSelectLanguage(language.id)}
                   aria-expanded={isSelectedLang}
-                  className={`tactile-press flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border px-2 py-2 text-left transition-colors ${
+                  className={`tactile-press flex w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-sm)] border px-2.5 py-2 text-left transition-colors ${
                     isSelectedLang
-                      ? 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+                      ? 'border-transparent bg-[var(--accent-soft)] text-[var(--accent-primary)]'
                       : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   <span
-                    className={`inline-flex min-w-[2.125rem] shrink-0 items-center justify-center rounded-[var(--radius-sm)] border px-1.5 py-0.5 font-mono text-xs font-semibold leading-none ${
+                    className={`inline-flex min-w-[2.125rem] shrink-0 items-center justify-center rounded-[7px] px-1.5 py-1 font-mono text-xs font-semibold leading-none ${
                       isSelectedLang
-                        ? 'border-[var(--accent-primary)] bg-[var(--bg-active)] text-[var(--ink-primary)]'
-                        : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)]'
+                        ? 'bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
+                        : 'bg-[var(--bg-seg)] text-[var(--ink-secondary)]'
                     }`}
                   >
                     {language.code}
@@ -156,7 +159,7 @@ export function Sidebar({
                                 }
                                 className={`tactile-press relative flex w-full cursor-pointer flex-col gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-2 text-left transition-colors ${
                                   isSelectedLevel
-                                    ? 'border-[var(--border-strong)] bg-[var(--bg-active)] text-[var(--ink-primary)]'
+                                    ? 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[var(--pill-shadow)]'
                                     : 'border-transparent text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
                                 }`}
                               >
@@ -242,11 +245,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={
-              isDark
-                ? 'สลับเป็นธีมสว่าง Kanso Paper'
-                : 'สลับเป็นธีมมืด Mono Studio'
-            }
+            aria-label={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
             className="tactile-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
           >
             {isDark ? <IconSun size={15} /> : <IconMoon size={15} />}

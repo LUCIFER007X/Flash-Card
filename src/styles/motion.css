@@ -3,9 +3,15 @@
    Reference: docs/DESIGN_SPEC.md Section 3 + Hallmark Motion Language
    ========================================================================== */
 
-/* Elevated tactile card surface (hairline + whisper shadow + top inset) */
+/* Elevated tactile Apple card surface (hairline + ambient shadow + top sheen) */
 .surface-card {
   box-shadow: var(--surface-shadow), var(--surface-inset);
+}
+
+/* Apple Frosted Translucent Glass Material (Sidebar & Sticky Bars) */
+.apple-glass {
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
 }
 
 /* 3D Card Flip (Zero Layout Shift via CSS Grid 1/1 stacking) */
@@ -157,20 +163,20 @@
   box-shadow: var(--surface-shadow);
 }
 
-/* Sliding Segmented Tab Pill Indicator */
+/* Sliding Segmented Tab Pill Indicator (Apple Segmented Control) */
 .tab-indicator {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 3px;
+  bottom: 3px;
   left: 0;
   pointer-events: none;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-hairline);
+  border-radius: calc(var(--radius-sm) - 1px);
+  border: 0.5px solid var(--border-hairline);
   background-color: var(--bg-surface);
-  box-shadow: var(--surface-shadow);
+  box-shadow: var(--pill-shadow);
   transition:
-    transform 240ms var(--ease-out),
-    width 240ms var(--ease-out),
+    transform 260ms var(--ease-spring),
+    width 260ms var(--ease-spring),
     opacity 160ms var(--ease-out);
 }
 

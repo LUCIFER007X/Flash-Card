@@ -642,33 +642,33 @@ export function App() {
 
       {/* Main Content Canvas */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5 md:px-8 md:py-4">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <header className="px-4 pt-5 pb-3 md:px-8 md:pt-7 md:pb-4">
+          <div className="mx-auto flex w-full max-w-5xl flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between">
             <div key={selectedLevel.id} className="view-header-enter min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-hint)]">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--ink-hint)]">
                 <span className="font-mono font-semibold text-[var(--ink-secondary)]">
                   {selectedLanguage.code}
                 </span>
-                <span>/</span>
+                <span>·</span>
                 <span>{selectedLanguage.name}</span>
-                <span>/</span>
-                <span className="font-medium text-[var(--ink-primary)]">
-                  {selectedLevel.label}
+                <span>·</span>
+                <span className="text-[var(--ink-secondary)]">
+                  {selectedLanguage.nativeName}
                 </span>
               </div>
-              <h1 className="mt-0.5 truncate text-lg font-semibold tracking-tight text-[var(--ink-primary)] sm:text-xl">
+              <h1 className="mt-0.5 truncate text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-[26px]">
                 {selectedLevel.label}
-                <span className="ml-2 text-sm font-normal text-[var(--ink-secondary)]">
+                <span className="ml-2.5 text-sm font-normal text-[var(--ink-secondary)]">
                   {selectedLevel.subtitle}
                 </span>
               </h1>
             </div>
 
-            {/* Primary View Switcher with GPU Sliding Pill Indicator */}
+            {/* Apple Segmented Control with GPU Sliding Pill Indicator */}
             <nav
               ref={setMainNavContainer}
               aria-label="มุมมองหลัก"
-              className="no-scrollbar relative flex w-full max-w-full shrink-0 items-center justify-between overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1 [scrollbar-width:none] sm:inline-flex sm:w-auto sm:justify-start [&::-webkit-scrollbar]:hidden"
+              className="no-scrollbar relative flex w-full max-w-full shrink-0 items-center justify-between overflow-x-auto rounded-[12px] bg-[var(--bg-seg)] p-[3px] [scrollbar-width:none] sm:inline-flex sm:w-auto sm:justify-start [&::-webkit-scrollbar]:hidden"
             >
               <span
                 aria-hidden="true"

@@ -86,7 +86,7 @@ export function Drawer({
   return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className={`fixed inset-0 bg-black/45 backdrop-blur-[3px] ${
+        className={`fixed inset-0 bg-black/38 backdrop-blur-[8px] ${
           isExiting ? 'drawer-backdrop-exit' : 'drawer-backdrop-enter'
         }`}
         aria-hidden="true"
@@ -100,16 +100,16 @@ export function Drawer({
         aria-labelledby={titleId}
         aria-describedby={subtitle ? subtitleId : undefined}
         tabIndex={-1}
-        className={`relative z-10 flex h-full flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] ${
+        className={`relative z-10 flex h-full flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:rounded-l-[22px] ${
           isExiting ? 'drawer-panel-exit' : 'drawer-panel-enter'
         } ${widthClassName}`.trim()}
-        style={{ boxShadow: '-12px 0 36px rgba(0, 0, 0, 0.16)' }}
+        style={{ boxShadow: '-16px 0 48px rgba(0, 0, 0, 0.22)' }}
       >
         <header className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
           <div className="min-w-0 flex-1">
             <h2
               id={titleId}
-              className="truncate text-base font-semibold tracking-tight text-[var(--ink-primary)]"
+              className="truncate text-lg font-bold tracking-tight text-[var(--ink-primary)]"
             >
               {title}
             </h2>
@@ -128,7 +128,7 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่าง"
-            className="tactile-press inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+            className="tactile-press inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--bg-seg)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           >
             <IconX size={16} />
           </button>

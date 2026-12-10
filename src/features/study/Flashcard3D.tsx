@@ -125,10 +125,10 @@ export function Flashcard3D({
             ? 'ฟังเสียงอ่านปกติ (คีย์ลัด R)'
             : 'เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน Web Speech API'
         }
-        className={`tactile-press inline-flex min-h-[38px] items-center gap-2 rounded-[var(--radius-sm)] border px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+        className={`tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
           isNormalSpeaking
-            ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
-            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]'
+            ? 'border-[var(--accent-border)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
+            : 'border-transparent bg-[var(--accent-soft)] text-[var(--accent-primary)] hover:opacity-90'
         }`}
       >
         {isNormalSpeaking ? <AudioEqualizer /> : <IconVolume size={16} />}
@@ -147,10 +147,10 @@ export function Flashcard3D({
             ? 'ฟังเสียงอ่านแบบช้า 0.7x'
             : 'เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน Web Speech API'
         }
-        className={`tactile-press inline-flex min-h-[38px] items-center gap-2 rounded-[var(--radius-sm)] border px-3 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+        className={`tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
           isSlowSpeaking
             ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
-            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
+            : 'border-transparent bg-[var(--bg-seg)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
         }`}
       >
         {isSlowSpeaking ? <AudioEqualizer /> : <IconVolumeSlow size={16} />}
@@ -246,7 +246,7 @@ export function Flashcard3D({
               type="button"
               tabIndex={frontTabIndex}
               onClick={stopAndRun(onFlip)}
-              className="tactile-press inline-flex min-h-[38px] items-center gap-2 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-3.5 py-1.5 text-sm font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
+              className="tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-2 rounded-full bg-[var(--btn-primary-bg)] px-4 py-1.5 text-sm font-semibold text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]"
             >
               <span>แสดงคำตอบ</span>
               <kbd className="rounded border border-current/25 px-1.5 py-0.5 font-mono text-xs leading-none opacity-85">

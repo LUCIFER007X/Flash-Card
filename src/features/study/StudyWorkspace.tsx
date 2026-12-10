@@ -618,12 +618,12 @@ function StudySessionInner({
 
         {/* Mode, Direction, Reading controls */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5">
-          {/* Mode segmented switch with sliding pill */}
+          {/* Mode segmented switch with Apple sliding pill */}
           <div
             ref={setModeContainer}
             role="group"
             aria-label="โหมดการเรียน"
-            className="relative inline-flex rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1"
+            className="relative inline-flex rounded-[11px] bg-[var(--bg-seg)] p-[3px]"
           >
             <span
               aria-hidden="true"

@@ -35,7 +35,7 @@ export function MobileTopBar({
   const isDark = theme === 'mono-dark';
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] md:hidden">
+    <header className="apple-glass sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-sidebar)] md:hidden">
       <div className="flex h-12 items-center justify-between gap-2 px-3">
         <div className="flex min-w-0 flex-1 items-center gap-1.5">
           <button
@@ -61,10 +61,10 @@ export function MobileTopBar({
                   onClick={() => onSelectLanguage(language.id)}
                   aria-pressed={isSelected}
                   aria-label={`${language.name} (${language.code})`}
-                  className={`tactile-press inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border px-2.5 font-mono text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`tactile-press inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-full border px-3 font-mono text-xs font-semibold whitespace-nowrap transition-colors ${
                     isSelected
-                      ? 'border-[var(--accent-primary)] bg-[var(--bg-active)] text-[var(--ink-primary)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                      ? 'border-transparent bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
+                      : 'border-transparent bg-[var(--bg-seg)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
                   {language.code}
@@ -78,12 +78,8 @@ export function MobileTopBar({
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={
-              isDark
-                ? 'สลับเป็นธีมสว่าง Kanso Paper'
-                : 'สลับเป็นธีมมืด Mono Studio'
-            }
-            className="tactile-press inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            aria-label={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
+            className="tactile-press inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             {isDark ? <IconSun size={17} /> : <IconMoon size={17} />}
           </button>
@@ -92,7 +88,7 @@ export function MobileTopBar({
             type="button"
             onClick={onOpenSettings}
             aria-label="เปิดการตั้งค่า"
-            className="tactile-press inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="tactile-press inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             <IconSettings size={17} />
           </button>
@@ -113,7 +109,7 @@ export function MobileTopBar({
                 onClick={() => onSelectLevel(summary.level.id)}
                 aria-current={isSelected ? 'page' : undefined}
                 title={summary.level.label}
-                className={`tactile-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
+                className={`tactile-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-colors ${
                   isSelected
                     ? 'border-[var(--btn-primary-bg)] bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)]'
                     : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'

@@ -864,12 +864,12 @@ function GrammarWorkspaceInner({
             </div>
           </div>
 
-          {/* Mode Switcher with Sliding Pill Indicator */}
+          {/* Mode Switcher with Apple Sliding Pill Indicator */}
           <div
             ref={setGrammarTabContainer}
             role="group"
             aria-label="มุมมองไวยากรณ์"
-            className="relative inline-flex shrink-0 self-start rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1 sm:self-auto"
+            className="relative inline-flex shrink-0 self-start rounded-[11px] bg-[var(--bg-seg)] p-[3px] sm:self-auto"
           >
             <span
               aria-hidden="true"
