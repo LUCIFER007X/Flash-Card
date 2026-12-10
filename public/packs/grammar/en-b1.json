@@ -1,0 +1,315 @@
+{
+  "levelId": "en-b1",
+  "languageId": "en",
+  "count": 14,
+  "entries": [
+    {
+      "id": "en-b1-g-001",
+      "pattern": "Present Perfect (for / since / already / yet)",
+      "formula": "S + have/has + V3 + for (ระยะเวลา) / since (จุดเริ่มต้น)",
+      "meaning": "เหตุการณ์ที่เริ่มในอดีตและต่อเนื่องถึงปัจจุบัน · Duration & completion up to now",
+      "explanation": "ใช้ for กับช่วงเวลา (for five years, for two weeks) และ since กับจุดเริ่มเวลา (since 2021, since Monday) ส่วน already (แล้ว) ใช้ในบอกเล่า และ yet (หรือยัง/ยังไม่) ใช้ในคำถามและปฏิเสธ",
+      "examples": [
+        {
+          "sentence": "She has lived in Osaka since 2020.",
+          "translation": "เธออาศัยอยู่ในโอซาก้ามาตั้งแต่ปี 2020"
+        },
+        {
+          "sentence": "Have you submitted the application form yet?",
+          "translation": "คุณส่งแบบฟอร์มสมัครไปแล้วหรือยัง"
+        }
+      ],
+      "cloze": {
+        "prompt": "We have worked together ___ more than six years.",
+        "answer": "for",
+        "hint": "ตามด้วยช่วงระยะเวลา (more than six years)"
+      }
+    },
+    {
+      "id": "en-b1-g-002",
+      "pattern": "Present Perfect Continuous",
+      "formula": "S + have / has + been + V-ing",
+      "meaning": "ทำต่อเนื่องมาตั้งแต่ในอดีตจนถึงตอนนี้ (เน้นความต่อเนื่อง) · Ongoing actions & visible effects",
+      "explanation": "เน้นกระบวนการหรือความยาวนานของกิจกรรมที่ทำต่อเนื่องมาจนถึงปัจจุบัน หรือกิจกรรมที่เพิ่งหยุดไปแต่ทิ้งร่องรอยชัดเจน เช่น Your hands are covered in flour—have you been baking?",
+      "examples": [
+        {
+          "sentence": "It has been raining steadily all afternoon.",
+          "translation": "ฝนตกต่อเนื่องมาตลอดทั้งบ่ายแล้ว"
+        },
+        {
+          "sentence": "How long have you been learning Korean?",
+          "translation": "คุณเรียนภาษาเกาหลีมานานแค่ไหนแล้ว"
+        }
+      ],
+      "cloze": {
+        "prompt": "I have ___ waiting at this counter for twenty minutes.",
+        "answer": "been",
+        "hint": "โครงสร้าง have/has + ___ + V-ing"
+      }
+    },
+    {
+      "id": "en-b1-g-003",
+      "pattern": "Past Perfect Simple (had + V3)",
+      "formula": "S + had + V3 (เกิดก่อน) ... S + V2 (เกิดทีหลัง)",
+      "meaning": "อดีตสมบูรณ์ — เหตุการณ์ที่เกิดจบก่อนอีกเหตุการณ์ในอดีต · Earlier past action before another past event",
+      "explanation": "ใช้จัดลำดับเหตุการณ์สองอย่างในอดีตให้ชัดเจน เหตุการณ์ที่เกิดก่อนใช้ had + V3 และเหตุการณ์ที่เกิดตามมาทีหลังใช้ Past Simple (V2) มักพบกับ by the time, before, after, already",
+      "examples": [
+        {
+          "sentence": "By the time we reached the cinema, the film had already started.",
+          "translation": "กว่าเราจะไปถึงโรงหนัง ภาพยนตร์ก็เริ่มฉายไปแล้ว"
+        },
+        {
+          "sentence": "She realized she had left her badge in the car.",
+          "translation": "เธอนึกขึ้นได้ว่าลืมบัตรพนักงานไว้ในรถ"
+        }
+      ],
+      "cloze": {
+        "prompt": "When I arrived at the station, the last bus ___ already left.",
+        "answer": "had",
+        "hint": "เหตุการณ์ที่เกิดก่อนหน้าในอดีต (Past Perfect)"
+      }
+    },
+    {
+      "id": "en-b1-g-004",
+      "pattern": "Used to / Would (Past Habits)",
+      "formula": "S + used to + V1 | S + didn't use to + V1 | S + would + V1 (action only)",
+      "meaning": "เคยทำเป็นประจำในอดีตแต่ปัจจุบันไม่ทำแล้ว · Past habits & discontinued states",
+      "explanation": "used to ใช้ได้ทั้งกับกิจวัตรและสภาพในอดีต (used to live, used to be shy) ส่วน would ใช้เล่ากิจวัตรซ้ำๆ ในอดีตได้เฉพาะกริยาการกระทำเท่านั้น ห้ามใช้ would กับสภาพ (ใช้ would live ไม่ได้)",
+      "examples": [
+        {
+          "sentence": "There used to be a bookstore on this corner.",
+          "translation": "ตรงหัวมุมนี้เคยมีร้านหนังสือมาก่อน"
+        },
+        {
+          "sentence": "Every summer, my grandfather would tell stories on the porch.",
+          "translation": "ทุกฤดูร้อน คุณตาจะเล่านิทานให้ฟังตรงระเบียงบ้าน"
+        }
+      ],
+      "cloze": {
+        "prompt": "I didn't ___ to like black coffee, but now I love it.",
+        "answer": "use",
+        "hint": "หลัง didn't ต้องตัด -d ออกจาก used to"
+      }
+    },
+    {
+      "id": "en-b1-g-005",
+      "pattern": "Second Conditional (Unreal Present)",
+      "formula": "If + S + Past Simple (were), S + would / could / might + V1",
+      "meaning": "ประโยคเงื่อนไขแบบที่ 2 — สมมติสิ่งที่ไม่เป็นจริงในปัจจุบัน · Hypothetical present/future situations",
+      "explanation": "ใช้สมมติสถานการณ์ที่ตรงข้ามความจริงตอนนี้หรือมีโอกาสเกิดน้อยมาก แม้ใช้รูปอดีตหลัง If แต่ความหมายคือปัจจุบันหรืออนาคต ในภาษาทางการนิยมใช้ were กับทุกประธาน (If I were you)",
+      "examples": [
+        {
+          "sentence": "If I had a larger balcony, I would grow herbs and tomatoes.",
+          "translation": "ถ้าฉันมีระเบียงใหญ่กว่านี้ ฉันจะปลูกสมุนไพรกับมะเขือเทศ"
+        },
+        {
+          "sentence": "If I were you, I would compare two more quotes first.",
+          "translation": "ถ้าฉันเป็นคุณ ฉันจะเปรียบเทียบใบเสนอราคาอีกสองเจ้าก่อน"
+        }
+      ],
+      "cloze": {
+        "prompt": "If we lived closer to the office, we ___ walk to work.",
+        "answer": "would",
+        "hint": "กริยาช่วยในประโยคผลลัพธ์ของ Second Conditional"
+      }
+    },
+    {
+      "id": "en-b1-g-006",
+      "pattern": "Passive Voice (Present & Past)",
+      "formula": "S + am/is/are / was/were + V3 (+ by Agent)",
+      "meaning": "ประโยคถูกกระทำ (เน้นผู้รับผลหรือการกระทำมากกว่าผู้ทำ) · Focusing on the action or recipient",
+      "explanation": "ใช้เมื่อไม่ทราบผู้กระทำ ผู้กระทำไม่สำคัญ หรืออยากเน้นผลงาน/กระบวนการในงานเขียนและข่าวสาร ผันเฉพาะกริยา to be ตาม tense ส่วนกริยาหลักเป็น V3 เสมอ",
+      "examples": [
+        {
+          "sentence": "Green tea is grown across the hills of Shizuoka.",
+          "translation": "ชาเขียวถูกปลูกทั่วเนินเขาในจังหวัดชิซึโอกะ"
+        },
+        {
+          "sentence": "This bridge was designed by a local engineer in 1984.",
+          "translation": "สะพานแห่งนี้ออกแบบโดยวิศวกรท้องถิ่นในปี 1984"
+        }
+      ],
+      "cloze": {
+        "prompt": "The museum was ___ in 1925 after a major fire.",
+        "answer": "rebuilt",
+        "hint": "V3 ของ rebuild ในประโยค Passive Voice"
+      }
+    },
+    {
+      "id": "en-b1-g-007",
+      "pattern": "Defining Relative Clauses",
+      "formula": "Noun + who (คน) / which (สิ่งของ) / that / where (สถานที่) / whose (เจ้าของ)",
+      "meaning": "อนุประโยคขยายนามแบบชี้เฉพาะ · Essential clauses identifying a noun",
+      "explanation": "ใช้ระบุให้ชัดเจนว่าหมายถึงคนหรือสิ่งของชิ้นไหนโดยไม่ใส่เครื่องหมายจุลภาค (comma) สามารถละ who/which/that ได้เมื่อทำหน้าที่เป็นกรรมของอนุประโยค (the book [that] I bought)",
+      "examples": [
+        {
+          "sentence": "The colleague who fixed the server saved us hours of work.",
+          "translation": "เพื่อนร่วมงานคนที่ซ่อมเซิร์ฟเวอร์ช่วยประหยัดเวลาทำงานของเราไปหลายชั่วโมง"
+        },
+        {
+          "sentence": "That is the café where we first discussed the project.",
+          "translation": "นั่นคือคาเฟ่ที่เราคุยเรื่องโปรเจกต์กันเป็นครั้งแรก"
+        }
+      ],
+      "cloze": {
+        "prompt": "She is the designer ___ portfolio won the national award.",
+        "answer": "whose",
+        "hint": "คำเชื่อมแสดงความเป็นเจ้าของ (ผลงานของใคร)"
+      }
+    },
+    {
+      "id": "en-b1-g-008",
+      "pattern": "Reported Speech (Statements)",
+      "formula": "S + said (that) / told + O + (that) + Tense Backshift",
+      "meaning": "การนำคำพูดผู้อื่นมาเล่าต่อ · Reporting what someone said",
+      "explanation": "เมื่อกริยานำเป็นอดีต (said, told) มักถอย tense ของคำพูดเดิมลงหนึ่งขั้น (am -> was, will -> would, have -> had) และปรับสรรพนามกับคำบอกเวลา (tomorrow -> the next day) ระวัง tell ต้องมีกรรมตามหลังเสมอ",
+      "examples": [
+        {
+          "sentence": "Tom said that he was looking for a quieter apartment.",
+          "translation": "ทอมบอกว่าเขากำลังมองหาอพาร์ตเมนต์ที่เงียบสงบกว่านี้"
+        },
+        {
+          "sentence": "She told me that she would email the slides by noon.",
+          "translation": "เธอบอกฉันว่าเธอจะส่งสไลด์ทางอีเมลภายในเที่ยง"
+        }
+      ],
+      "cloze": {
+        "prompt": "He ___ me that the flight had been delayed.",
+        "answer": "told",
+        "hint": "กริยาเล่าต่อที่มีกรรม (me) ตามหลังโดยตรง"
+      }
+    },
+    {
+      "id": "en-b1-g-009",
+      "pattern": "Present Modals of Deduction",
+      "formula": "S + must / might / could / can't + V1 (or be + V-ing)",
+      "meaning": "การคาดเดาอย่างมีเหตุผลในปัจจุบัน (ต้องใช่แน่ / อาจจะ / เป็นไปไม่ได้) · Logical deduction in the present",
+      "explanation": "must แปลว่า \"มั่นใจมากว่าจริง\" (ไม่ใช่คำสั่ง), might/may/could แปลว่า \"อาจเป็นไปได้\", และรูปตรงข้ามของ must ในการคาดเดาคือ can't (เป็นไปไม่ได้) ห้ามใช้ mustn't เพื่อคาดเดา",
+      "examples": [
+        {
+          "sentence": "The lights are on and music is playing; someone must be home.",
+          "translation": "ไฟเปิดอยู่และมีเสียงเพลงดัง ต้องมีใครอยู่บ้านแน่ๆ"
+        },
+        {
+          "sentence": "That can't be Leo—he is in Singapore this week.",
+          "translation": "นั่นไม่มีทางเป็นลีโอได้ สัปดาห์นี้เขาอยู่ที่สิงคโปร์"
+        }
+      ],
+      "cloze": {
+        "prompt": "You have been driving for eight hours; you ___ be exhausted.",
+        "answer": "must",
+        "hint": "คาดเดาด้วยความมั่นใจสูงจากหลักฐาน"
+      }
+    },
+    {
+      "id": "en-b1-g-010",
+      "pattern": "Expressing Purpose (to / in order to / so that)",
+      "formula": "to / in order to + V1 | so that + S + can / will / could + V1",
+      "meaning": "การบอกจุดประสงค์ (\"เพื่อที่จะ...\") · Stating goals and reasons for actions",
+      "explanation": "to + V1 และ in order to + V1 ใช้เมื่อประธานของทั้งสองส่วนเป็นคนเดียวกัน (in order to สุภาพและทางการกว่า และทำปฏิเสธเป็น in order not to) ส่วน so that ตามด้วยอนุประโยคเต็มที่มีประธานและ modal",
+      "examples": [
+        {
+          "sentence": "She woke up at five in order to beat the morning traffic.",
+          "translation": "เธอตื่นตีห้าเพื่อหนีรถติดตอนเช้า"
+        },
+        {
+          "sentence": "I wrote down the address so that we would not get lost.",
+          "translation": "ฉันจดที่อยู่ไว้เพื่อที่เราจะได้ไม่หลงทาง"
+        }
+      ],
+      "cloze": {
+        "prompt": "Speak slowly ___ that everyone in the room can follow.",
+        "answer": "so",
+        "hint": "โครงสร้าง ___ that + S + can + V1"
+      }
+    },
+    {
+      "id": "en-b1-g-011",
+      "pattern": "Contrast: although / despite / in spite of",
+      "formula": "Although / Even though + S + V | Despite / In spite of + Noun / V-ing",
+      "meaning": "คำเชื่อมแสดงความขัดแย้ง (\"ถึงแม้ว่า / ทั้งๆ ที่\") · Expressing concession and contrast",
+      "explanation": "ความแตกต่างที่ข้อสอบชอบออกบ่อยคือชนิดคำที่ตามหลัง: although และ even though ต้องตามด้วยประโยค (S + V) ส่วน despite และ in spite of ตามด้วยคำนามหรือ V-ing เท่านั้น (ห้ามใส่ of หลัง despite)",
+      "examples": [
+        {
+          "sentence": "Although the trail was steep, everyone reached the summit safely.",
+          "translation": "แม้เส้นทางจะชัน ทุกคนก็ขึ้นไปถึงยอดเขาได้อย่างปลอดภัย"
+        },
+        {
+          "sentence": "Despite the heavy rain, the outdoor concert went ahead.",
+          "translation": "ทั้งๆ ที่ฝนตกหนัก คอนเสิร์ตกลางแจ้งก็ยังคงดำเนินต่อไป"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ feeling nervous, he delivered a clear presentation.",
+        "answer": "Despite",
+        "hint": "ตามด้วย V-ing (feeling nervous) คำเดียวไม่มี of"
+      }
+    },
+    {
+      "id": "en-b1-g-012",
+      "pattern": "Question Tags",
+      "formula": "Positive statement, negative tag? | Negative statement, positive tag?",
+      "meaning": "คำถามหางเสียงเพื่อยืนยันความเข้าใจ (\"...ใช่ไหม\") · Confirming information",
+      "explanation": "ประโยคหน้าบอกเล่า หางเสียงเป็นปฏิเสธ; ประโยคหน้าปฏิเสธ หางเสียงเป็นบอกเล่า โดยใช้กริยาช่วยและสรรพนามตัวเดียวกับประโยคหน้า ยกเว้น I am -> aren't I? และ Let's -> shall we?",
+      "examples": [
+        {
+          "sentence": "You have met our new lead developer, haven't you?",
+          "translation": "คุณได้เจอกับหัวหน้าทีมพัฒนาคนใหม่ของเราแล้ว ใช่ไหม"
+        },
+        {
+          "sentence": "She doesn't eat shellfish, does she?",
+          "translation": "เธอไม่กินอาหารทะเลประเภทหอยปู ใช่ไหม"
+        }
+      ],
+      "cloze": {
+        "prompt": "It was a memorable trip, ___ it?",
+        "answer": "wasn't",
+        "hint": "ประโยคหน้าเป็นบอกเล่า (was) หางเสียงต้องเป็นปฏิเสธ"
+      }
+    },
+    {
+      "id": "en-b1-g-013",
+      "pattern": "Be used to / Get used to + V-ing",
+      "formula": "S + be used to + N / V-ing (ชินแล้ว) | S + get used to + N / V-ing (กำลังปรับตัวให้ชิน)",
+      "meaning": "คุ้นเคยกับ / กำลังปรับตัวให้ชินกับ · Being or becoming accustomed to something",
+      "explanation": "ต่างจาก used to + V1 (เคยทำในอดีต) เพราะในโครงสร้างนี้ to เป็นบุพบท จึงต้องตามด้วยคำนามหรือ V-ing เสมอ be used to คือชินแล้ว ส่วน get used to คือกระบวนการปรับตัว",
+      "examples": [
+        {
+          "sentence": "After two winters in Sapporo, he is used to shoveling snow.",
+          "translation": "หลังผ่านหน้าหนาวสองปีในซัปโปโร เขาก็ชินกับการตักหิมะแล้ว"
+        },
+        {
+          "sentence": "It took a few weeks to get used to driving on the left.",
+          "translation": "ใช้เวลาสองสามสัปดาห์กว่าจะชินกับการขับรถชิดซ้าย"
+        }
+      ],
+      "cloze": {
+        "prompt": "She is gradually getting used to ___ early for her shift.",
+        "answer": "waking",
+        "hint": "get used to ตามด้วย V-ing (wake -> ?)"
+      }
+    },
+    {
+      "id": "en-b1-g-014",
+      "pattern": "Future Continuous (will be + V-ing)",
+      "formula": "S + will be + V-ing",
+      "meaning": "กำลังจะทำสิ่งนั้นอยู่ ณ เวลาหนึ่งในอนาคต · Actions in progress at a future point",
+      "explanation": "ใช้บรรยายเหตุการณ์ที่จะกำลังดำเนินอยู่ ณ จุดเวลาที่ระบุในอนาคต (เช่น This time tomorrow) และยังใช้ถามแผนการของผู้อื่นอย่างสุภาพโดยไม่ดูเร่งรัด (Will you be using the car tonight?)",
+      "examples": [
+        {
+          "sentence": "This time tomorrow, we will be flying over the Pacific.",
+          "translation": "เวลานี้ของพรุ่งนี้ พวกเราจะกำลังบินอยู่เหนือมหาสมุทรแปซิฟิก"
+        },
+        {
+          "sentence": "Please don't call at eight; I will be putting the kids to bed.",
+          "translation": "อย่าเพิ่งโทรมาตอนสองทุ่มนะ ฉันจะกำลังพาลูกๆ เข้านอนอยู่"
+        }
+      ],
+      "cloze": {
+        "prompt": "At noon on Saturday, they will ___ celebrating their anniversary.",
+        "answer": "be",
+        "hint": "โครงสร้าง Future Continuous: will + ___ + V-ing"
+      }
+    }
+  ]
+}

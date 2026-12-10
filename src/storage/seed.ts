@@ -11,6 +11,7 @@ import { db, type FlashcardDB } from './db';
 import { EN_SEED_PACKS } from './seed/en';
 import { JP_SEED_PACKS } from './seed/jp';
 import { KR_SEED_PACKS } from './seed/kr';
+import { ZH_SEED_PACKS } from './seed/zh';
 import type { SeedDayPackSpec } from './seed/types';
 
 export const STARTER_LANGUAGES: readonly Language[] = [
@@ -41,6 +42,15 @@ export const STARTER_LANGUAGES: readonly Language[] = [
     ttsLang: 'ko-KR',
     order: 3,
   },
+  {
+    id: 'zh',
+    code: 'ZH',
+    name: 'Chinese',
+    nativeName: '中文',
+    levelSystem: 'HSK 3.0 (Lv.1–9)',
+    ttsLang: 'zh-CN',
+    order: 4,
+  },
 ];
 
 export const STARTER_LEVELS: readonly Level[] = [
@@ -65,6 +75,15 @@ export const STARTER_LEVELS: readonly Level[] = [
   { id: 'kr-t4', languageId: 'kr', code: 'Lv.4', label: 'TOPIK 4', subtitle: 'TOPIK II · การทำงานและการสื่อสาร', order: 4 },
   { id: 'kr-t5', languageId: 'kr', code: 'Lv.5', label: 'TOPIK 5', subtitle: 'TOPIK II · ข่าวสาร สังคม และเศรษฐกิจ', order: 5 },
   { id: 'kr-t6', languageId: 'kr', code: 'Lv.6', label: 'TOPIK 6', subtitle: 'TOPIK II · วิชาการและภาษาทางการระดับสูง', order: 6 },
+
+  // Chinese HSK 3.0 (Lv.1–9)
+  { id: 'zh-hsk1', languageId: 'zh', code: 'HSK 1', label: 'HSK 1', subtitle: 'พื้นฐานเริ่มต้น ชีวิตประจำวัน', order: 1 },
+  { id: 'zh-hsk2', languageId: 'zh', code: 'HSK 2', label: 'HSK 2', subtitle: 'สนทนาเบื้องต้นและกิจวัตร', order: 2 },
+  { id: 'zh-hsk3', languageId: 'zh', code: 'HSK 3', label: 'HSK 3', subtitle: 'สื่อสารทั่วไป การเรียนและเดินทาง', order: 3 },
+  { id: 'zh-hsk4', languageId: 'zh', code: 'HSK 4', label: 'HSK 4', subtitle: 'ระดับกลาง การทำงานและสังคม', order: 4 },
+  { id: 'zh-hsk5', languageId: 'zh', code: 'HSK 5', label: 'HSK 5', subtitle: 'ข่าวสาร บทความ และการอภิปราย', order: 5 },
+  { id: 'zh-hsk6', languageId: 'zh', code: 'HSK 6', label: 'HSK 6', subtitle: 'ระดับสูง ภาษาทางการและวรรณกรรม', order: 6 },
+  { id: 'zh-hsk7', languageId: 'zh', code: 'HSK 7–9', label: 'HSK 7–9', subtitle: 'ระดับเชี่ยวชาญ วิชาการและเฉพาะทาง', order: 7 },
 ];
 
 export interface StarterDataset {
@@ -84,6 +103,7 @@ export function buildStarterDataset(baseNowMs: number = Date.now()): StarterData
     ...JP_SEED_PACKS,
     ...EN_SEED_PACKS,
     ...KR_SEED_PACKS,
+    ...ZH_SEED_PACKS,
   ];
 
   const dayPacks: DayPack[] = [];
@@ -143,8 +163,9 @@ export function buildStarterDataset(baseNowMs: number = Date.now()): StarterData
 const inFlightSeeds = new Map<string, Promise<boolean>>();
 
 /**
- * Seeds the IndexedDB database with JP (JLPT N5–N1), EN (CEFR A1–C1), and KR (TOPIK 1–6)
- * starter packs if empty. Safe under concurrent calls (e.g. React StrictMode double mount).
+ * Seeds the IndexedDB database with JP (JLPT N5–N1), EN (CEFR A1–C1), KR (TOPIK 1–6),
+ * and ZH (HSK 3.0 Lv.1–9) starter packs if empty. Safe under concurrent calls
+ * (e.g. React StrictMode double mount).
  * Returns true if seed data was inserted, false if the database was already populated.
  */
 export function seedDatabaseIfEmpty(database: FlashcardDB = db): Promise<boolean> {
@@ -189,4 +210,87 @@ export function seedDatabaseIfEmpty(database: FlashcardDB = db): Promise<boolean
 
   inFlightSeeds.set(key, run);
   return run;
+}
+
+export interface EnsureStarterResult {
+  addedLanguages: number;
+  addedLevels: number;
+  addedDayPacks: number;
+  addedCards: number;
+}
+
+/**
+ * Non-destructively ensures any newly added starter languages/levels (such as ZH + HSK 1..7–9)
+ * are present in an existing IndexedDB, inserting ONLY missing languages, levels, dayPacks,
+ * and starter cards without modifying any existing languages, levels, cards, or FSRS progress.
+ */
+export async function ensureStarterLanguagesAndLevels(
+  database: FlashcardDB = db,
+): Promise<EnsureStarterResult> {
+  return database.transaction(
+    'rw',
+    [database.languages, database.levels, database.dayPacks, database.cards],
+    async () => {
+      const dataset = buildStarterDataset();
+
+      const [existingLangKeys, existingLevelKeys] = await Promise.all([
+        database.languages.toCollection().primaryKeys(),
+        database.levels.toCollection().primaryKeys(),
+      ]);
+
+      const existingLanguageIds = new Set(existingLangKeys);
+      const existingLevelIds = new Set(existingLevelKeys);
+
+      const missingLanguages = dataset.languages.filter(
+        (language) => !existingLanguageIds.has(language.id),
+      );
+      const missingLevels = dataset.levels.filter(
+        (level) => !existingLevelIds.has(level.id),
+      );
+
+      if (missingLanguages.length === 0 && missingLevels.length === 0) {
+        return {
+          addedLanguages: 0,
+          addedLevels: 0,
+          addedDayPacks: 0,
+          addedCards: 0,
+        };
+      }
+
+      const missingLevelIdSet = new Set(missingLevels.map((level) => level.id));
+      const [existingPackKeys, existingCardKeys] = await Promise.all([
+        database.dayPacks.toCollection().primaryKeys(),
+        database.cards.toCollection().primaryKeys(),
+      ]);
+      const existingPackIds = new Set(existingPackKeys);
+      const existingCardIds = new Set(existingCardKeys);
+
+      const missingDayPacks = dataset.dayPacks.filter(
+        (pack) => missingLevelIdSet.has(pack.levelId) && !existingPackIds.has(pack.id),
+      );
+      const missingCards = dataset.cards.filter(
+        (card) => missingLevelIdSet.has(card.levelId) && !existingCardIds.has(card.id),
+      );
+
+      if (missingLanguages.length > 0) {
+        await database.languages.bulkAdd(missingLanguages);
+      }
+      if (missingLevels.length > 0) {
+        await database.levels.bulkAdd(missingLevels);
+      }
+      if (missingDayPacks.length > 0) {
+        await database.dayPacks.bulkAdd(missingDayPacks);
+      }
+      if (missingCards.length > 0) {
+        await database.cards.bulkAdd(missingCards);
+      }
+
+      return {
+        addedLanguages: missingLanguages.length,
+        addedLevels: missingLevels.length,
+        addedDayPacks: missingDayPacks.length,
+        addedCards: missingCards.length,
+      };
+    },
+  );
 }

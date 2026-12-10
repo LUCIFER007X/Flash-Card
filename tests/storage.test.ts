@@ -30,16 +30,16 @@ afterEach(async () => {
 });
 
 describe('storage/seed & repositories (IndexedDB)', () => {
-  it('builds valid starter dataset covering JP (N5-N1), EN (A1-C1), KR (TOPIK 1-6) with 10 words per DayPack', () => {
+  it('builds valid starter dataset covering JP (N5-N1), EN (A1-C1), KR (TOPIK 1-6), ZH (HSK 1-7–9) with 10 words per DayPack', () => {
     const dataset = buildStarterDataset(1_700_000_000_000);
 
-    expect(dataset.languages.map((l) => l.code)).toEqual(['JP', 'EN', 'KR']);
-    expect(dataset.levels).toHaveLength(16);
-    expect(dataset.dayPacks).toHaveLength(22);
-    expect(dataset.cards).toHaveLength(220);
+    expect(dataset.languages.map((l) => l.code)).toEqual(['JP', 'EN', 'KR', 'ZH']);
+    expect(dataset.levels).toHaveLength(23);
+    expect(dataset.dayPacks).toHaveLength(29);
+    expect(dataset.cards).toHaveLength(290);
 
     const cardIds = new Set(dataset.cards.map((c) => c.id));
-    expect(cardIds.size).toBe(220);
+    expect(cardIds.size).toBe(290);
 
     // Every level must have at least 1 DayPack and every DayPack must contain exactly 10 cards
     for (const level of dataset.levels) {
@@ -54,7 +54,7 @@ describe('storage/seed & repositories (IndexedDB)', () => {
         expect(card.word.trim().length).toBeGreaterThan(0);
         expect(card.reading.trim().length).toBeGreaterThan(0);
         expect(card.meaning.trim().length).toBeGreaterThan(0);
-        if (card.languageId === 'jp' || card.languageId === 'kr') {
+        if (card.languageId === 'jp' || card.languageId === 'kr' || card.languageId === 'zh') {
           expect(card.meaning).toMatch(/[A-Za-z]/);
         }
         expect(card.example.trim().length).toBeGreaterThan(0);
@@ -75,13 +75,24 @@ describe('storage/seed & repositories (IndexedDB)', () => {
     expect(third).toBe(false);
 
     const languages = await getLanguages(testDb);
-    expect(languages).toHaveLength(3);
-    expect(await testDb.levels.count()).toBe(16);
-    expect(await testDb.dayPacks.count()).toBe(22);
-    expect(await testDb.cards.count()).toBe(220);
+    expect(languages).toHaveLength(4);
+    expect(await testDb.levels.count()).toBe(23);
+    expect(await testDb.dayPacks.count()).toBe(29);
+    expect(await testDb.cards.count()).toBe(290);
 
     const krLevels = await getLevelsByLanguage('kr', testDb);
     expect(krLevels.map((l) => l.code)).toEqual(['Lv.1', 'Lv.2', 'Lv.3', 'Lv.4', 'Lv.5', 'Lv.6']);
+
+    const zhLevels = await getLevelsByLanguage('zh', testDb);
+    expect(zhLevels.map((l) => l.code)).toEqual([
+      'HSK 1',
+      'HSK 2',
+      'HSK 3',
+      'HSK 4',
+      'HSK 5',
+      'HSK 6',
+      'HSK 7–9',
+    ]);
   });
 
   it('commits review and restores exact previous state on Undo', async () => {
@@ -165,10 +176,10 @@ describe('storage/seed & repositories (IndexedDB)', () => {
 
     await restoreBackup(validated.payload, 'replace', testDb);
 
-    expect(await testDb.languages.count()).toBe(3);
-    expect(await testDb.levels.count()).toBe(16);
-    expect(await testDb.dayPacks.count()).toBe(22);
-    expect(await testDb.cards.count()).toBe(220);
+    expect(await testDb.languages.count()).toBe(4);
+    expect(await testDb.levels.count()).toBe(23);
+    expect(await testDb.dayPacks.count()).toBe(29);
+    expect(await testDb.cards.count()).toBe(290);
     expect(await testDb.reviewLogs.count()).toBe(1);
     const restoredCard = await testDb.cards.get(n5Cards[0]!.id);
     expect(restoredCard?.srs.reps).toBe(1);

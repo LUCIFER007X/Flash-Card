@@ -1,0 +1,122 @@
+{
+  "grammarVersion": 1,
+  "generatedAt": "2026-12-10T10:12:11.216Z",
+  "totalPoints": 745,
+  "levels": {
+    "jp-n5": {
+      "languageId": "jp",
+      "count": 81,
+      "file": "packs/grammar/jp-n5.json"
+    },
+    "jp-n4": {
+      "languageId": "jp",
+      "count": 98,
+      "file": "packs/grammar/jp-n4.json"
+    },
+    "jp-n3": {
+      "languageId": "jp",
+      "count": 101,
+      "file": "packs/grammar/jp-n3.json"
+    },
+    "jp-n2": {
+      "languageId": "jp",
+      "count": 123,
+      "file": "packs/grammar/jp-n2.json"
+    },
+    "jp-n1": {
+      "languageId": "jp",
+      "count": 123,
+      "file": "packs/grammar/jp-n1.json"
+    },
+    "en-a1": {
+      "languageId": "en",
+      "count": 14,
+      "file": "packs/grammar/en-a1.json"
+    },
+    "en-a2": {
+      "languageId": "en",
+      "count": 14,
+      "file": "packs/grammar/en-a2.json"
+    },
+    "en-b1": {
+      "languageId": "en",
+      "count": 14,
+      "file": "packs/grammar/en-b1.json"
+    },
+    "en-b2": {
+      "languageId": "en",
+      "count": 14,
+      "file": "packs/grammar/en-b2.json"
+    },
+    "en-c1": {
+      "languageId": "en",
+      "count": 14,
+      "file": "packs/grammar/en-c1.json"
+    },
+    "kr-t1": {
+      "languageId": "kr",
+      "count": 12,
+      "file": "packs/grammar/kr-t1.json"
+    },
+    "kr-t2": {
+      "languageId": "kr",
+      "count": 12,
+      "file": "packs/grammar/kr-t2.json"
+    },
+    "kr-t3": {
+      "languageId": "kr",
+      "count": 12,
+      "file": "packs/grammar/kr-t3.json"
+    },
+    "kr-t4": {
+      "languageId": "kr",
+      "count": 12,
+      "file": "packs/grammar/kr-t4.json"
+    },
+    "kr-t5": {
+      "languageId": "kr",
+      "count": 12,
+      "file": "packs/grammar/kr-t5.json"
+    },
+    "kr-t6": {
+      "languageId": "kr",
+      "count": 12,
+      "file": "packs/grammar/kr-t6.json"
+    },
+    "zh-hsk1": {
+      "languageId": "zh",
+      "count": 11,
+      "file": "packs/grammar/zh-hsk1.json"
+    },
+    "zh-hsk2": {
+      "languageId": "zh",
+      "count": 11,
+      "file": "packs/grammar/zh-hsk2.json"
+    },
+    "zh-hsk3": {
+      "languageId": "zh",
+      "count": 11,
+      "file": "packs/grammar/zh-hsk3.json"
+    },
+    "zh-hsk4": {
+      "languageId": "zh",
+      "count": 11,
+      "file": "packs/grammar/zh-hsk4.json"
+    },
+    "zh-hsk5": {
+      "languageId": "zh",
+      "count": 11,
+      "file": "packs/grammar/zh-hsk5.json"
+    },
+    "zh-hsk6": {
+      "languageId": "zh",
+      "count": 11,
+      "file": "packs/grammar/zh-hsk6.json"
+    },
+    "zh-hsk7": {
+      "languageId": "zh",
+      "count": 11,
+      "file": "packs/grammar/zh-hsk7.json"
+    }
+  }
+}

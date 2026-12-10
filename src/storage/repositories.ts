@@ -4,6 +4,7 @@ import {
   applyUndoSnapshot,
   createInitialSrsState,
   createUndoSnapshot,
+  isMasteredCard,
   reviewCardSrs,
 } from '@/domain/srs';
 import {
@@ -11,6 +12,8 @@ import {
   type BackupPayload,
   type Card,
   type DayPack,
+  type GrammarPoint,
+  type GrammarStatus,
   type Language,
   type Level,
   type ParsedWordRow,
@@ -307,18 +310,112 @@ export async function updateLanguageVoice(
   await database.languages.update(languageId, { preferredVoiceURI });
 }
 
+export async function getGrammarByLevel(
+  levelId: string,
+  database: FlashcardDB = db,
+): Promise<GrammarPoint[]> {
+  const points = await database.grammarPoints.where('levelId').equals(levelId).toArray();
+  return points.sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
+}
+
+export async function getGrammarByLanguage(
+  languageId: string,
+  database: FlashcardDB = db,
+): Promise<GrammarPoint[]> {
+  const points = await database.grammarPoints.where('languageId').equals(languageId).toArray();
+  return points.sort((a, b) => a.order - b.order || a.createdAt - b.createdAt);
+}
+
+export interface CommitGrammarReviewInput {
+  grammarId: string;
+  rating: RatingValue;
+  nowMs?: number;
+}
+
+export async function commitGrammarReview(
+  input: CommitGrammarReviewInput,
+  database: FlashcardDB = db,
+): Promise<GrammarPoint> {
+  const nowMs = input.nowMs ?? Date.now();
+  return database.transaction('rw', database.grammarPoints, async () => {
+    const existing = await database.grammarPoints.get(input.grammarId);
+    if (!existing) {
+      throw new Error(`Grammar point not found: ${input.grammarId}`);
+    }
+
+    const { nextSrs } = reviewCardSrs(existing.srs, input.rating, nowMs);
+    const status: GrammarStatus = isMasteredCard(nextSrs, input.rating)
+      ? 'mastered'
+      : 'learning';
+
+    const updated: GrammarPoint = {
+      ...existing,
+      status,
+      srs: nextSrs,
+      updatedAt: nowMs,
+    };
+
+    await database.grammarPoints.put(updated);
+    return updated;
+  });
+}
+
+export async function setGrammarStatus(
+  grammarId: string,
+  status: GrammarStatus,
+  database: FlashcardDB = db,
+): Promise<GrammarPoint | null> {
+  const existing = await database.grammarPoints.get(grammarId);
+  if (!existing) {
+    return null;
+  }
+
+  const updated: GrammarPoint = {
+    ...existing,
+    status,
+    updatedAt: Date.now(),
+  };
+  await database.grammarPoints.put(updated);
+  return updated;
+}
+
+export async function addGrammarPoint(
+  point: Omit<GrammarPoint, 'id' | 'srs' | 'createdAt' | 'updatedAt'>,
+  database: FlashcardDB = db,
+): Promise<GrammarPoint> {
+  const nowMs = Date.now();
+  const created: GrammarPoint = {
+    ...point,
+    id: generateId('gram'),
+    srs: createInitialSrsState(nowMs),
+    createdAt: nowMs,
+    updatedAt: nowMs,
+  };
+  await database.grammarPoints.add(created);
+  return created;
+}
+
+export async function deleteGrammarPoint(
+  grammarId: string,
+  database: FlashcardDB = db,
+): Promise<void> {
+  await database.grammarPoints.delete(grammarId);
+}
+
 export async function exportFullBackup(
   database: FlashcardDB = db,
   nowMs: number = Date.now(),
 ): Promise<BackupPayload> {
-  const [languages, levels, dayPacks, cards, reviewLogs, settings] = await Promise.all([
-    database.languages.orderBy('order').toArray(),
-    database.levels.toArray(),
-    database.dayPacks.toArray(),
-    database.cards.toArray(),
-    database.reviewLogs.toArray(),
-    getSettings(database),
-  ]);
+  const [languages, levels, dayPacks, cards, reviewLogs, grammarPoints, settings] =
+    await Promise.all([
+      database.languages.orderBy('order').toArray(),
+      database.levels.toArray(),
+      database.dayPacks.toArray(),
+      database.cards.toArray(),
+      database.reviewLogs.toArray(),
+      database.grammarPoints.toArray(),
+      getSettings(database),
+    ]);
 
   const updatedSettings: UserSettings = { ...settings, lastBackupAt: nowMs };
   await database.settings.put(updatedSettings);
@@ -331,6 +428,7 @@ export async function exportFullBackup(
       cards,
       reviewLogs,
       settings: updatedSettings,
+      grammarPoints,
     },
     nowMs,
   );
@@ -341,7 +439,8 @@ export async function restoreBackup(
   mode: 'replace' | 'merge',
   database: FlashcardDB = db,
 ): Promise<void> {
-  const { languages, levels, dayPacks, cards, reviewLogs, settings } = payload.data;
+  const { languages, levels, dayPacks, cards, reviewLogs, settings, grammarPoints } =
+    payload.data;
 
   await database.transaction(
     'rw',
@@ -351,6 +450,7 @@ export async function restoreBackup(
       database.dayPacks,
       database.cards,
       database.reviewLogs,
+      database.grammarPoints,
       database.settings,
     ],
     async () => {
@@ -361,6 +461,7 @@ export async function restoreBackup(
           database.dayPacks.clear(),
           database.cards.clear(),
           database.reviewLogs.clear(),
+          database.grammarPoints.clear(),
           database.settings.clear(),
         ]);
       }
@@ -370,6 +471,9 @@ export async function restoreBackup(
       if (dayPacks.length > 0) await database.dayPacks.bulkPut(dayPacks);
       if (cards.length > 0) await database.cards.bulkPut(cards);
       if (reviewLogs.length > 0) await database.reviewLogs.bulkPut(reviewLogs);
+      if (Array.isArray(grammarPoints) && grammarPoints.length > 0) {
+        await database.grammarPoints.bulkPut(grammarPoints);
+      }
       await database.settings.put({ ...DEFAULT_USER_SETTINGS, ...settings, id: 'default' });
     },
   );

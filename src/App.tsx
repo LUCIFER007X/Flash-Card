@@ -15,6 +15,7 @@ import {
   IconDownload,
   IconLayers,
   IconSettings,
+  IconSparkles,
 } from '@/components/Icons';
 import { ProgressBar } from '@/components/ProgressBar';
 import { isCardDue, isMasteredCard } from '@/domain/srs';
@@ -22,6 +23,7 @@ import {
   DEFAULT_USER_SETTINGS,
   type Card,
   type DayPack,
+  type GrammarPoint,
   type Language,
   type Level,
   type RatingValue,
@@ -38,6 +40,11 @@ import {
 
 const DayPackGrid = lazy(() =>
   import('@/features/days/DayPackGrid').then((m) => ({ default: m.DayPackGrid })),
+);
+const GrammarWorkspace = lazy(() =>
+  import('@/features/grammar/GrammarWorkspace').then((m) => ({
+    default: m.GrammarWorkspace,
+  })),
 );
 const WordVaultView = lazy(() =>
   import('@/features/vault/WordVaultView').then((m) => ({ default: m.WordVaultView })),
@@ -61,7 +68,9 @@ const SettingsDrawer = lazy(() =>
 import { useTheme } from '@/hooks/useTheme';
 import {
   syncAllCatalogPacks,
+  syncAllGrammarPacks,
   type CatalogSyncProgress,
+  type GrammarSyncProgress,
 } from '@/storage/catalogSync';
 import { db } from '@/storage/db';
 import {
@@ -72,7 +81,7 @@ import {
 } from '@/storage/repositories';
 import { seedDatabaseIfEmpty } from '@/storage/seed';
 
-type ActiveTab = 'study' | 'days' | 'vault';
+type ActiveTab = 'study' | 'days' | 'grammar' | 'vault';
 
 const SEVEN_DAYS_MS = 7 * 86_400_000;
 
@@ -82,6 +91,7 @@ interface AppSnapshot {
   activeLanguageId: string;
   languageDayPacks: DayPack[];
   languageCards: Card[];
+  languageGrammarPoints: GrammarPoint[];
   levelSummariesByLang: Record<string, LevelSummary[]>;
   latestRatingsByLevel: Record<string, Record<string, RatingValue>>;
   totalReviewLogs: number;
@@ -144,11 +154,14 @@ async function loadAppSnapshot(preferredLanguageId?: string): Promise<AppSnapsho
 
   languageCards.sort((a, b) => a.createdAt - b.createdAt);
 
-  const languageDayPacks = await db.dayPacks
-    .where('languageId')
-    .equals(activeLanguageId)
-    .toArray();
+  const [languageDayPacks, languageGrammarPoints] = await Promise.all([
+    db.dayPacks.where('languageId').equals(activeLanguageId).toArray(),
+    db.grammarPoints.where('languageId').equals(activeLanguageId).toArray(),
+  ]);
   languageDayPacks.sort((a, b) => a.dayNumber - b.dayNumber);
+  languageGrammarPoints.sort(
+    (a, b) => a.order - b.order || a.createdAt - b.createdAt,
+  );
 
   const levelSummariesByLang: Record<string, LevelSummary[]> = {};
   for (const lang of languages) {
@@ -170,6 +183,7 @@ async function loadAppSnapshot(preferredLanguageId?: string): Promise<AppSnapsho
     activeLanguageId,
     languageDayPacks,
     languageCards,
+    languageGrammarPoints,
     levelSummariesByLang,
     latestRatingsByLevel,
     totalReviewLogs: reviewLogs.length,
@@ -188,6 +202,8 @@ export function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('study');
   const [sessionSource, setSessionSource] = useState<StudySessionSource>({ type: 'daily' });
   const [syncProgress, setSyncProgress] = useState<CatalogSyncProgress | null>(null);
+  const [grammarSyncProgress, setGrammarSyncProgress] =
+    useState<GrammarSyncProgress | null>(null);
 
   const selectedLanguageIdRef = useRef<string>('jp');
   const selectedLevelIdRef = useRef<string>('jp-n5');
@@ -270,7 +286,33 @@ export function App() {
         }).then((finalProgress) => {
           if (!active) return;
           setSyncProgress(finalProgress);
-          if (finalProgress.addedCards > 0) {
+          void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
+            if (active) setSnapshot(updated);
+          });
+        });
+
+        // Auto-sync grammar packs non-destructively in background
+        void syncAllGrammarPacks({
+          priorityLevelId: initialLevelId,
+          onProgress: (progress) => {
+            if (!active) return;
+            setGrammarSyncProgress(progress);
+          },
+          onLevelSynced: (syncedLevelId) => {
+            if (!active) return;
+            if (
+              syncedLevelId === selectedLevelIdRef.current ||
+              syncedLevelId.startsWith(`${selectedLanguageIdRef.current}-`)
+            ) {
+              void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
+                if (active) setSnapshot(updated);
+              });
+            }
+          },
+        }).then((finalProgress) => {
+          if (!active) return;
+          setGrammarSyncProgress(finalProgress);
+          if (finalProgress.addedPoints > 0) {
             void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
               if (active) setSnapshot(updated);
             });
@@ -299,6 +341,10 @@ export function App() {
   );
   const currentLanguageCards = useMemo(
     () => snapshot?.languageCards ?? [],
+    [snapshot],
+  );
+  const currentLanguageGrammarPoints = useMemo(
+    () => snapshot?.languageGrammarPoints ?? [],
     [snapshot],
   );
   const levelSummariesByLang = useMemo(
@@ -344,6 +390,14 @@ export function App() {
         ? currentLanguageCards.filter((c) => c.levelId === selectedLevel.id)
         : [],
     [currentLanguageCards, selectedLevel],
+  );
+
+  const currentLevelGrammarPoints = useMemo(
+    () =>
+      selectedLevel
+        ? currentLanguageGrammarPoints.filter((g) => g.levelId === selectedLevel.id)
+        : [],
+    [currentLanguageGrammarPoints, selectedLevel],
   );
 
   const dayPacksByLevel = useMemo(() => {
@@ -553,15 +607,26 @@ export function App() {
             {/* Primary View Switcher */}
             <nav
               aria-label="มุมมองหลัก"
-              className="inline-flex shrink-0 items-center self-start rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1 sm:self-auto"
+              className="no-scrollbar flex w-full max-w-full shrink-0 items-center justify-between overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1 [scrollbar-width:none] sm:inline-flex sm:w-auto sm:justify-start [&::-webkit-scrollbar]:hidden"
             >
               {(
                 [
-                  { id: 'study', label: 'ทบทวน', Icon: IconBookOpen },
-                  { id: 'days', label: 'รายวัน (Day Packs)', Icon: IconLayers },
-                  { id: 'vault', label: 'คลังคำศัพท์', Icon: IconDatabase },
+                  { id: 'study', label: 'ทบทวน', mobileLabel: 'ทบทวน', Icon: IconBookOpen },
+                  {
+                    id: 'days',
+                    label: 'รายวัน (Day Packs)',
+                    mobileLabel: 'รายวัน',
+                    Icon: IconLayers,
+                  },
+                  { id: 'grammar', label: 'ไวยากรณ์', mobileLabel: 'ไวยากรณ์', Icon: IconSparkles },
+                  {
+                    id: 'vault',
+                    label: 'คลังคำศัพท์',
+                    mobileLabel: 'คลังคำศัพท์',
+                    Icon: IconDatabase,
+                  },
                 ] as const
-              ).map(({ id, label, Icon }) => {
+              ).map(({ id, label, mobileLabel, Icon }) => {
                 const isActive = activeTab === id;
                 return (
                   <button
@@ -569,14 +634,21 @@ export function App() {
                     type="button"
                     onClick={() => setActiveTab(id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`tactile-press inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                    className={`tactile-press inline-flex cursor-pointer items-center justify-center gap-1 rounded-[var(--radius-sm)] px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:gap-1.5 sm:px-3 ${
                       isActive
                         ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-hairline)]'
                         : 'border border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     <Icon size={14} />
-                    <span>{label}</span>
+                    {mobileLabel !== label ? (
+                      <>
+                        <span className="sm:hidden">{mobileLabel}</span>
+                        <span className="hidden sm:inline">{label}</span>
+                      </>
+                    ) : (
+                      <span>{label}</span>
+                    )}
                   </button>
                 );
               })}
@@ -609,6 +681,38 @@ export function App() {
             </div>
           </div>
         )}
+
+        {syncProgress?.status !== 'syncing' &&
+          grammarSyncProgress?.status === 'syncing' &&
+          grammarSyncProgress.totalLevels > 0 && (
+            <div
+              role="status"
+              aria-live="polite"
+              className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2 md:px-8"
+            >
+              <div className="mx-auto flex w-full max-w-5xl flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-xs text-[var(--ink-secondary)] tabular-nums">
+                  กำลังซิงก์คลังไวยากรณ์ลงเครื่อง · {grammarSyncProgress.completedLevels}/
+                  {grammarSyncProgress.totalLevels} ระดับ
+                  {grammarSyncProgress.addedPoints > 0
+                    ? ` (+${grammarSyncProgress.addedPoints.toLocaleString()} หัวข้อ)`
+                    : ''}
+                </span>
+                <div className="w-full sm:w-44">
+                  <ProgressBar
+                    value={
+                      (grammarSyncProgress.completedLevels /
+                        grammarSyncProgress.totalLevels) *
+                      100
+                    }
+                    size="hairline"
+                    tone="accent"
+                    label="ความคืบหน้าการซิงก์คลังไวยากรณ์"
+                  />
+                </div>
+              </div>
+            </div>
+          )}
 
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-5 md:px-8 md:py-7">
           {activeTab === 'study' && (
@@ -650,6 +754,23 @@ export function App() {
                   setQuickAddState({ open: true, dayPackId })
                 }
                 onOpenBulkImport={() => setBulkImportOpen(true)}
+              />
+            </Suspense>
+          )}
+
+          {activeTab === 'grammar' && (
+            <Suspense
+              fallback={
+                <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
+                  กำลังโหลดคลังไวยากรณ์...
+                </div>
+              }
+            >
+              <GrammarWorkspace
+                language={selectedLanguage}
+                level={selectedLevel}
+                grammarPoints={currentLevelGrammarPoints}
+                onDataMutated={refreshData}
               />
             </Suspense>
           )}

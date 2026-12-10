@@ -1,0 +1,307 @@
+{
+  "levelId": "kr-t6",
+  "languageId": "kr",
+  "count": 12,
+  "entries": [
+    {
+      "id": "kr-t6-g-001",
+      "pattern": "-(으)ㄹ 따름이다",
+      "reading": "-(eu)l ttareumida",
+      "formula": "V/A (มีตัวสะกด) + 을 따름이다 | (ไม่มีตัวสะกด/ㄹ) + ㄹ 따름이다",
+      "meaning": "ทำได้เพียงแค่...เท่านั้น / เพียงแต่... · Can only / merely (formal)",
+      "explanation": "เป็นรูปทางการและสละสลวยของ -(으)ㄹ 뿐이다 ใช้แสดงความรู้สึกถ่อมตน ขอบคุณอย่างลึกซึ้ง หรือความจำยอมว่าทำอะไรไปมากกว่านี้ไม่ได้แล้ว",
+      "examples": [
+        {
+          "sentence": "어려운 시기에 도움의 손길을 내밀어 준 분들께 감사할 따름입니다.",
+          "reading": "Eoryeoun sigie doumui songireul naemireo jun bundeulkke gamsahal ttareumimnida.",
+          "translation": "ผมทำได้เพียงรู้สึกซาบซึ้งขอบคุณทุกท่านที่ยื่นมือเข้าช่วยเหลือในยามยากลำบากครับ"
+        },
+        {
+          "sentence": "최선을 다했으니 이제는 차분히 결과를 기다릴 따름이다.",
+          "reading": "Choeseoneul dahaesseuni ijeneun chabunhi gyeolgwareul gidaril ttareumida.",
+          "translation": "ในเมื่อทุ่มเทเต็มที่แล้ว ตอนนี้ก็ทำได้เพียงรอฟังผลอย่างสงบเท่านั้น"
+        }
+      ],
+      "cloze": {
+        "prompt": "저는 제게 맡겨진 책임을 다했을 ___ 입니다.",
+        "answer": "따름",
+        "hint": "โครงสร้าง -(으)ㄹ ___ 이다 (\"เพียงแค่...เท่านั้น\")"
+      }
+    },
+    {
+      "id": "kr-t6-g-002",
+      "pattern": "-기 일쑤이다",
+      "reading": "-gi ilssuida",
+      "formula": "V stem + 기 일쑤이다",
+      "meaning": "มักจะเกิด...เป็นประจำ (เรื่องที่ไม่พึงประสงค์) · Prone to / frequently happening (negative)",
+      "explanation": "ใช้บรรยายนิสัยเสียหรือข้อผิดพลาดที่เกิดขึ้นซ้ำแล้วซ้ำเล่าอย่างหลีกเลี่ยงไม่ได้ มักใช้ในบริบทวิจารณ์หรือเตือนสติ (ห้ามใช้กับเรื่องดี)",
+      "examples": [
+        {
+          "sentence": "검토 없이 급하게 문서를 보내면 중요한 숫자를 빠뜨리기 일쑤다.",
+          "reading": "Geomto eopsi geuphage munseoreul bonaemyeon jungyohan sutjareul ppatteurigi ilssuda.",
+          "translation": "ถ้าส่งเอกสารอย่างรีบร้อนโดยไม่ตรวจทาน ก็มักจะตกหล่นตัวเลขสำคัญอยู่เป็นประจำ"
+        },
+        {
+          "sentence": "그는 바쁘다는 핑계로 식사를 거르기 일쑤였다.",
+          "reading": "Geuneun bappeudaneun pinggyero siksareul georeugi ilssuyeotda.",
+          "translation": "เขามักจะอดข้าวอยู่เป็นประจำโดยอ้างว่ายุ่ง"
+        }
+      ],
+      "cloze": {
+        "prompt": "준비 운동을 생략하면 근육을 다치___ 일쑤이다.",
+        "answer": "기",
+        "hint": "โครงสร้าง V + ___ 일쑤이다"
+      }
+    },
+    {
+      "id": "kr-t6-g-003",
+      "pattern": "-는 법이다",
+      "reading": "-neun beopida",
+      "formula": "V + 는 법이다 | A + (으)ㄴ 법이다",
+      "meaning": "เป็นกฎธรรมดาโลกที่จะ... / ย่อมเป็นเช่นนั้นเอง · Universal truth / inevitable law",
+      "explanation": "ใกล้เคียงกับ -기 마련이다 แต่มีน้ำเสียงหนักแน่นและเป็นสัจธรรมหรือคำสอนมากกว่า มักใช้ในสุภาษิต บทบรรณาธิการ และสุนทรพจน์",
+      "examples": [
+        {
+          "sentence": "신뢰는 쌓는 데 오랜 시간이 걸리지만 무너지는 것은 한순간인 법이다.",
+          "reading": "Silloeneun ssanneun de oraen sigani geollijiman muneojineun geoseun hansunganin beopida.",
+          "translation": "ความไว้วางใจใช้เวลานานในการสร้าง แต่การพังทลายลงนั้นเกิดขึ้นได้ในชั่วพริบตาเป็นธรรมดา"
+        },
+        {
+          "sentence": "위기가 찾아올수록 기본에 충실해야 해법이 보이는 법이다.",
+          "reading": "Wigiga chajaolsurok gibone chungsilhaeya haebeobi boineun beopida.",
+          "translation": "ยิ่งวิกฤตเข้ามา ยิ่งต้องยึดมั่นในพื้นฐานจึงจะมองเห็นทางออกเป็นธรรมดา"
+        }
+      ],
+      "cloze": {
+        "prompt": "무엇이든 과하면 오히려 해가 되___ 법이다.",
+        "answer": "는",
+        "hint": "โครงสร้าง V + ___ 법이다"
+      }
+    },
+    {
+      "id": "kr-t6-g-004",
+      "pattern": "-(으)ㄴ/는 바",
+      "reading": "-(eu)n / -neun ba",
+      "formula": "V ปัจจุบัน: -는 바 | V อดีต/A: -(으)ㄴ 바 (ใช้เป็นคำเชื่อม หรือคำนามไม่อิสระ \"สิ่งที่\")",
+      "meaning": "สิ่งที่... / ในเมื่อ... (ภาษาทางการและเอกสาร) · Formal \"what / the fact that / since\"",
+      "explanation": "มี 2 การใช้งานหลักในภาษาเอกสารและข่าว: 1) นามไม่อิสระแทน \"สิ่งที่...\" (아는 바가 없다 = ไม่มีสิ่งที่รู้) 2) คำเชื่อมบอกบริบทเหตุผล (검토한 바, ... = เมื่อได้ตรวจสอบแล้วพบว่า...)",
+      "examples": [
+        {
+          "sentence": "위원회가 정밀 조사를 실시한 바, 설계 결함은 없는 것으로 밝혀졌다.",
+          "reading": "Wiwonhoega jeongmil josareul silsihan ba, seolgye gyeolhameun eomneun geoseuro balkyeojyeotda.",
+          "translation": "จากการที่คณะกรรมการได้ตรวจสอบอย่างละเอียด พบว่าไม่มีข้อบกพร่องด้านการออกแบบ"
+        },
+        {
+          "sentence": "이 사안에 대해 본인이 직접 경험한 바를 솔직히 진술하였다.",
+          "reading": "I saane daehae bonini jikjeop gyeongheomhan bareul soljikhi jinsulhayeotda.",
+          "translation": "ให้การอย่างตรงไปตรงมาถึงสิ่งที่ตนเองได้ประสบมาโดยตรงเกี่ยวกับกรณีนี้"
+        }
+      ],
+      "cloze": {
+        "prompt": "그 문제에 관해서는 제가 아는 ___ 가 전혀 없습니다.",
+        "answer": "바",
+        "hint": "คำนามไม่อิสระทางการหมายถึง \"สิ่งที่...\" (아는 ___)"
+      }
+    },
+    {
+      "id": "kr-t6-g-005",
+      "pattern": "-기에 망정이지",
+      "reading": "-gie mangjeongiji",
+      "formula": "V/A + 기에 망정이지 (หรือ -았/었기에 망정이지)",
+      "meaning": "ยังดีที่...ไม่งั้นคงแย่ไปแล้ว · Thankfully / it is a good thing that, otherwise...",
+      "explanation": "แสดงความโล่งใจอย่างมากว่าเพราะมีปัจจัยในประโยคหน้าช่วยไว้ จึงรอดพ้นจากเหตุร้ายที่สมมติไว้ในประโยคหลัง (มักจบประโยคหลังด้วย -(으)ㄹ 뻔했다)",
+      "examples": [
+        {
+          "sentence": "비상 전원이 즉시 작동했기에 망정이지 큰 사고로 이어질 뻔했다.",
+          "reading": "Bisang jeonwoni jeuksi jakdonghaetgie mangjeongiji keun sagoro ieojil ppeonhaetda.",
+          "translation": "ยังดีที่ไฟสำรองทำงานทันที ไม่อย่างนั้นคงลุกลามเป็นอุบัติเหตุใหญ่ไปแล้ว"
+        },
+        {
+          "sentence": "자료 원본을 클라우드에 백업해 두었기에 망정이지 몇 달 치 작업을 날릴 뻔했다.",
+          "reading": "Jaryo wonboneul keullaudeue baegeophae dueotgie mangjeongiji myeot dal chi jageobeul nallil ppeonhaetda.",
+          "translation": "ยังดีที่สำรองไฟล์ต้นฉบับไว้บนคลาวด์ ไม่งั้นงานที่ทำมาหลายเดือนคงหายวับไปหมดแล้ว"
+        }
+      ],
+      "cloze": {
+        "prompt": "지나가던 행인이 빨리 신고했___ 망정이지 불이 크게 번질 뻔했다.",
+        "answer": "기에",
+        "hint": "โครงสร้าง -았/었___ 망정이지"
+      }
+    },
+    {
+      "id": "kr-t6-g-006",
+      "pattern": "-노라면",
+      "reading": "-noramyeon",
+      "formula": "V stem + 노라면",
+      "meaning": "หากทำ...ไปเรื่อยๆ สักวันก็จะ... · If one keeps doing X, eventually Y happens",
+      "explanation": "สื่อถึงกระบวนการที่ต้องใช้ความอดทนต่อเนื่อง แล้ววันหนึ่งจะเกิดความเปลี่ยนแปลงหรือเข้าใจขึ้นมาเองโดยธรรมชาติ นิยมใช้ในบทความและคำแนะนำชีวิต",
+      "examples": [
+        {
+          "sentence": "매일 원서를 한 쪽씩 읽노라면 어느새 독해 실력이 부쩍 늘어 있을 것이다.",
+          "reading": "Maeil wonseoreul han jjokssik ingnoramyeon eoneusae dokhae sillyeogi butjjeok neureo isseul geosida.",
+          "translation": "หากอ่านหนังสือต้นฉบับวันละหน้าไปเรื่อยๆ ไม่ทันรู้ตัวทักษะการอ่านก็จะก้าวกระโดดขึ้นมาเอง"
+        },
+        {
+          "sentence": "오랜 세월을 함께 살노라면 말하지 않아도 서로의 마음을 알게 된다.",
+          "reading": "Oraen seworeul hamkke salnoramyeon malhaji anado seoroui maeumeul alge doenda.",
+          "translation": "หากใช้ชีวิตร่วมกันมาเนิ่นนาน แม้ไม่ต้องเอ่ยปากก็จะเข้าใจใจของกันและกันเอง"
+        }
+      ],
+      "cloze": {
+        "prompt": "한 분야에서 묵묵히 실력을 쌓___ 반드시 기회가 찾아온다.",
+        "answer": "노라면",
+        "hint": "โครงสร้าง V + ___ (\"หากสั่งสมไปเรื่อยๆ...\")"
+      }
+    },
+    {
+      "id": "kr-t6-g-007",
+      "pattern": "-(으)ㄹ 바에야",
+      "reading": "-(eu)l baeya",
+      "formula": "V (มีตัวสะกด) + 을 바에야 | V (ไม่มีตัวสะกด/ㄹ) + ㄹ 바에야",
+      "meaning": "แทนที่จะยอมทำ...สู้ทำอีกอย่างดีกว่า · Rather than doing X, one might as well Y",
+      "explanation": "แสดงความไม่พอใจต่อทางเลือกแรกอย่างแรง แล้วเลือกทางเลือกที่สองแทน (มักใช้คู่กับ 차라리 = สู้...เสียดีกว่า)",
+      "examples": [
+        {
+          "sentence": "완성도 낮은 제품을 서둘러 출시할 바에야 차라리 일정을 연기하는 편이 낫다.",
+          "reading": "Wanseongdo najeun jepumeul seodulleo chulsihal baeya charari iljeongeul yeongihaneun pyeoni natda.",
+          "translation": "แทนที่จะรีบเปิดตัวสินค้าที่คุณภาพยังไม่สมบูรณ์ สู้เลื่อนกำหนดการออกไปจะดีกว่า"
+        },
+        {
+          "sentence": "이토록 비싼 수수료를 낼 바에야 직접 처리하는 게 낫겠어요.",
+          "reading": "Itorok bissan susuryoreul nael baeya jikjeop cheorihaneun ge natgesseoyo.",
+          "translation": "แทนที่จะจ่ายค่าธรรมเนียมแพงขนาดนี้ สู้จัดการเองเลยดีกว่าค่ะ"
+        }
+      ],
+      "cloze": {
+        "prompt": "남의 눈치를 보며 억지로 버___ 바에야 과감히 새 출발을 하겠다. (버티다)",
+        "answer": "틸",
+        "hint": "버티다 ไม่มีตัวสะกด + ㄹ 바에야"
+      }
+    },
+    {
+      "id": "kr-t6-g-008",
+      "pattern": "-고자",
+      "reading": "-goja",
+      "formula": "V stem + 고자 (มักตามด้วย 하다 หรือประโยคแสดงการกระทำเพื่อเป้าหมาย)",
+      "meaning": "เพื่อที่จะ... / ด้วยความมุ่งหมายที่จะ... · Formal intention \"in order to / wishing to\"",
+      "explanation": "เป็นรูปทางการสูงของ -(으)려고 พบทุกครั้งในประกาศ คำนำหนังสือ ข่าวสาร และเรียงความวิชาการ (ห้ามใช้ในประโยคคำสั่งหรือชักชวน)",
+      "examples": [
+        {
+          "sentence": "지역 경제 활성화를 도모하고자 새로운 문화 축제를 기획하였다.",
+          "reading": "Jiyeok gyeongje hwalseonghwareul domohagoja saeroun munhwa chukjereul gihoekhayeotda.",
+          "translation": "ได้จัดวางแผนเทศกาลวัฒนธรรมใหม่ขึ้นเพื่อมุ่งกระตุ้นเศรษฐกิจท้องถิ่น"
+        },
+        {
+          "sentence": "본 연구는 기후 변화가 농업 생태계에 미치는 영향을 규명하고자 한다.",
+          "reading": "Bon yeonguneun gihu byeonhwaga nongeop saengtaegyee michineun yeonghyangeul gyumyeonghagoja handa.",
+          "translation": "งานวิจัยฉบับนี้มุ่งหมายที่จะไขความกระจ่างถึงผลกระทบของการเปลี่ยนแปลงสภาพภูมิอากาศต่อระบบนิเวศเกษตร"
+        }
+      ],
+      "cloze": {
+        "prompt": "에너지 효율을 높이___ 노후 설비를 전면 교체하였다.",
+        "answer": "고자",
+        "hint": "คำเชื่อมจุดประสงค์ระดับทางการ V + ___"
+      }
+    },
+    {
+      "id": "kr-t6-g-009",
+      "pattern": "-(으)ㄴ/는 가운데",
+      "reading": "-(eu)n / -neun gaunde",
+      "formula": "V + 는 가운데 | A/Past + (으)ㄴ 가운데 | N + 가운데",
+      "meaning": "ท่ามกลางสถานการณ์ที่... · Amidst / in the middle of (formal/news)",
+      "explanation": "ใช้เกริ่นสภาพแวดล้อมหรือบรรยากาศที่กำลังดำเนินอยู่ขณะที่เหตุการณ์หลักเกิดขึ้น เป็นสำนวนมาตรฐานของข่าวโทรทัศน์และหนังสือพิมพ์เกาหลี",
+      "examples": [
+        {
+          "sentence": "세계 경제의 불확실성이 커지는 가운데 수출 기업들이 대응책 마련에 나섰다.",
+          "reading": "Segye gyeongjeui bulhwaksilseongi keojineun gaunde suchul gieopdeuri daeeungchaek maryeone naseotda.",
+          "translation": "ท่ามกลางความไม่แน่นอนของเศรษฐกิจโลกที่ทวีความรุนแรง บริษัทส่งออกต่างเร่งจัดหามาตรการรับมือ"
+        },
+        {
+          "sentence": "수많은 시민의 환호 가운데 기념식이 성대하게 막을 올렸다.",
+          "reading": "Sumaneun siminui hwanho gaunde ginyeomsigi seongdaehage mageul ollyeotda.",
+          "translation": "พิธีรำลึกได้เปิดฉากขึ้นอย่างยิ่งใหญ่ท่ามกลางเสียงโห่ร้องยินดีของประชาชนจำนวนมาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "양측의 의견이 팽팽히 맞서___ 가운데 협상이 자정을 넘겼다.",
+        "answer": "는",
+        "hint": "โครงสร้างข่าวสาร V + ___ 가운데"
+      }
+    },
+    {
+      "id": "kr-t6-g-010",
+      "pattern": "-다 못해",
+      "reading": "-da motae",
+      "formula": "V/A stem + 다 못해",
+      "meaning": "ทน...ต่อไปไม่ไหวจนในที่สุดต้อง... · Unable to continue/bear any longer, ended up...",
+      "explanation": "สื่อว่าอดทนหรือกระทำสิ่งแรกจนถึงขีดสุดแล้วไม่สามารถไปต่อได้อีก จึงระเบิดออกหรือเปลี่ยนไปทำอีกอย่างในประโยคหลัง (มักพบในนิยายและบทความ)",
+      "examples": [
+        {
+          "sentence": "계속되는 층간 소음을 참다 못해 결국 관리사무소에 도움을 요청했다.",
+          "reading": "Gyesokdoeneun cheunggan soeumeul chamda motae gyeolguk gwallisamusoee doumeul yocheonghaetda.",
+          "translation": "ทนเสียงรบกวนจากชั้นบนที่ดังไม่หยุดไม่ไหวอีกต่อไป สุดท้ายจึงขอความช่วยเหลือจากนิติบุคคล"
+        },
+        {
+          "sentence": "기다리다 못해 직접 전화해 보니 주소가 잘못 적혀 있었다.",
+          "reading": "Gidarida motae jikjeop jeonhwahae boni jusoga jalmot jeokyeo isseotda.",
+          "translation": "รอจนไม่ไหวแล้วจึงโทรไปถามด้วยตัวเอง ปรากฏว่าที่อยู่ถูกจดผิดไว้"
+        }
+      ],
+      "cloze": {
+        "prompt": "지독한 두통을 견디___ 못해 조퇴하고 병원에 다녀왔다.",
+        "answer": "다",
+        "hint": "โครงสร้าง V + ___ 못해 (\"ทนไม่ไหวจน...\")"
+      }
+    },
+    {
+      "id": "kr-t6-g-011",
+      "pattern": "-(으)ㄹ지언정",
+      "reading": "-(eu)ljieonjeong",
+      "formula": "V/A + (으)ㄹ지언정 | N + (이)ㄹ지언정",
+      "meaning": "ถึงยอม...แต่จะไม่มีวัน... · Even if it means X, never Y (strong resolve)",
+      "explanation": "แสดงอุดมการณ์หรือความแน่วแน่อย่างแรงกล้าว่า ยอมรับผลเสียในส่วนแรกได้ แต่จะไม่มีวันยอมทำสิ่งในส่วนหลังเด็ดขาด",
+      "examples": [
+        {
+          "sentence": "잠시 손해를 볼지언정 고객과의 신뢰를 저버릴 수는 없다.",
+          "reading": "Jamsi sonhaereul boljieonjeong gogaekgwaui silloereul jeobeoril suneun eopda.",
+          "translation": "ถึงแม้จะต้องยอมขาดทุนในระยะสั้น แต่จะไม่มีวันทำลายความไว้วางใจของลูกค้าเด็ดขาด"
+        },
+        {
+          "sentence": "속도가 다소 더딜지언정 정직한 절차로 성과를 내야 한다.",
+          "reading": "Sokdoga daso deodiljieonjeong jeongjikhan jeolcharo seonggwareul naeya handa.",
+          "translation": "ถึงแม้ความเร็วจะช้าลงบ้าง แต่ก็ต้องสร้างผลงานด้วยกระบวนการที่ซื่อตรง"
+        }
+      ],
+      "cloze": {
+        "prompt": "가난하게 ___ 지언정 양심을 팔며 살지는 않겠다. (살다)",
+        "answer": "살",
+        "hint": "살다 ราก ㄹ ใช้ 살지언정 (เติม 살)"
+      }
+    },
+    {
+      "id": "kr-t6-g-012",
+      "pattern": "-는 한이 있더라도",
+      "reading": "-neun hani itdeorado",
+      "formula": "V stem + 는 한이 있더라도",
+      "meaning": "ต่อให้ต้องแลกด้วย...ก็ตาม · Even at the cost of / even if one has to",
+      "explanation": "ยกระดับความตั้งใจสูงสุดว่า แม้ต้องเผชิญสถานการณ์เลวร้ายหรือเสียสละมากเพียงใด ก็จะเดินหน้าทำตามปณิธานในประโยคหลังให้สำเร็จ",
+      "examples": [
+        {
+          "sentence": "밤을 새우는 한이 있더라도 내일 아침까지 이 오류를 해결하겠다.",
+          "reading": "Bameul saeuneun hani itdeorado naeil achimkkaji i oryureul haegyeolhagetda.",
+          "translation": "ต่อให้ต้องโต้รุ่งทั้งคืน ฉันก็จะแก้ข้อผิดพลาดนี้ให้เสร็จก่อนเช้าพรุ่งนี้ให้ได้"
+        },
+        {
+          "sentence": "처음부터 다시 시작하는 한이 있더라도 완성도를 포기할 수 없다.",
+          "reading": "Cheoeumbuteo dasi sijakhaneun hani itdeorado wanseongdoreul pogihal su eopda.",
+          "translation": "ต่อให้ต้องรื้อเริ่มใหม่ตั้งแต่ต้น ก็จะไม่ยอมลดทอนความสมบูรณ์แบบลงเด็ดขาด"
+        }
+      ],
+      "cloze": {
+        "prompt": "모든 재산을 잃___ 한이 있더라도 그 약속만큼은 지키겠다.",
+        "answer": "는",
+        "hint": "โครงสร้าง V + ___ 한이 있더라도"
+      }
+    }
+  ]
+}

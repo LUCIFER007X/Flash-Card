@@ -1,0 +1,315 @@
+{
+  "levelId": "en-a2",
+  "languageId": "en",
+  "count": 14,
+  "entries": [
+    {
+      "id": "en-a2-g-001",
+      "pattern": "Be going to (Plans & Evidence)",
+      "formula": "S + am / is / are + going to + V1",
+      "meaning": "ตั้งใจจะ / กำลังจะ (แผนการที่คิดไว้แล้วหรือคาดการณ์จากหลักฐาน) · Future plans & evidence-based predictions",
+      "explanation": "ใช้พูดถึงแผนการหรือความตั้งใจที่ตัดสินใจไว้ก่อนพูดแล้ว และใช้คาดการณ์อนาคตอันใกล้เมื่อเห็นหลักฐานชัดเจนอยู่ตรงหน้า เช่น เมฆดำกำลังมา -> It's going to rain.",
+      "examples": [
+        {
+          "sentence": "We are going to renovate our kitchen next month.",
+          "translation": "เดือนหน้าเราวางแผนจะปรับปรุงห้องครัวใหม่"
+        },
+        {
+          "sentence": "Look at those dark clouds—it is going to pour soon.",
+          "translation": "ดูเมฆดำพวกนั้นสิ ฝนกำลังจะตกหนักในไม่ช้าแน่"
+        }
+      ],
+      "cloze": {
+        "prompt": "She is ___ to start her new job on Monday.",
+        "answer": "going",
+        "hint": "โครงสร้าง be going to + V1"
+      }
+    },
+    {
+      "id": "en-a2-g-002",
+      "pattern": "Will / Won't (Decisions & Promises)",
+      "formula": "S + will / won't + V1",
+      "meaning": "จะ... (ตัดสินใจทันที สัญญา เสนอช่วย หรือคาดเดา) · Instant decisions, promises & predictions",
+      "explanation": "ใช้เมื่อตัดสินใจในวินาทีที่พูด (I'll answer the phone), ให้คำสัญญา (I won't tell anyone), เสนอความช่วยเหลือ หรือคาดเดาอนาคตจากความคิดเห็นส่วนตัว",
+      "examples": [
+        {
+          "sentence": "That bag looks heavy; I will carry it for you.",
+          "translation": "กระเป๋าใบนั้นดูหนักนะ เดี๋ยวฉันถือให้เอง"
+        },
+        {
+          "sentence": "I promise I will not be late for the interview.",
+          "translation": "ฉันสัญญาว่าจะไม่ไปสัมภาษณ์สาย"
+        }
+      ],
+      "cloze": {
+        "prompt": "Wait here—I ___ bring you a glass of water.",
+        "answer": "will",
+        "hint": "เสนอความช่วยเหลือทันทีขณะพูด"
+      }
+    },
+    {
+      "id": "en-a2-g-003",
+      "pattern": "Past Continuous vs Past Simple",
+      "formula": "While + S + was/were + V-ing, S + V2 | S + was/were + V-ing when S + V2",
+      "meaning": "เหตุการณ์ที่กำลังดำเนินในอดีตแล้วมีอีกเหตุการณ์แทรก · Interrupted background actions in the past",
+      "explanation": "ใช้ Past Continuous (was/were + V-ing) เล่าฉากหลังหรือเหตุการณ์ที่กำลังทำต่อเนื่องอยู่ และใช้ Past Simple (V2) สำหรับเหตุการณ์สั้นๆ ที่เข้ามาแทรกกลางคัน",
+      "examples": [
+        {
+          "sentence": "I was walking home when it suddenly started to hail.",
+          "translation": "ฉันกำลังเดินกลับบ้านอยู่ตอนที่ลูกเห็บตกลงมาอย่างกะทันหัน"
+        },
+        {
+          "sentence": "While they were cooking dinner, the power went out.",
+          "translation": "ขณะที่พวกเขากำลังทำอาหารเย็น ไฟก็ดับลง"
+        }
+      ],
+      "cloze": {
+        "prompt": "She ___ reading a book when the phone rang.",
+        "answer": "was",
+        "hint": "Past Continuous ประธานเอกพจน์ She"
+      }
+    },
+    {
+      "id": "en-a2-g-004",
+      "pattern": "Present Perfect Simple (Experience)",
+      "formula": "S + have / has + V3 (past participle)",
+      "meaning": "เคย / ได้ทำไปแล้ว (ประสบการณ์ชีวิตและผลที่ส่งถึงปัจจุบัน) · Life experiences & recent results",
+      "explanation": "ใช้พูดถึงประสบการณ์ในชีวิตโดยไม่ระบุเวลาที่เกิดแน่ชัด (มักใช้คู่กับ ever, never, before) หรือเหตุการณ์ที่เพิ่งจบลงและยังมีผลต่อเนื่องมาถึงตอนนี้",
+      "examples": [
+        {
+          "sentence": "Have you ever tried making sushi from scratch?",
+          "translation": "คุณเคยลองทำซูชิเองตั้งแต่ต้นไหม"
+        },
+        {
+          "sentence": "He has never been to Europe, but he hopes to go soon.",
+          "translation": "เขาไม่เคยไปยุโรปเลย แต่เขาหวังว่าจะได้ไปเร็วๆ นี้"
+        }
+      ],
+      "cloze": {
+        "prompt": "I have never ___ such a breathtaking sunset.",
+        "answer": "seen",
+        "hint": "ช่อง 3 (V3) ของกริยา see"
+      }
+    },
+    {
+      "id": "en-a2-g-005",
+      "pattern": "Comparatives (-er than / more ... than)",
+      "formula": "Short adj + -er + than | more + Long adj + than",
+      "meaning": "การเปรียบเทียบขั้นกว่า · Comparing two people or things",
+      "explanation": "คำคุณศัพท์สั้น 1 พยางค์เติม -er (faster, taller) คำ 2 พยางค์ลงท้าย -y เปลี่ยนเป็น -ier (easier) คำยาว 2–3 พยางค์ขึ้นไปใช้ more + adj ส่วนคำพิเศษคือ good → better, bad → worse, far → farther/further",
+      "examples": [
+        {
+          "sentence": "Taking the express train is faster than driving during rush hour.",
+          "translation": "การนั่งรถไฟด่วนเร็วกว่าการขับรถในช่วงชั่วโมงเร่งด่วน"
+        },
+        {
+          "sentence": "This armchair is much more comfortable than the wooden bench.",
+          "translation": "เก้าอี้นวมตัวนี้นั่งสบายกว่าม้านั่งไม้มาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "Today is much ___ than yesterday.",
+        "answer": "colder",
+        "hint": "ขั้นกว่าของคำคุณศัพท์สั้น cold"
+      }
+    },
+    {
+      "id": "en-a2-g-006",
+      "pattern": "Superlatives (the -est / the most ...)",
+      "formula": "the + Short adj-est | the most + Long adj (+ in / of ...)",
+      "meaning": "การเปรียบเทียบขั้นสูงสุด (\"...ที่สุด\") · Identifying the extreme in a group",
+      "explanation": "ใช้เปรียบเทียบตั้งแต่ 3 สิ่งขึ้นไป ต้องมี the นำหน้าเสมอ คำสั้นเติม -est คำยาวใช้ the most + adj รูปพิเศษคือ the best, the worst, the farthest/furthest",
+      "examples": [
+        {
+          "sentence": "That noodle stall serves the best broth in the neighborhood.",
+          "translation": "ร้านก๋วยเตี๋ยวร้านนั้นเสิร์ฟน้ำซุปที่อร่อยที่สุดในย่านนี้"
+        },
+        {
+          "sentence": "It was the most exciting match of the entire season.",
+          "translation": "มันเป็นการแข่งขันที่น่าตื่นเต้นที่สุดของทั้งฤดูกาล"
+        }
+      ],
+      "cloze": {
+        "prompt": "Mount Everest is the ___ mountain in the world.",
+        "answer": "highest",
+        "hint": "ขั้นสูงสุดของคำคุณศัพท์ high"
+      }
+    },
+    {
+      "id": "en-a2-g-007",
+      "pattern": "Should / Shouldn't (Advice)",
+      "formula": "S + should / shouldn't + V1",
+      "meaning": "ควรจะ / ไม่ควรจะ (ให้คำแนะนำหรือแสดงความเห็น) · Giving advice and recommendations",
+      "explanation": "ใช้ให้คำแนะนำที่นุ่มนวลกว่า must แสดงสิ่งที่เหมาะสมหรือเป็นประโยชน์ โดยตามด้วยกริยาช่อง 1 ไม่ผันรูป",
+      "examples": [
+        {
+          "sentence": "You should back up your photos before updating your phone.",
+          "translation": "คุณควรสำรองรูปภาพไว้ก่อนอัปเดตโทรศัพท์นะ"
+        },
+        {
+          "sentence": "He shouldn't drink espresso right before bedtime.",
+          "translation": "เขาไม่ควรดื่มเอสเพรสโซก่อนเวลานอนทันที"
+        }
+      ],
+      "cloze": {
+        "prompt": "You look exhausted; you ___ take a short break.",
+        "answer": "should",
+        "hint": "คำกริยาช่วยเพื่อให้คำแนะนำว่า \"ควรจะ\""
+      }
+    },
+    {
+      "id": "en-a2-g-008",
+      "pattern": "Have to / Must / Mustn't",
+      "formula": "S + must / have to + V1 | Prohibition: S + mustn't + V1 | No need: don't have to + V1",
+      "meaning": "ความจำเป็น กฎระเบียบ และข้อห้าม · Obligation, prohibition & lack of necessity",
+      "explanation": "must และ have to ต่างแปลว่า \"ต้อง\" แต่ในรูปปฏิเสธความหมายต่างกันมาก: mustn't แปลว่า \"ห้ามทำเด็ดขาด\" ส่วน don't have to แปลว่า \"ไม่จำเป็นต้องทำ (ทำก็ได้ไม่ทำก็ได้)\"",
+      "examples": [
+        {
+          "sentence": "Passengers mustn't leave their bags unattended in the terminal.",
+          "translation": "ผู้โดยสารห้ามวางกระเป๋าทิ้งไว้โดยไม่มีคนดูแลในอาคารผู้โดยสาร"
+        },
+        {
+          "sentence": "You don't have to wear a tie on Casual Fridays.",
+          "translation": "คุณไม่จำเป็นต้องผูกเนกไทในวันศุกร์แต่งกายสบายๆ"
+        }
+      ],
+      "cloze": {
+        "prompt": "Entrance is free today, so you don't ___ to buy a ticket.",
+        "answer": "have",
+        "hint": "โครงสร้าง don't ___ to (ไม่จำเป็นต้อง)"
+      }
+    },
+    {
+      "id": "en-a2-g-009",
+      "pattern": "Too / Enough",
+      "formula": "too + Adj/Adv (+ to V1) | Adj/Adv + enough | enough + Noun",
+      "meaning": "มากเกินไป / เพียงพอ · Expressing excess and sufficiency",
+      "explanation": "too วางหน้าคำคุณศัพท์/กริยาวิเศษณ์เพื่อสื่อความหมายเชิงลบว่า \"เกินพอดี\" ส่วน enough วาง \"หลัง\" คำคุณศัพท์ (warm enough) แต่ \"หน้า\" คำนาม (enough money)",
+      "examples": [
+        {
+          "sentence": "The soup is too spicy for the children to eat.",
+          "translation": "ซุปนี้เผ็ดเกินไปสำหรับเด็กๆ ที่จะกิน"
+        },
+        {
+          "sentence": "Do we have enough chairs for all the guests?",
+          "translation": "เรามีเก้าอี้เพียงพอสำหรับแขกทุกคนไหม"
+        }
+      ],
+      "cloze": {
+        "prompt": "The suitcase is not big ___ to hold my winter coat.",
+        "answer": "enough",
+        "hint": "วางหลังคำคุณศัพท์ big เพื่อบอกว่า \"เพียงพอ\""
+      }
+    },
+    {
+      "id": "en-a2-g-010",
+      "pattern": "Adverbs of Frequency & Word Order",
+      "formula": "S + always/usually/often/sometimes/rarely/never + Main V | S + be + Adverb",
+      "meaning": "กริยาวิเศษณ์บอกความถี่และตำแหน่งในประโยค · Frequency adverbs & placement",
+      "explanation": "คำบอกความถี่วาง \"หน้า\" กริยาหลัก (I rarely eat fast food) แต่ต้องวาง \"หลัง\" กริยา to be (She is always punctual) และวางหลังกริยาช่วยตัวแรก (I have never seen it)",
+      "examples": [
+        {
+          "sentence": "Our manager is always calm under pressure.",
+          "translation": "ผู้จัดการของเราใจเย็นเสมอแม้อยู่ภายใต้ความกดดัน"
+        },
+        {
+          "sentence": "They rarely go out on weekday evenings.",
+          "translation": "พวกเขาไม่ค่อยออกไปข้างนอกในตอนเย็นวันธรรมดา"
+        }
+      ],
+      "cloze": {
+        "prompt": "Ken ___ forgets his umbrella when it rains.",
+        "answer": "never",
+        "hint": "วางหน้ากริยาหลัก forgets เพื่อบอกว่า \"ไม่เคย\""
+      }
+    },
+    {
+      "id": "en-a2-g-011",
+      "pattern": "Verb + Gerund (V-ing) vs to-Infinitive",
+      "formula": "enjoy / finish / avoid + V-ing | decide / hope / want / plan + to V1",
+      "meaning": "กริยาที่ตามด้วย V-ing เทียบกับ to + V1 · Common verb patterns",
+      "explanation": "กริยาบางกลุ่มต้องตามด้วย Gerund (enjoy, mind, suggest, finish, avoid) ขณะที่อีกกลุ่มต้องตามด้วย to-Infinitive (decide, promise, hope, expect, learn, refuse) ควรจำคู่กับกริยาหลัก",
+      "examples": [
+        {
+          "sentence": "She enjoys sketching buildings while traveling.",
+          "translation": "เธอสนุกกับการสเก็ตช์ภาพอาคารระหว่างเดินทาง"
+        },
+        {
+          "sentence": "We decided to postpone the picnic until next weekend.",
+          "translation": "เราตัดสินใจเลื่อนการปิกนิกไปเป็นสุดสัปดาห์หน้า"
+        }
+      ],
+      "cloze": {
+        "prompt": "Please avoid ___ loud phone calls in the quiet car.",
+        "answer": "making",
+        "hint": "avoid ตามด้วย V-ing (make -> ?)"
+      }
+    },
+    {
+      "id": "en-a2-g-012",
+      "pattern": "Quantifiers (a few / a little / much / many)",
+      "formula": "a few / many + Plural Countable | a little / much + Uncountable",
+      "meaning": "คำบอกปริมาณสำหรับนามนับได้และนับไม่ได้ · Expressing small & large quantities",
+      "explanation": "a few (สองสามชิ้น) และ many ใช้กับนามนับได้พหูพจน์ ส่วน a little (เล็กน้อย) และ much ใช้กับนามนับไม่ได้ หากไม่มี a (few / little) จะสื่อความหมายเชิงลบว่า \"แทบไม่มีเลย\"",
+      "examples": [
+        {
+          "sentence": "Only a few seats remained near the back of the theater.",
+          "translation": "เหลือที่นั่งอยู่เพียงไม่กี่ที่แถวด้านหลังโรงละคร"
+        },
+        {
+          "sentence": "Add a little lemon juice to brighten the sauce.",
+          "translation": "เติมน้ำมะนาวลงไปเล็กน้อยเพื่อให้รสซอสสดชื่นขึ้น"
+        }
+      ],
+      "cloze": {
+        "prompt": "We still have a ___ minutes before the show starts.",
+        "answer": "few",
+        "hint": "minutes เป็นคำนามนับได้พหูพจน์ (a ___)"
+      }
+    },
+    {
+      "id": "en-a2-g-013",
+      "pattern": "First Conditional (Real Future)",
+      "formula": "If + S + Present Simple, S + will / can / may + V1",
+      "meaning": "ประโยคเงื่อนไขแบบที่ 1 — เงื่อนไขที่เป็นไปได้จริงในอนาคต · Likely future conditions",
+      "explanation": "ใช้กับสถานการณ์ที่มีโอกาสเกิดขึ้นจริงในอนาคต ข้อควรระวังสำคัญคือในอนุประโยค If ต้องใช้ Present Simple ห้ามใช้ will (ใช้ If it rains ไม่ใช่ If it will rain)",
+      "examples": [
+        {
+          "sentence": "If you leave now, you will catch the earlier ferry.",
+          "translation": "ถ้าคุณออกตอนนี้ คุณจะทันเรือเฟอร์รีรอบก่อนหน้า"
+        },
+        {
+          "sentence": "We will eat indoors if the wind gets too strong.",
+          "translation": "เราจะกินข้าวข้างในถ้าลมแรงเกินไป"
+        }
+      ],
+      "cloze": {
+        "prompt": "If she ___ hard, she will pass the certification exam.",
+        "answer": "studies",
+        "hint": "ในประโยค If ของ First Conditional ใช้ Present Simple (study + ประธาน she)"
+      }
+    },
+    {
+      "id": "en-a2-g-014",
+      "pattern": "Zero Conditional (General Truths)",
+      "formula": "If / When + S + Present Simple, S + Present Simple",
+      "meaning": "ประโยคเงื่อนไขแบบที่ 0 — ความจริงที่เป็นกฎตายตัว · Scientific facts & automatic results",
+      "explanation": "ใช้กล่าวถึงกฎธรรมชาติ ข้อเท็จจริงทางวิทยาศาสตร์ หรือผลลัพธ์ที่เกิดขึ้นเป็นประจำทุกครั้งเมื่อเงื่อนไขเป็นจริง ทั้งสองฝั่งใช้ Present Simple",
+      "examples": [
+        {
+          "sentence": "If you heat ice to zero degrees Celsius, it melts.",
+          "translation": "ถ้าคุณให้ความร้อนน้ำแข็งถึงศูนย์องศาเซลเซียส มันจะละลาย"
+        },
+        {
+          "sentence": "Plants die if they do not get enough sunlight.",
+          "translation": "ต้นไม้จะตายถ้าไม่ได้รับแสงแดดเพียงพอ"
+        }
+      ],
+      "cloze": {
+        "prompt": "If you mix blue and yellow paint, you ___ green.",
+        "answer": "get",
+        "hint": "Zero Conditional ใช้ Present Simple ทั้งสองฝั่ง"
+      }
+    }
+  ]
+}

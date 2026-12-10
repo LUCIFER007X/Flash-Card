@@ -1,7 +1,7 @@
 {
-  "catalogVersion": 3,
-  "generatedAt": "2026-12-10T08:59:50.683Z",
-  "totalWords": 24470,
+  "catalogVersion": 4,
+  "generatedAt": "2026-12-10T10:03:29.150Z",
+  "totalWords": 35439,
   "sources": [
     {
       "languageId": "jp",
@@ -20,6 +20,12 @@
       "name": "Open Yonsei Lv.1–6 + Official NIKL/TOPIK Combined List + kengdic (EN)",
       "url": "https://github.com/julienshim/combined_korean_vocabulary_list",
       "license": "MIT / Open Source"
+    },
+    {
+      "languageId": "zh",
+      "name": "Complete HSK 3.0 Vocabulary (Bands 1–9 / CC-CEDICT + SUBTLEX-CH)",
+      "url": "https://github.com/drkameleon/complete-hsk-vocabulary",
+      "license": "MIT / CC-BY-SA-4.0"
     }
   ],
   "levels": {
@@ -102,6 +108,41 @@
       "languageId": "kr",
       "count": 764,
       "file": "packs/kr-t6.json"
+    },
+    "zh-hsk1": {
+      "languageId": "zh",
+      "count": 506,
+      "file": "packs/zh-hsk1.json"
+    },
+    "zh-hsk2": {
+      "languageId": "zh",
+      "count": 750,
+      "file": "packs/zh-hsk2.json"
+    },
+    "zh-hsk3": {
+      "languageId": "zh",
+      "count": 953,
+      "file": "packs/zh-hsk3.json"
+    },
+    "zh-hsk4": {
+      "languageId": "zh",
+      "count": 972,
+      "file": "packs/zh-hsk4.json"
+    },
+    "zh-hsk5": {
+      "languageId": "zh",
+      "count": 1059,
+      "file": "packs/zh-hsk5.json"
+    },
+    "zh-hsk6": {
+      "languageId": "zh",
+      "count": 1123,
+      "file": "packs/zh-hsk6.json"
+    },
+    "zh-hsk7": {
+      "languageId": "zh",
+      "count": 5606,
+      "file": "packs/zh-hsk7.json"
     }
   }
 }

@@ -1,0 +1,307 @@
+{
+  "levelId": "kr-t4",
+  "languageId": "kr",
+  "count": 12,
+  "entries": [
+    {
+      "id": "kr-t4-g-001",
+      "pattern": "-는 바람에",
+      "reading": "-neun barame",
+      "formula": "V stem + 는 바람에 (ประโยคหลังเป็นผลลบ/ไม่คาดคิดในอดีต)",
+      "meaning": "เพราะดันเกิด...ขึ้น (จึงเกิดผลเสียตามมาโดยไม่ตั้งใจ) · Unintended negative cause",
+      "explanation": "ใช้เมื่อสาเหตุที่เกิดขึ้นกะทันหันทำให้เกิดผลลัพธ์เชิงลบหรือไม่ได้คาดคิด ประโยคหลังมักเป็นรูปอดีตและไม่ใช้กับคำสั่ง/คำชวน (เช่น เพราะฝนเทลงมาเลยเปียกหมด)",
+      "examples": [
+        {
+          "sentence": "갑자기 정전이 되는 바람에 작성하던 파일을 저장 못 했어요.",
+          "reading": "Gapjagi jeongjeoni doeneun barame jakseonghadeon paireul jeojang mot haesseoyo.",
+          "translation": "เพราะไฟดับกะทันหัน เลยบันทึกไฟล์ที่กำลังพิมพ์อยู่ไม่ทัน"
+        },
+        {
+          "sentence": "알람을 못 듣고 늦잠을 자는 바람에 첫차를 놓쳤어요.",
+          "reading": "Allameul mot deutgo neutjameul janeun barame cheotchareul nochyeosseoyo.",
+          "translation": "เพราะไม่ได้ยินนาฬิกาปลุกจนตื่นสาย เลยตกรถเที่ยวแรก"
+        }
+      ],
+      "cloze": {
+        "prompt": "지하철이 고장 나___ 바람에 면접에 늦고 말았어요.",
+        "answer": "는",
+        "hint": "โครงสร้าง V + ___ 바람에"
+      }
+    },
+    {
+      "id": "kr-t4-g-002",
+      "pattern": "-는 덕분에",
+      "reading": "-neun deokbune",
+      "formula": "V + 는 / (으)ㄴ 덕분에 | N + 덕분에 (ผลลัพธ์เชิงบวก)",
+      "meaning": "ต้องขอบคุณ... / เพราะได้รับอานิสงส์จาก... · Positive cause \"thanks to\"",
+      "explanation": "ตรงข้ามกับ -는 바람에 โดยใช้เมื่อผลลัพธ์ในประโยคหลังเป็นเรื่องดีหรือน่าขอบคุณเท่านั้น (ใช้กับผลเสียไม่ได้ เว้นแต่ประชดในภาษาพูด)",
+      "examples": [
+        {
+          "sentence": "선배가 꼼꼼히 도와준 덕분에 첫 프로젝트를 무사히 마쳤어요.",
+          "reading": "Seonbaega kkomkkomhi dowajun deokbune cheot peurojekteureul musahi machyeosseoyo.",
+          "translation": "ต้องขอบคุณรุ่นพี่ที่ช่วยดูให้อย่างละเอียด โปรเจกต์แรกเลยจบลงอย่างราบรื่น"
+        },
+        {
+          "sentence": "매일 꾸준히 단어장을 복습한 덕분에 읽기 속도가 빨라졌어요.",
+          "reading": "Maeil kkujunhi daneojangeul bokseuphan deokbune ilkgi sokdoga ppallajyeosseoyo.",
+          "translation": "เพราะทบทวนสมุดคำศัพท์สม่ำเสมอทุกวัน ความเร็วในการอ่านเลยเพิ่มขึ้น"
+        }
+      ],
+      "cloze": {
+        "prompt": "미리 예매해 둔 ___ 좋은 자리에서 공연을 봤어요.",
+        "answer": "덕분에",
+        "hint": "แปลว่า \"ต้องขอบคุณ / เพราะได้...\" สำหรับผลลัพธ์เชิงบวก"
+      }
+    },
+    {
+      "id": "kr-t4-g-003",
+      "pattern": "-(으)ㄹ 뻔하다",
+      "reading": "-(eu)l ppeonhada",
+      "formula": "V (มีตัวสะกด) + 을 뻔했다 | V (ไม่มีตัวสะกด/ㄹ) + ㄹ 뻔했다",
+      "meaning": "เกือบจะ...ไปแล้ว (แต่รอดมาได้) · Narrow escape \"almost happened\"",
+      "explanation": "ใช้เล่าเหตุการณ์เฉียดฉิวที่เกือบจะเกิดขึ้นจริงแต่สุดท้ายไม่ได้เกิด มักผันเป็นอดีต -(으)ㄹ 뻔했다 และมักใช้คู่กับ 큰일 날 뻔했어요 (เกือบแย่แล้ว!)",
+      "examples": [
+        {
+          "sentence": "길이 빙판이라서 계단에서 미끄러질 뻔했어요.",
+          "reading": "Giri bingpaniraseo gyedaneseo mikkeureojil ppeonhaesseoyo.",
+          "translation": "เพราะทางเป็นน้ำแข็ง ฉันเลยเกือบจะลื่นล้มตรงบันไดไปแล้ว"
+        },
+        {
+          "sentence": "여권을 집에 두고 공항에 갈 뻔했습니다.",
+          "reading": "Yeogwoneul jibe dugo gonghange gal ppeonhaetseumnida.",
+          "translation": "เกือบจะลืมพาสปอร์ตไว้ที่บ้านแล้วไปสนามบินเสียแล้ว"
+        }
+      ],
+      "cloze": {
+        "prompt": "조금만 늦었으면 마지막 기차를 놓___ 뻔했어요. (놓치다)",
+        "answer": "칠",
+        "hint": "놓치다 ไม่มีตัวสะกด + ㄹ 뻔했어요"
+      }
+    },
+    {
+      "id": "kr-t4-g-004",
+      "pattern": "-아/어 버리다",
+      "reading": "-a / -eo beorida",
+      "formula": "V stem + 아/어 버리다",
+      "meaning": "ทำ...ไปเสียหมด / เสร็จสิ้นสมบูรณ์ (สื่อความเสียดายหรือโล่งใจ) · Completion with regret or relief",
+      "explanation": "สื่อว่าการกระทำจบลงอย่างสมบูรณ์แบบโดยย้อนกลับไม่ได้ พร้อมน้ำเสียงอารมณ์ของผู้พูด: เสียดาย/ตกใจ (ทำหายไปเสียแล้ว) หรือโล่งอก (ทำงานเสร็จหมดเกลี้ยงสักที)",
+      "examples": [
+        {
+          "sentence": "너무 배가 고파서 혼자 피자 한 판을 다 먹어 버렸어요.",
+          "reading": "Neomu baega gopaseo honja pija han paneul da meogeo beoryeosseoyo.",
+          "translation": "หิวมากจนกินพิซซ่าคนเดียวหมดถาดไปเสียแล้ว"
+        },
+        {
+          "sentence": "미루던 청소를 오늘 아침에 다 끝내 버렸더니 속이 시원해요.",
+          "reading": "Mirudeon cheongsoreul oneul achime da kkeunnae beoryeotdeoni sogi siwonhaeyo.",
+          "translation": "พอจัดการทำความสะอาดที่ผัดวันมาตลอดจนเสร็จเกลี้ยงเมื่อเช้าก็โล่งใจมาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "아끼던 머그컵을 실수로 떨어뜨려서 깨뜨려 ___ . (버리다 - อดีตสุภาพ)",
+        "answer": "버렸어요",
+        "hint": "ผัน 버리다 เป็นอดีตสุภาพ"
+      }
+    },
+    {
+      "id": "kr-t4-g-005",
+      "pattern": "-기는 하지만",
+      "reading": "-gineun hajiman",
+      "formula": "V/A stem + 기는 하지만 (ภาษาพูดย่อเป็น -긴 하지만)",
+      "meaning": "ก็จริงอยู่ที่...แต่ว่า... · Partial concession \"admittedly ..., yet ...\"",
+      "explanation": "ยอมรับข้อเท็จจริงในส่วนแรกก่อน แล้วจึงยกประเด็นขัดแย้งหรือข้อจำกัดสำคัญกว่าในส่วนหลัง ให้ความรู้สึกสุภาพและรอบคอบกว่า -지만 ธรรมดา",
+      "examples": [
+        {
+          "sentence": "그 노트북이 가볍기는 하지만 배터리가 빨리 닳아요.",
+          "reading": "Geu noteubugi gabyeopgineun hajiman baeteorigha ppalli darayo.",
+          "translation": "โน้ตบุ๊กเครื่องนั้นเบาก็จริง แต่แบตเตอรี่หมดเร็ว"
+        },
+        {
+          "sentence": "열심히 설명을 듣기는 했지만 아직 완전히 이해되지는 않아요.",
+          "reading": "Yeolsimhi seolmyeongeul deutgineun haetjiman ajik wanjeonhi ihaedoejineun anayo.",
+          "translation": "ก็ตั้งใจฟังคำอธิบายแล้วนะ แต่ก็ยังไม่เข้าใจทั้งหมดอยู่ดี"
+        }
+      ],
+      "cloze": {
+        "prompt": "집이 조금 좁___ 하지만 채광이 좋아서 만족해요.",
+        "answer": "기는",
+        "hint": "โครงสร้างยอมรับบางส่วน A + ___ 하지만"
+      }
+    },
+    {
+      "id": "kr-t4-g-006",
+      "pattern": "-는 길에",
+      "reading": "-neun gire",
+      "formula": "กริยาการเดินทาง (가다/오다/나가다/퇴근하다) + 는 길에",
+      "meaning": "ระหว่างทางที่กำลังไป/กลับ... · On the way to / from",
+      "explanation": "ใช้เมื่อแวะทำกิจกรรมอีกอย่างระหว่างเดินทางจากจุดหนึ่งไปอีกจุดหนึ่ง ใช้เฉพาะกับกริยาแสดงการเคลื่อนที่เท่านั้น",
+      "examples": [
+        {
+          "sentence": "퇴근하는 길에 마트에 들러서 우유와 달걀을 샀어요.",
+          "reading": "Toegeunhaneun gire mateue deulleoseo uyuwah dalgyareul sasseoyo.",
+          "translation": "ระหว่างทางกลับจากที่ทำงาน ฉันแวะซูเปอร์มาร์เก็ตซื้อนมกับไข่"
+        },
+        {
+          "sentence": "공항으로 가는 길에 우연히 대학 동기를 만났어요.",
+          "reading": "Gonghangeuro ganeun gire uyeonhi daehak donggireul mannasseoyo.",
+          "translation": "ระหว่างทางไปสนามบิน บังเอิญเจอเพื่อนรุ่นเดียวกันสมัยมหาลัย"
+        }
+      ],
+      "cloze": {
+        "prompt": "학교에 가___ 길에 우체국에 편지를 부쳤어요.",
+        "answer": "는",
+        "hint": "โครงสร้าง กริยาเคลื่อนที่ + ___ 길에"
+      }
+    },
+    {
+      "id": "kr-t4-g-007",
+      "pattern": "-는 편이다",
+      "reading": "-neun pyeonida",
+      "formula": "V + 는 편이다 | A + (으)ㄴ 편이다",
+      "meaning": "ค่อนข้างจะ... / จัดอยู่ในกลุ่มที่... · Tend to be / relatively on the ... side",
+      "explanation": "ใช้ประเมินลักษณะหรือพฤติกรรมแบบไม่สุดโต่ง (เช่น ไม่ได้เก่งที่สุดแต่ก็ถือว่าค่อนข้างดี) ช่วยให้ภาษาเกาหลีฟังดูเป็นธรรมชาติและถ่อมตนมาก",
+      "examples": [
+        {
+          "sentence": "저는 평소 약속 시간을 잘 지키는 편이에요.",
+          "reading": "Jeoneun pyeongso yaksok siganeul jal jikineun pyeonieyo.",
+          "translation": "ปกติฉันเป็นคนค่อนข้างตรงต่อเวลานัดค่ะ"
+        },
+        {
+          "sentence": "이 동네는 중심가보다 집값이 비교적 저렴한 편입니다.",
+          "reading": "I dongneneun jungsimgaboda jipgapsi bigyojeok jeoryeomhan pyeonimnida.",
+          "translation": "ย่านนี้ค่าเช่าบ้านถือว่าค่อนข้างประหยัดเมื่อเทียบกับใจกลางเมือง"
+        }
+      ],
+      "cloze": {
+        "prompt": "우리 팀 분위기는 전반적으로 자유로___ 편이에요. (자유롭다)",
+        "answer": "운",
+        "hint": "자유롭다 ผันแบบ ㅂ 불규칙 + ㄴ -> 자유로운"
+      }
+    },
+    {
+      "id": "kr-t4-g-008",
+      "pattern": "-다고 하다 / -냐고 하다",
+      "reading": "-dago hada / -nyago hada",
+      "formula": "บอกเล่า: V -ㄴ/는다고, A -다고, N -(이)라고 | คำถาม: -(으/느)냐고 | คำสั่ง: -(으)라고",
+      "meaning": "ประโยคอ้างอิงคำพูดทางอ้อม (\"บอกว่า... / ถามว่า...\") · Indirect quotation",
+      "explanation": "ไวยากรณ์สำคัญมากใน TOPIK II ใช้เล่าต่อคำพูด ข่าวสาร หรือคำถามของผู้อื่น ในภาษาพูดนิยมย่อเป็น -대요, -냬요, -래요, -재요",
+      "examples": [
+        {
+          "sentence": "일기예보에서 내일 오후부터 기온이 크게 떨어진다고 했어요.",
+          "reading": "Ilgiyeboseo naeil ohubuteo gioni keuge tteoreojindago haesseoyo.",
+          "translation": "พยากรณ์อากาศบอกว่าตั้งแต่พรุ่งนี้บ่ายอุณหภูมิจะลดลงมาก"
+        },
+        {
+          "sentence": "직원이 저에게 회원 카드가 있느냐고 물었어요.",
+          "reading": "Jigwoni jeoege hoewon kadeuga inneunyago mureosseoyo.",
+          "translation": "พนักงานถามฉันว่ามีบัตรสมาชิกไหม"
+        }
+      ],
+      "cloze": {
+        "prompt": "선배가 이번 주 회의는 온라인으로 진행한___ 했어요.",
+        "answer": "다고",
+        "hint": "บอกเล่ากริยาปัจจุบัน 진행하다 -> 진행한___ 하다"
+      }
+    },
+    {
+      "id": "kr-t4-g-009",
+      "pattern": "-(으)ㄴ/는 척하다",
+      "reading": "-(eu)n / -neun cheokhada",
+      "formula": "V ปัจจุบัน: -는 척하다 | V อดีต / A: -(으)ㄴ 척하다 | N + 인 척하다",
+      "meaning": "แกล้งทำเป็น... / แสร้งทำเป็น... · Pretending to do or be",
+      "explanation": "ใช้เมื่อแสร้งทำท่าทีให้ตรงข้ามกับความจริง เช่น แกล้งหลับ แกล้งไม่รู้ หรือแกล้งทำเป็นไม่เป็นไร ทั้งที่จริงแล้วรู้สึกอีกอย่าง",
+      "examples": [
+        {
+          "sentence": "모르는 내용인데도 당황해서 아는 척했어요.",
+          "reading": "Moreuneun naeyongindedo danghwanghaeseo aneun cheokhaesseoyo.",
+          "translation": "ทั้งที่เป็นเนื้อหาที่ไม่รู้แต่เพราะทำตัวไม่ถูกเลยแกล้งทำเป็นรู้ไป"
+        },
+        {
+          "sentence": "그 아이는 혼날까 봐 자는 척하고 이불을 뒤집어썼어요.",
+          "reading": "Geu aineun honnalkka bwa janeun cheokhago ibureul dwijibeosseosseoyo.",
+          "translation": "เด็กคนนั้นกลัวถูกดุเลยแกล้งหลับแล้วดึงผ้าห่มคลุมโปง"
+        }
+      ],
+      "cloze": {
+        "prompt": "실은 많이 아팠지만 부모님이 걱정하실까 봐 괜찮은 ___ 했어요.",
+        "answer": "척",
+        "hint": "โครงสร้างแกล้งทำเป็น -(으)ㄴ ___ 하다"
+      }
+    },
+    {
+      "id": "kr-t4-g-010",
+      "pattern": "-아/어 놓다",
+      "reading": "-a / -eo nota",
+      "formula": "V stem + 아/어 놓다 (ใกล้เคียงกับ -아/어 두다)",
+      "meaning": "ทำเตรียมไว้ล่วงหน้า / ทำค้างสภาพนั้นไว้ · Doing in advance & maintaining the state",
+      "explanation": "เน้นว่าได้ทำกริยานั้นเตรียมพร้อมไว้สำหรับอนาคต หรือผลของการกระทำยังคงอยู่ต่อเนื่อง เช่น เปิดหน้าต่างทิ้งไว้ จองตั๋วไว้ล่วงหน้าแล้ว",
+      "examples": [
+        {
+          "sentence": "손님이 오시기 전에 거실을 깨끗이 치워 놓았어요.",
+          "reading": "Sonnimi osigi jeone geosireul kkaekkeusi chiwo noasseoyo.",
+          "translation": "ฉันเก็บกวาดห้องนั่งเล่นเตรียมไว้ให้สะอาดก่อนแขกจะมาถึงแล้ว"
+        },
+        {
+          "sentence": "환기가 되도록 창문을 조금 열어 놓았습니다.",
+          "reading": "Hwangiga doedorok changmuneul jogeum yeoreo noatseumnida.",
+          "translation": "เปิดหน้าต่างแง้มทิ้งไว้เพื่อให้อากาศถ่ายเท"
+        }
+      ],
+      "cloze": {
+        "prompt": "내일 일찍 출발해야 하니까 오늘 밤에 짐을 미리 싸 ___ . (놓다 - รูปชวน/บอกเล่าสุภาพ)",
+        "answer": "놓아요",
+        "hint": "ผัน 놓다 เป็นรูปสุภาพ -아요"
+      }
+    },
+    {
+      "id": "kr-t4-g-011",
+      "pattern": "-(으)ㄹ 수밖에 없다",
+      "reading": "-(eu)l subakke eopda",
+      "formula": "V/A (มีตัวสะกด) + 을 수밖에 없다 | (ไม่มีตัวสะกด/ㄹ) + ㄹ 수밖에 없다",
+      "meaning": "ไม่มีทางเลือกอื่นนอกจากต้อง... · Having no choice but to",
+      "explanation": "สื่อว่าในสถานการณ์นั้นไม่มีวิธีอื่นเหลือแล้ว จำเป็นต้องทำหรือเกิดผลเช่นนั้นอย่างหลีกเลี่ยงไม่ได้",
+      "examples": [
+        {
+          "sentence": "기상 악화로 배가 뜨지 않아 일정을 하루 미룰 수밖에 없었어요.",
+          "reading": "Gisang akhwaro baega tteuji ana iljeongeul haru mirul subakke eopseosseoyo.",
+          "translation": "เพราะสภาพอากาศเลวร้ายเรือออกไม่ได้ เลยไม่มีทางเลือกอื่นนอกจากเลื่อนกำหนดการไปหนึ่งวัน"
+        },
+        {
+          "sentence": "원자재 가격이 계속 오르면 제품 가격도 오를 수밖에 없습니다.",
+          "reading": "Wonjajae gagyeogi gyesok oreumyeon jepum gagyeokdo oreul subakke eopseumnida.",
+          "translation": "หากราคาวัตถุดิบพุ่งขึ้นเรื่อยๆ ราคาสินค้าก็ย่อมต้องปรับขึ้นอย่างเลี่ยงไม่ได้"
+        }
+      ],
+      "cloze": {
+        "prompt": "막차를 놓쳐서 택시를 ___ 수밖에 없었어요. (타다)",
+        "answer": "탈",
+        "hint": "타다 ไม่มีตัวสะกด + ㄹ"
+      }
+    },
+    {
+      "id": "kr-t4-g-012",
+      "pattern": "-는 데 (시간/돈이) 걸리다/들다",
+      "reading": "-neun de geollida / deulda",
+      "formula": "V stem + 는 데 + เวลา/ค่าใช้จ่าย/ความพยายาม + 걸리다 / 들다 / 필요하다",
+      "meaning": "ในการทำ...ต้องใช้เวลา/เงิน/ความพยายาม... · Resources required to do something",
+      "explanation": "ระวังการเว้นวรรค! \"-는 데\" (เว้นวรรคก่อน 데) หมายถึง \"ในการทำสิ่งนั้น\" ใช้บอกเวลา เงิน หรือความพยายามที่ต้องทุ่มลงไป (เวลาใช้ 걸리다, เงินและแรงใช้ 들다)",
+      "examples": [
+        {
+          "sentence": "새로운 프로그램에 익숙해지는 데 약 두 달이 걸렸어요.",
+          "reading": "Saeroun peurogeuraeme iksukhaejineun de yak du dari geollyeosseoyo.",
+          "translation": "ในการปรับตัวให้คุ้นเคยกับโปรแกรมใหม่ใช้เวลาประมาณสองเดือน"
+        },
+        {
+          "sentence": "오래된 주택을 수리하는 데 예상보다 비용이 많이 들었습니다.",
+          "reading": "Oraedoen jutaegal surihaneun de yesangboda biyongi mani deureotseumnida.",
+          "translation": "ในการซ่อมแซมบ้านเก่าต้องใช้ค่าใช้จ่ายมากกว่าที่คาดไว้มาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "이 논문을 완성하___ 데 꼬박 일 년이 걸렸습니다.",
+        "answer": "는",
+        "hint": "โครงสร้าง V + ___ 데 (เวลา) 걸리다"
+      }
+    }
+  ]
+}

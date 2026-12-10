@@ -1,0 +1,315 @@
+{
+  "levelId": "en-a1",
+  "languageId": "en",
+  "count": 14,
+  "entries": [
+    {
+      "id": "en-a1-g-001",
+      "pattern": "Verb \"to be\" (am / is / are)",
+      "formula": "I am | He/She/It is | You/We/They are + Noun / Adj / Place",
+      "meaning": "กริยา \"เป็น อยู่ คือ\" ในปัจจุบัน · Present state, identity, or location",
+      "explanation": "ใช้บอกตัวตน อาชีพ ลักษณะ และสถานที่ในปัจจุบัน รูปปฏิเสธเติม not (am not, isn't, aren't) และรูปคำถามสลับกริยา to be มาไว้หน้าประธาน (Are you ready?)",
+      "examples": [
+        {
+          "sentence": "She is an architect from Bangkok.",
+          "translation": "เธอเป็นสถาปนิกจากกรุงเทพฯ"
+        },
+        {
+          "sentence": "Are they at the train station right now?",
+          "translation": "ตอนนี้พวกเขาอยู่ที่สถานีรถไฟใช่ไหม"
+        }
+      ],
+      "cloze": {
+        "prompt": "My sister and I ___ ready for the trip.",
+        "answer": "are",
+        "hint": "ประธานพหูพจน์ (My sister and I = we)"
+      }
+    },
+    {
+      "id": "en-a1-g-002",
+      "pattern": "Present Simple (V1 / -s, -es)",
+      "formula": "S + V1 (-s/-es for he/she/it) | Negative: S + do/does not + V1",
+      "meaning": "ปัจจุบันกาลธรรมดา — กิจวัตรและข้อเท็จจริง · Habits, routines & general truths",
+      "explanation": "ใช้กับกิจวัตรประจำวัน นิสัย ตารางเวลา และข้อเท็จจริงทั่วไป เมื่อประธานเป็นเอกพจน์บุรุษที่ 3 (he/she/it) ต้องเติม -s/-es ที่กริยาหลัก และใช้ does/doesn't ในประโยคคำถามและปฏิเสธ (โดยตัด -s ออกจากกริยาหลัก)",
+      "examples": [
+        {
+          "sentence": "The coffee shop opens at seven every morning.",
+          "translation": "ร้านกาแฟเปิดตอนเจ็ดโมงทุกเช้า"
+        },
+        {
+          "sentence": "Does your brother play the guitar?",
+          "translation": "พี่ชายของคุณเล่นกีตาร์ไหม"
+        }
+      ],
+      "cloze": {
+        "prompt": "He usually ___ to work by subway.",
+        "answer": "goes",
+        "hint": "ประธาน He + กริยา go ใน Present Simple"
+      }
+    },
+    {
+      "id": "en-a1-g-003",
+      "pattern": "Present Continuous (be + V-ing)",
+      "formula": "S + am / is / are + V-ing",
+      "meaning": "กำลังกระทำอยู่ในขณะนี้หรือช่วงนี้ · Actions happening right now or around now",
+      "explanation": "ใช้บรรยายเหตุการณ์ที่กำลังเกิดขึ้น ณ ขณะที่พูด หรือสถานการณ์ชั่วคราวในช่วงนี้ เช่น now, at the moment, today มักไม่ใช้กับกริยาบอกสภาพ (stative verbs) เช่น know, like, believe",
+      "examples": [
+        {
+          "sentence": "I am preparing dinner in the kitchen right now.",
+          "translation": "ตอนนี้ฉันกำลังเตรียมอาหารเย็นอยู่ในครัว"
+        },
+        {
+          "sentence": "They are staying at a hotel near the beach this week.",
+          "translation": "สัปดาห์นี้พวกเขาพักอยู่ที่โรงแรมใกล้ชายหาด"
+        }
+      ],
+      "cloze": {
+        "prompt": "Please be quiet; the baby ___ sleeping.",
+        "answer": "is",
+        "hint": "Present Continuous กับประธานเอกพจน์ the baby"
+      }
+    },
+    {
+      "id": "en-a1-g-004",
+      "pattern": "Articles: a / an / the",
+      "formula": "a + เสียงพยัญชนะ | an + เสียงสระ | the + คำนามเฉพาะเจาะจง",
+      "meaning": "คำนำหน้านามไม่ชี้เฉพาะและชี้เฉพาะ · Indefinite (a/an) & definite (the) articles",
+      "explanation": "ใช้ a/an กับคำนามนับได้เอกพจน์เมื่อกล่าวถึงครั้งแรก (ดูที่ \"เสียง\" แรก เช่น an hour, a university) ใช้ the เมื่อผู้พูดและผู้ฟังรู้ตรงกันว่าหมายถึงสิ่งใด หรือสิ่งที่มีหนึ่งเดียว (the sun)",
+      "examples": [
+        {
+          "sentence": "I bought an umbrella because the sky looked dark.",
+          "translation": "ฉันซื้อร่มมาหนึ่งคันเพราะท้องฟ้าดูมืดครึ้ม"
+        },
+        {
+          "sentence": "She wants to study at a university in London.",
+          "translation": "เธออยากไปเรียนที่มหาวิทยาลัยแห่งหนึ่งในลอนดอน"
+        }
+      ],
+      "cloze": {
+        "prompt": "We waited for ___ hour outside the museum.",
+        "answer": "an",
+        "hint": "hour ออกเสียงขึ้นต้นด้วยเสียงสระ (/aʊər/)"
+      }
+    },
+    {
+      "id": "en-a1-g-005",
+      "pattern": "There is / There are",
+      "formula": "There is + Singular / Uncountable N | There are + Plural N",
+      "meaning": "มี...อยู่ (บอกการมีอยู่ของสิ่งของหรือสถานที่) · Stating existence",
+      "explanation": "ใช้แนะนำว่ามีสิ่งใดหรือใครอยู่ที่ไหน ไม่แปลว่า \"ที่นั่น\" เลือก is หรือ are ตามคำนามที่ตามหลังทันที หากเป็นปฏิเสธใช้ There isn't / There aren't",
+      "examples": [
+        {
+          "sentence": "There is a pharmacy across from the library.",
+          "translation": "มีร้านขายยาอยู่ตรงข้ามห้องสมุด"
+        },
+        {
+          "sentence": "There are three bedrooms on the second floor.",
+          "translation": "มีห้องนอนสามห้องอยู่บนชั้นสอง"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ are twenty students in our morning class.",
+        "answer": "There",
+        "hint": "โครงสร้างบอกการมีอยู่กับนามพหูพจน์"
+      }
+    },
+    {
+      "id": "en-a1-g-006",
+      "pattern": "Pronouns & Possessive Adjectives",
+      "formula": "Subject (I/he/they) | Object (me/him/them) | Possessive (my/his/their + N)",
+      "meaning": "สรรพนามรูปประธาน กรรม และคำแสดงความเป็นเจ้าของ · Subject, object & possessive forms",
+      "explanation": "สรรพนามรูปประธานวางหน้ากริยา (She calls) รูปกรรมวางหลังกริยาหรือบุพบท (call her, with them) ส่วนคำคุณศัพท์แสดงความเป็นเจ้าของต้องมีคำนามตามหลังเสมอ (her bag, their house)",
+      "examples": [
+        {
+          "sentence": "Can you help me carry these boxes?",
+          "translation": "คุณช่วยฉันยกกล่องพวกนี้หน่อยได้ไหม"
+        },
+        {
+          "sentence": "David forgot his wallet on our desk.",
+          "translation": "เดวิดลืมกระเป๋าสตางค์ของเขาไว้บนโต๊ะของเรา"
+        }
+      ],
+      "cloze": {
+        "prompt": "We invited Sarah and told ___ to arrive early.",
+        "answer": "her",
+        "hint": "สรรพนามรูปกรรมแทน Sarah"
+      }
+    },
+    {
+      "id": "en-a1-g-007",
+      "pattern": "Prepositions of Time (in / on / at)",
+      "formula": "at + เวลาเฉพาะ | on + วัน/วันที่ | in + เดือน/ปี/ฤดู/ช่วงวัน",
+      "meaning": "บุพบทบอกเวลา · Time prepositions (at, on, in)",
+      "explanation": "จำจากแคบไปกว้าง: at ใช้กับเวลาจุดเดียว (at 8:30, at noon, at night), on ใช้กับวันและวันที่ (on Monday, on May 5th), in ใช้กับช่วงเวลายาวกว่าวัน (in July, in 2026, in the morning)",
+      "examples": [
+        {
+          "sentence": "The flight departs at 6:45 on Friday morning.",
+          "translation": "เที่ยวบินออกเดินทางเวลา 6:45 น. ในเช้าวันศุกร์"
+        },
+        {
+          "sentence": "Cherry blossoms usually bloom in April.",
+          "translation": "ดอกซากุระมักจะบานในเดือนเมษายน"
+        }
+      ],
+      "cloze": {
+        "prompt": "My birthday party is ___ Saturday afternoon.",
+        "answer": "on",
+        "hint": "บุพบทที่ใช้กับวันในสัปดาห์"
+      }
+    },
+    {
+      "id": "en-a1-g-008",
+      "pattern": "Prepositions of Place (in / on / at / next to)",
+      "formula": "in (ภายในพื้นที่ปิด) | on (บนพื้นผิว) | at (จุด/ตำแหน่งเฉพาะ)",
+      "meaning": "บุพบทบอกสถานที่และตำแหน่ง · Place & position prepositions",
+      "explanation": "ใช้ in เมื่ออยู่ภายในกรอบหรือพื้นที่ (in a box, in Tokyo), on เมื่อสัมผัสพื้นผิว (on the table, on the wall), at เมื่อระบุจุดนัดพบหรือสถานที่ทำกิจกรรม (at the bus stop, at home)",
+      "examples": [
+        {
+          "sentence": "Your keys are on the kitchen counter next to the kettle.",
+          "translation": "กุญแจของคุณอยู่บนเคาน์เตอร์ครัวข้างกาน้ำร้อน"
+        },
+        {
+          "sentence": "Let us meet at the main entrance of the mall.",
+          "translation": "เรามาเจอกันที่ทางเข้าหลักของห้างสรรพสินค้ากันเถอะ"
+        }
+      ],
+      "cloze": {
+        "prompt": "Put the cold milk back ___ the refrigerator.",
+        "answer": "in",
+        "hint": "อยู่ภายในตู้เย็น (พื้นที่ปิด)"
+      }
+    },
+    {
+      "id": "en-a1-g-009",
+      "pattern": "Can / Can't (Ability & Polite Requests)",
+      "formula": "S + can / can't + V1 (bare infinitive) | Can + S + V1?",
+      "meaning": "สามารถ / ทำไม่ได้ และใช้ขอร้องอย่างสุภาพ · Ability, permission & requests",
+      "explanation": "can เป็น modal verb จึงไม่ผันตามประธาน (ไม่เติม -s) และตามด้วยกริยาช่อง 1 รูปเดิมเสมอ ใช้บอกความสามารถ ขออนุญาต หรือขอความช่วยเหลือแบบเป็นกันเอง",
+      "examples": [
+        {
+          "sentence": "Mina can speak three languages fluently.",
+          "translation": "มินะสามารถพูดได้สามภาษาอย่างคล่องแคล่ว"
+        },
+        {
+          "sentence": "Can you pass me the salt, please?",
+          "translation": "ช่วยส่งเกลือให้ฉันหน่อยได้ไหมครับ"
+        }
+      ],
+      "cloze": {
+        "prompt": "I am sorry, I ___ swim very well.",
+        "answer": "can't",
+        "hint": "รูปปฏิเสธของ can (ว่ายน้ำไม่เก่ง)"
+      }
+    },
+    {
+      "id": "en-a1-g-010",
+      "pattern": "Past Simple of \"be\" (was / were)",
+      "formula": "I/He/She/It was | You/We/They were",
+      "meaning": "กริยา \"เป็น อยู่ คือ\" ในอดีต · Past states and locations",
+      "explanation": "ใช้บอกสภาพ ความรู้สึก หรือสถานที่ในอดีตที่จบลงแล้ว รูปปฏิเสธคือ wasn't / weren't และรูปคำถามสลับ was/were ไว้หน้าประธานโดยไม่ต้องใช้ did",
+      "examples": [
+        {
+          "sentence": "The weather was cool and windy yesterday.",
+          "translation": "เมื่อวานนี้อากาศเย็นและมีลมแรง"
+        },
+        {
+          "sentence": "Were you tired after the long hike?",
+          "translation": "คุณเหนื่อยไหมหลังจากเดินป่าไกลขนาดนั้น"
+        }
+      ],
+      "cloze": {
+        "prompt": "All the shops ___ closed last Sunday.",
+        "answer": "were",
+        "hint": "รูปอดีตของ are สำหรับประธานพหูพจน์ All the shops"
+      }
+    },
+    {
+      "id": "en-a1-g-011",
+      "pattern": "Past Simple (V2 / did)",
+      "formula": "S + V2 (-ed or irregular) | Negative: S + didn't + V1 | Did + S + V1?",
+      "meaning": "อดีตกาลธรรมดา — เหตุการณ์ที่เกิดและจบแล้วในอดีต · Completed past actions",
+      "explanation": "ใช้เล่าเหตุการณ์ที่เกิดขึ้นและสิ้นสุดแล้วในอดีต มักมีคำบอกเวลาชัดเจน เช่น yesterday, last week, two days ago ระวังว่าเมื่อใช้ did / didn't กริยาหลักต้องกลับเป็นช่อง 1 เสมอ",
+      "examples": [
+        {
+          "sentence": "We visited Kyoto and ate fresh ramen last autumn.",
+          "translation": "ฤดูใบไม้ร่วงปีที่แล้วเราไปเที่ยวเกียวโตและกินราเมนสดใหม่"
+        },
+        {
+          "sentence": "Did he finish his report before five?",
+          "translation": "เขาทำรายงานเสร็จก่อนห้าโมงไหม"
+        }
+      ],
+      "cloze": {
+        "prompt": "She ___ not see my message until this morning.",
+        "answer": "did",
+        "hint": "กริยาช่วยสร้างประโยคปฏิเสธใน Past Simple"
+      }
+    },
+    {
+      "id": "en-a1-g-012",
+      "pattern": "Countable vs Uncountable (some / any)",
+      "formula": "some (บอกเล่า / เสนอให้) | any (ปฏิเสธ / คำถาม) + Plural or Uncountable N",
+      "meaning": "คำนามนับได้-นับไม่ได้ กับ some และ any · Quantifying with some and any",
+      "explanation": "ใช้ some ในประโยคบอกเล่าและการเสนอ/ขออย่างสุภาพ (Would you like some tea?) ใช้ any ในประโยคปฏิเสธและคำถามทั่วไป คำนามนับไม่ได้เช่น water, rice, advice ไม่เติม -s",
+      "examples": [
+        {
+          "sentence": "There is some fresh bread on the table.",
+          "translation": "มีขนมปังสดใหม่อยู่บ้างบนโต๊ะ"
+        },
+        {
+          "sentence": "We do not have any sugar left for baking.",
+          "translation": "เราไม่มีน้ำตาลเหลือสำหรับทำขนมเลย"
+        }
+      ],
+      "cloze": {
+        "prompt": "Do you have ___ questions about the schedule?",
+        "answer": "any",
+        "hint": "ใช้ในประโยคคำถามกับคำนามพหูพจน์"
+      }
+    },
+    {
+      "id": "en-a1-g-013",
+      "pattern": "How much / How many",
+      "formula": "How many + Plural Countable N | How much + Uncountable N / Price",
+      "meaning": "ถามจำนวนและราคา (\"มากแค่ไหน / กี่...\") · Asking about quantity and price",
+      "explanation": "ใช้ How many ถามจำนวนคำนามนับได้พหูพจน์ (How many apples) และใช้ How much ถามปริมาณคำนามนับไม่ได้ (How much water) หรือถามราคา (How much is this jacket?)",
+      "examples": [
+        {
+          "sentence": "How many cups of coffee do you drink a day?",
+          "translation": "คุณดื่มกาแฟวันละกี่แก้ว"
+        },
+        {
+          "sentence": "How much time do we have before boarding?",
+          "translation": "เรามีเวลาอีกเท่าไรก่อนขึ้นเครื่อง"
+        }
+      ],
+      "cloze": {
+        "prompt": "How ___ luggage are you taking on the train?",
+        "answer": "much",
+        "hint": "luggage เป็นคำนามนับไม่ได้ (uncountable)"
+      }
+    },
+    {
+      "id": "en-a1-g-014",
+      "pattern": "Imperatives (Commands & Instructions)",
+      "formula": "V1 (Base verb) + ... | Negative: Don't + V1 + ...",
+      "meaning": "ประโยคคำสั่ง คำแนะนำ และข้อห้าม · Giving instructions, advice & warnings",
+      "explanation": "ขึ้นต้นด้วยกริยาช่อง 1 ทันทีโดยละประธาน you ไว้ในฐานที่เข้าใจ เติม please เพื่อความสุภาพ และใช้ Don't + V1 สำหรับข้อห้ามหรือคำเตือน",
+      "examples": [
+        {
+          "sentence": "Turn left at the traffic light and walk two blocks.",
+          "translation": "เลี้ยวซ้ายที่ไฟแดงแล้วเดินไปอีกสองช่วงตึก"
+        },
+        {
+          "sentence": "Please do not touch the paintings in the gallery.",
+          "translation": "กรุณาอย่าสัมผัสภาพวาดในหอศิลป์"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ forget to bring your passport tomorrow.",
+        "answer": "Don't",
+        "hint": "ประโยคเตือนแบบปฏิเสธ (อย่าลืม...)"
+      }
+    }
+  ]
+}

@@ -45,7 +45,7 @@ const SAMPLE_PHRASES_BY_PREFIX: Record<string, string> = {
   ja: 'こんにちは、毎日十個の単語を覚えましょう。',
   en: 'Consistent daily practice builds lasting vocabulary.',
   ko: '안녕하세요, 매일 열 개의 단어를 꾸준히 연습해 보세요.',
-  zh: '你好，每天学习十个新单词。',
+  zh: '你好，今天我们来学习中文。',
   de: 'Übung macht den Meister. Jeden Tag zehn neue Wörter.',
   fr: 'Bonjour, pratiquons dix nouveaux mots chaque jour.',
   es: 'Hola, practiquemos diez palabras nuevas cada día.',
@@ -71,7 +71,13 @@ function getLangPrefix(ttsLang: string): string {
 
 function getSamplePhrase(language: Language): string {
   const prefix = getLangPrefix(language.ttsLang);
-  return SAMPLE_PHRASES_BY_PREFIX[prefix] ?? language.nativeName ?? language.name;
+  const codeKey = language.code.trim().toLowerCase();
+  return (
+    SAMPLE_PHRASES_BY_PREFIX[prefix] ??
+    SAMPLE_PHRASES_BY_PREFIX[codeKey] ??
+    language.nativeName ??
+    language.name
+  );
 }
 
 function slugifyId(input: string, fallback: string): string {

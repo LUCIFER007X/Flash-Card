@@ -1,0 +1,315 @@
+{
+  "levelId": "en-c1",
+  "languageId": "en",
+  "count": 14,
+  "entries": [
+    {
+      "id": "en-c1-g-001",
+      "pattern": "Negative & Restrictive Inversion",
+      "formula": "Never / Rarely / Seldom / Not only / Only after + Aux + S + Main V",
+      "meaning": "การกลับลำดับคำหลังคำปฏิเสธหรือจำกัดเพื่อเน้นย้ำ · Emphatic subject-auxiliary inversion",
+      "explanation": "เมื่อยกคำวิเศษณ์เชิงปฏิเสธหรือจำกัด (Never, Seldom, Not only, No sooner ... than, Under no circumstances) มาขึ้นต้นประโยค ต้องสลับกริยาช่วยมาไว้หน้าประธานเหมือนประโยคคำถามเพื่อสร้างน้ำหนักแบบภาษาทางการและวรรณกรรม",
+      "examples": [
+        {
+          "sentence": "Never have I witnessed such remarkable teamwork under pressure.",
+          "translation": "ฉันไม่เคยเห็นการทำงานเป็นทีมที่น่าทึ่งภายใต้ความกดดันขนาดนี้มาก่อน"
+        },
+        {
+          "sentence": "Not only did she lead the research, but she also authored the policy brief.",
+          "translation": "เธอไม่เพียงแต่เป็นผู้นำการวิจัย แต่ยังเป็นผู้เขียนสรุปเชิงนโยบายอีกด้วย"
+        }
+      ],
+      "cloze": {
+        "prompt": "Rarely ___ we encounter a solution that is both simple and durable.",
+        "answer": "do",
+        "hint": "กริยาช่วย Present Simple ที่สลับมาหน้าประธาน we หลัง Rarely"
+      }
+    },
+    {
+      "id": "en-c1-g-002",
+      "pattern": "Inverted Conditionals (Had / Should / Were)",
+      "formula": "Should + S + V1 (Type 1) | Were + S + to V1 (Type 2) | Had + S + V3 (Type 3)",
+      "meaning": "ประโยคเงื่อนไขแบบละ If ด้วยการกลับลำดับคำ · Formal conditional inversion",
+      "explanation": "พบบ่อยในจดหมายธุรกิจ สัญญา และงานเขียนเชิงวิชาการ โดยตัด If ออกแล้วดึง Should, Were หรือ Had มาขึ้นต้นประโยค หากเป็นปฏิเสธวาง not หลังประธาน (Had he not intervened...) โดยห้ามย่อรูปเป็น Hadn't",
+      "examples": [
+        {
+          "sentence": "Should you require any further documentation, please contact our office.",
+          "translation": "หากท่านต้องการเอกสารเพิ่มเติมประการใด กรุณาติดต่อสำนักงานของเรา"
+        },
+        {
+          "sentence": "Had the engineers noticed the flaw earlier, the recall would have been avoided.",
+          "translation": "หากวิศวกรสังเกตเห็นข้อบกพร่องเร็วกว่านี้ การเรียกคืนสินค้าคงหลีกเลี่ยงได้"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ I to accept the transfer, my commute would double.",
+        "answer": "Were",
+        "hint": "Inverted Second Conditional: ___ + S + to V1"
+      }
+    },
+    {
+      "id": "en-c1-g-003",
+      "pattern": "Mandative Subjunctive Mood",
+      "formula": "insist / recommend / demand / essential / vital + that + S + Base V (or not + Base V)",
+      "meaning": "มาลาสมมติในภาษาทางการ (ใช้กริยารูปเดิมไม่ผัน) · Formal subjunctive after demands & urgency",
+      "explanation": "หลังคำกริยาหรือคำคุณศัพท์ที่แสดงข้อเรียกร้อง คำแนะนำ หรือความจำเป็นเร่งด่วน ใช้กริยาช่อง 1 รูปเดิม (base form) กับทุกประธานโดยไม่เติม -s และใช้ be แทน is/are รวมทั้งทำปฏิเสธด้วย not + Base V",
+      "examples": [
+        {
+          "sentence": "The committee recommended that every applicant submit a written sample.",
+          "translation": "คณะกรรมการแนะนำให้ผู้สมัครทุกคนส่งตัวอย่างงานเขียน"
+        },
+        {
+          "sentence": "It is imperative that the laboratory remain sterile at all times.",
+          "translation": "เป็นเรื่องจำเป็นอย่างยิ่งที่ห้องปฏิบัติการจะต้องปลอดเชื้อตลอดเวลา"
+        }
+      ],
+      "cloze": {
+        "prompt": "The lawyer insisted that the clause ___ revised before signing.",
+        "answer": "be",
+        "hint": "Passive subjunctive: that + S + ___ + V3"
+      }
+    },
+    {
+      "id": "en-c1-g-004",
+      "pattern": "Fronting & Prepositional Inversion",
+      "formula": "Little did S know | On no account + Aux + S + V | Place Phrase + V + S",
+      "meaning": "การย้ายส่วนขยายขึ้นต้นประโยคเพื่อจังหวะและการเน้น · Fronting for narrative or formal impact",
+      "explanation": "ใช้สร้างความเร้าใจในงานเล่าเรื่องหรือเน้นข้อห้ามเด็ดขาดในภาษาทางการ เช่น Little did they realize, Only when + clause + aux + S + V หรือการยกวลีบอกสถานที่ขึ้นต้นแล้วตามด้วยกริยา-ประธาน (At the summit stood a stone shrine)",
+      "examples": [
+        {
+          "sentence": "Little did they realize how much the city would transform in a decade.",
+          "translation": "พวกเขาแทบไม่รู้เลยว่าเมืองนี้จะเปลี่ยนแปลงไปมากเพียงใดในหนึ่งทศวรรษ"
+        },
+        {
+          "sentence": "On no account should confidential client files be stored on personal drives.",
+          "translation": "ไม่ว่ากรณีใดๆ ห้ามเก็บไฟล์ความลับของลูกค้าไว้ในไดรฟ์ส่วนตัว"
+        }
+      ],
+      "cloze": {
+        "prompt": "Only when the lights dimmed ___ the audience fall silent.",
+        "answer": "did",
+        "hint": "การกลับลำดับคำในอนุประโยคหลักหลัง Only when (Past Simple)"
+      }
+    },
+    {
+      "id": "en-c1-g-005",
+      "pattern": "Perfect Participle & Absolute Clauses",
+      "formula": "Having + V3, S + V | [Noun + Participle/Adj], S + V",
+      "meaning": "อนุประโยค Participle แสดงลำดับก่อนหลังและโครงสร้างอิสระ · Sequential & nominative absolute clauses",
+      "explanation": "Having + V3 เน้นว่าเหตุการณ์แรกเสร็จสมบูรณ์ก่อนเหตุการณ์หลัก ส่วน Nominative Absolute มีประธานของตัวเองแยกจากประโยคหลัก (Weather permitting, All things considered) ให้เสียงกระชับแบบงานเขียนระดับสูง",
+      "examples": [
+        {
+          "sentence": "Having analyzed the quarterly figures, the board revised its forecast.",
+          "translation": "เมื่อวิเคราะห์ตัวเลขรายไตรมาสเสร็จแล้ว คณะกรรมการจึงปรับประมาณการใหม่"
+        },
+        {
+          "sentence": "Weather permitting, the observatory will host a stargazing night.",
+          "translation": "หากสภาพอากาศเอื้ออำนวย หอดูดาวจะจัดกิจกรรมดูดาวตอนกลางคืน"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ spent a decade abroad, she adapted effortlessly to the new branch.",
+        "answer": "Having",
+        "hint": "Perfect Participle: ___ + V3 เพื่อบอกว่าเกิดเสร็จก่อน"
+      }
+    },
+    {
+      "id": "en-c1-g-006",
+      "pattern": "Advanced Concession (Much as / Albeit / Try as)",
+      "formula": "Much as + S + V | Adj/Adv + as/though + S + V | albeit + Adj/Phrase",
+      "meaning": "การแสดงความขัดแย้งอย่างประณีตในระดับสูง · Nuanced concession structures",
+      "explanation": "Much as (= Although very much) ใช้กับกริยาแสดงความรู้สึก เช่น admire, appreciate; รูป Adj + as + S + V (Exhausted as they were) ให้จังหวะกระชับ ส่วน albeit (= even though) ใช้กับวลีสั้นๆ โดยไม่ตามด้วยประโยคเต็ม",
+      "examples": [
+        {
+          "sentence": "Much as I admire his ambition, the timeline feels unrealistic.",
+          "translation": "แม้ฉันจะชื่นชมความทะเยอทะยานของเขามาก แต่กรอบเวลานี้ดูไม่สมจริงนัก"
+        },
+        {
+          "sentence": "The prototype performed reliably, albeit at a slightly slower speed.",
+          "translation": "ต้นแบบทำงานได้อย่างน่าเชื่อถือ แม้จะมีความเร็วช้าลงเล็กน้อยก็ตาม"
+        }
+      ],
+      "cloze": {
+        "prompt": "Try ___ she might, she could not recall the exact quotation.",
+        "answer": "as",
+        "hint": "สำนวนการยอมรับเชิงขัดแย้ง: Try ___ + S + might"
+      }
+    },
+    {
+      "id": "en-c1-g-007",
+      "pattern": "Advanced Modals (needn't have / might as well)",
+      "formula": "needn't have + V3 (ทำไปแล้วโดยไม่จำเป็น) | might as well + V1 (ทำไปเลยก็ได้)",
+      "meaning": "เฉดความหมายละเอียดของ Modal ในอดีตและคำแนะนำ · Subtle modal nuances",
+      "explanation": "needn't have V3 ต่างจาก didn't need to V1 ตรงที่ needn't have แปลว่า \"ทำไปแล้วแต่เพิ่งรู้ว่าไม่จำเป็นต้องทำ\" ส่วน might as well ใช้แนะนำสิ่งที่เป็นทางเลือกที่สมเหตุสมผลที่สุดในสถานการณ์นั้น",
+      "examples": [
+        {
+          "sentence": "You needn't have rushed—the presentation was pushed back an hour.",
+          "translation": "คุณไม่จำเป็นต้องรีบขนาดนั้นเลย การนำเสนอถูกเลื่อนออกไปหนึ่งชั่วโมงแล้ว"
+        },
+        {
+          "sentence": "Since the train is delayed, we might as well grab a coffee here.",
+          "translation": "ในเมื่อรถไฟล่าช้า เราก็แวะจิบกาแฟตรงนี้ไปเลยละกัน"
+        }
+      ],
+      "cloze": {
+        "prompt": "We brought three umbrellas, which we ___ have packed because it stayed sunny.",
+        "answer": "needn't",
+        "hint": "แพ็กไปแล้วแต่ไม่ได้ใช้ (___ have + V3)"
+      }
+    },
+    {
+      "id": "en-c1-g-008",
+      "pattern": "Ellipsis & Substitution (do so / neither / ones)",
+      "formula": "do so (แทนวลีกริยาก่อนหน้า) | so / neither + Aux + S | one / ones",
+      "meaning": "การละคำและใช้คำแทนเพื่อหลีกเลี่ยงการใช้คำซ้ำ · Cohesion through ellipsis & substitution",
+      "explanation": "การเขียนระดับ C1 หลีกเลี่ยงการทวนกริยาวลีเดิมซ้ำๆ โดยใช้ do so (ทางการ), so/not หลัง think/hope/suppose และละคำซ้ำหลัง to (I wanted to join, but I wasn't able to)",
+      "examples": [
+        {
+          "sentence": "Several firms pledged to cut emissions, yet few have actually done so.",
+          "translation": "หลายบริษัทให้คำมั่นว่าจะลดการปล่อยก๊าซ แต่มีเพียงไม่กี่แห่งที่ทำจริง"
+        },
+        {
+          "sentence": "She did not attend the gala, nor did any of her partners.",
+          "translation": "เธอไม่ได้เข้าร่วมงานกาล่า และหุ้นส่วนของเธอก็ไม่มีใครไปเช่นกัน"
+        }
+      ],
+      "cloze": {
+        "prompt": "Applicants wishing to withdraw may ___ so before the final review.",
+        "answer": "do",
+        "hint": "คำแทนกริยาวลีก่อนหน้าแบบทางการ (___ so)"
+      }
+    },
+    {
+      "id": "en-c1-g-009",
+      "pattern": "Whatever / Whoever / However / No matter",
+      "formula": "Whatever / Whoever / However (+ Adj/Adv) + S + V | No matter + Wh- + S + V",
+      "meaning": "ไม่ว่าอะไร / ไม่ว่าใคร / ไม่ว่าจะมากแค่ไหน · Universal concessive clauses",
+      "explanation": "ใช้สร้างประโยคเงื่อนไขแบบเปิดกว้างว่าผลลัพธ์จะยังคงเดิมไม่ว่าจะเกิดอะไรขึ้น ระวังโครงสร้าง However ต้องตามด้วยคำคุณศัพท์หรือกริยาวิเศษณ์ทันที (However complex the issue may seem)",
+      "examples": [
+        {
+          "sentence": "However daunting the task may appear, break it into manageable milestones.",
+          "translation": "ไม่ว่างานจะดูน่าหวั่นใจเพียงใด จงแบ่งมันออกเป็นเป้าหมายย่อยที่จัดการได้"
+        },
+        {
+          "sentence": "No matter how busy her schedule gets, she never skips her morning run.",
+          "translation": "ไม่ว่าตารางงานของเธอจะยุ่งแค่ไหน เธอไม่เคยข้ามการวิ่งตอนเช้าเลย"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ difficult the negotiations become, both sides want a fair settlement.",
+        "answer": "However",
+        "hint": "ตามด้วยคำคุณศัพท์ difficult (= No matter how)"
+      }
+    },
+    {
+      "id": "en-c1-g-010",
+      "pattern": "Passive Gerunds & Passive Infinitives",
+      "formula": "being + V3 | to be + V3 | to have been + V3",
+      "meaning": "รูปถูกกระทำใน Gerund และ Infinitive · Passive verb complements",
+      "explanation": "ใช้เมื่อกรรมหรือประธานของกริยาหลักตกเป็นผู้ถูกกระทำในกริยาตัวที่สอง เช่น enjoy being praised, expect to be notified, seem to have been overlooked",
+      "examples": [
+        {
+          "sentence": "Nobody enjoys being interrupted in the middle of a thought.",
+          "translation": "ไม่มีใครชอบการถูกขัดจังหวะกลางคันตอนกำลังคิด"
+        },
+        {
+          "sentence": "Two crucial invoices appear to have been misplaced during the move.",
+          "translation": "ใบแจ้งหนี้สำคัญสองฉบับดูเหมือนจะวางผิดที่ไประหว่างการย้ายสำนักงาน"
+        }
+      ],
+      "cloze": {
+        "prompt": "The manuscript deserves ___ be published in a peer-reviewed journal.",
+        "answer": "to",
+        "hint": "Passive infinitive หลัง deserve: ___ be + V3"
+      }
+    },
+    {
+      "id": "en-c1-g-011",
+      "pattern": "Unreal Past (It's high time / As if / Suppose)",
+      "formula": "It's (high/about) time + S + V2 | as if / as though + V2 / had V3",
+      "meaning": "การใช้รูปอดีตเพื่อสื่อความสมมติหรือความเร่งด่วนในปัจจุบัน · Subjunctive-like unreal past",
+      "explanation": "It's high time + S + Past Simple แปลว่า \"ถึงเวลาแล้วที่ควรทำเสียที (ทำช้าเกินไปแล้ว)\" ส่วน as if / as though ตามด้วย Past Simple หรือ Past Perfect เมื่อเปรียบเทียบกับสิ่งที่ไม่เป็นจริง",
+      "examples": [
+        {
+          "sentence": "It is high time the city invested in safer cycling lanes.",
+          "translation": "ถึงเวลาแล้วที่เมืองควรลงทุนสร้างเลนจักรยานที่ปลอดภัยกว่านี้เสียที"
+        },
+        {
+          "sentence": "He spoke about the island as though he had grown up there.",
+          "translation": "เขาเล่าเรื่องเกาะนั้นราวกับว่าเขาเติบโตที่นั่นมาตั้งแต่เด็ก"
+        }
+      ],
+      "cloze": {
+        "prompt": "It is about time we ___ our legacy software to a modern stack.",
+        "answer": "migrated",
+        "hint": "หลัง It is about time + S ใช้ Past Simple (migrate -> ?)"
+      }
+    },
+    {
+      "id": "en-c1-g-012",
+      "pattern": "Academic Discourse Markers",
+      "formula": "Conversely, ... | Insofar as + Clause | Be that as it may, ... | Notwithstanding + N",
+      "meaning": "คำเชื่อมระดับวิชาการเพื่อความเชื่อมโยงและตรรกะ · Cohesion markers for formal writing",
+      "explanation": "ช่วยจัดระเบียบข้อโต้แย้งระดับสูง: Conversely (ในทางกลับกัน), Insofar as (ในขอบเขตเท่าที่), Be that as it may (แม้จะเป็นเช่นนั้นก็ตาม), Notwithstanding (ทั้งๆ ที่มี/แม้จะมี)",
+      "examples": [
+        {
+          "sentence": "Insofar as the survey reflects urban voters, its findings are compelling.",
+          "translation": "ในขอบเขตเท่าที่ผลสำรวจสะท้อนผู้มีสิทธิเลือกตั้งในเมือง ข้อค้นพบถือว่าน่าเชื่อถือมาก"
+        },
+        {
+          "sentence": "The initial costs are steep; be that as it may, long-term savings outweigh them.",
+          "translation": "ต้นทุนเริ่มต้นค่อนข้างสูง แต่ถึงกระนั้น การประหยัดระยะยาวก็คุ้มค่ากว่ามาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "Urban density lowers transit costs; ___, it can strain housing supply.",
+        "answer": "conversely",
+        "hint": "คำเชื่อมแสดงมุมกลับตรงกันข้าม (\"ในทางกลับกัน\")"
+      }
+    },
+    {
+      "id": "en-c1-g-013",
+      "pattern": "Formal Preposition + Relative Pronoun",
+      "formula": "Noun + in which / to whom / by which / of which + Clause",
+      "meaning": "บุพบทวางหน้าคำเชื่อมประโยคในภาษาทางการ · Formal relative clauses with fronted prepositions",
+      "explanation": "แทนการวางบุพบทไว้ท้ายประโยคแบบภาษาพูด (the method we rely on) งานเขียนทางการจะยกบุพบทมาวางหน้า which หรือ whom (the method on which we rely) ข้อควรจำคือห้ามใช้ that หลังบุพบท",
+      "examples": [
+        {
+          "sentence": "The framework on which this study relies has been validated globally.",
+          "translation": "กรอบแนวคิดที่การศึกษานี้อ้างอิงได้รับการตรวจสอบความถูกต้องในระดับสากลแล้ว"
+        },
+        {
+          "sentence": "She thanked the mentors to whom she owed her early breakthroughs.",
+          "translation": "เธอขอบคุณอาจารย์ที่ปรึกษาผู้ซึ่งเธอเป็นหนี้บุญคุณต่อความก้าวหน้าช่วงแรก"
+        }
+      ],
+      "cloze": {
+        "prompt": "This is the exact mechanism by ___ heat escapes the chamber.",
+        "answer": "which",
+        "hint": "คำเชื่อมสิ่งของหลังบุพบท by (ห้ามใช้ that)"
+      }
+    },
+    {
+      "id": "en-c1-g-014",
+      "pattern": "Emphatic Auxiliary & All-Cleft",
+      "formula": "S + do/does/did + V1 (เน้นย้ำ) | All (that) + S + V + is/was + (to) V1 / N",
+      "meaning": "การใช้ do/did เน้นย้ำและโครงสร้าง All I want is · Rhetorical emphasis & focus",
+      "explanation": "เติม do/does/did หน้ากริยาหลักในประโยคบอกเล่าเพื่อยืนยันหรือโต้แย้งความเข้าใจผิด (I did send the email!) และใช้ All + clause + is เพื่อเน้นว่ามีเพียงสิ่งเดียวเท่านั้นที่สำคัญ",
+      "examples": [
+        {
+          "sentence": "Although the schedule was tight, we did complete every audit item.",
+          "translation": "แม้ตารางเวลาจะแน่นมาก แต่เราก็ทำรายการตรวจสอบครบทุกข้อจริงๆ"
+        },
+        {
+          "sentence": "All we ask is that feedback be shared constructively and on time.",
+          "translation": "สิ่งเดียวที่เราขอคือให้แบ่งปันข้อเสนอแนะอย่างสร้างสรรค์และตรงเวลา"
+        }
+      ],
+      "cloze": {
+        "prompt": "I know it seems unlikely, but I ___ lock the studio door last night.",
+        "answer": "did",
+        "hint": "กริยาช่วยเน้นย้ำในประโยคบอกเล่าอดีต (Past Simple)"
+      }
+    }
+  ]
+}

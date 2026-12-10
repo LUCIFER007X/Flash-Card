@@ -111,8 +111,10 @@ function BackupDrawerBody({
       const filename = `flashcard-backup-${formatDateSlug(nowMs)}.json`;
       triggerFileDownload(jsonText, filename, 'application/json;charset=utf-8');
       await onExported();
+      const grammarCount = payload.data.grammarPoints?.length ?? 0;
+      const grammarSuffix = grammarCount > 0 ? `, ${grammarCount} ไวยากรณ์` : '';
       setExportNotice(
-        `ดาวน์โหลด ${filename} เรียบร้อย (${payload.data.cards.length} คำศัพท์, ${payload.data.reviewLogs.length} ประวัติทบทวน)`,
+        `ดาวน์โหลด ${filename} เรียบร้อย (${payload.data.cards.length} คำศัพท์${grammarSuffix}, ${payload.data.reviewLogs.length} ประวัติทบทวน)`,
       );
     } catch {
       setExportError('ไม่สามารถส่งออกไฟล์สำรองข้อมูลได้ กรุณาลองใหม่อีกครั้ง');
@@ -170,10 +172,14 @@ function BackupDrawerBody({
       await restoreBackup(validatedPayload, restoreMode);
       await onRestored();
 
-      const { cards, languages, dayPacks } = validatedPayload.data;
+      const { cards, languages, dayPacks, grammarPoints } = validatedPayload.data;
       const modeLabel = restoreMode === 'replace' ? 'แทนที่ข้อมูลทั้งหมด' : 'ผสานข้อมูล';
+      const grammarSuffix =
+        grammarPoints && grammarPoints.length > 0
+          ? `, ${grammarPoints.length} ไวยากรณ์`
+          : '';
       setRestoreSuccess(
-        `กู้คืนข้อมูลสำเร็จ (${modeLabel}): ${languages.length} ภาษา, ${dayPacks.length} ชุดรายวัน, ${cards.length} คำศัพท์`,
+        `กู้คืนข้อมูลสำเร็จ (${modeLabel}): ${languages.length} ภาษา, ${dayPacks.length} ชุดรายวัน, ${cards.length} คำศัพท์${grammarSuffix}`,
       );
       setValidatedPayload(null);
       setSelectedFileName(null);
@@ -204,7 +210,7 @@ function BackupDrawerBody({
               1. สำรองข้อมูลทั้งหมด (.json)
             </h3>
             <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-              บันทึกทุกภาษา ระดับ ชุดรายวัน คำศัพท์ สถานะ FSRS ประวัติทบทวน และการตั้งค่า เพื่อย้ายเครื่องหรือเก็บสำรองฟรี 0 บาท
+              บันทึกทุกภาษา ระดับ ชุดรายวัน คำศัพท์ ไวยากรณ์ สถานะ FSRS ประวัติทบทวน และการตั้งค่า เพื่อย้ายเครื่องหรือเก็บสำรองฟรี 0 บาท
             </p>
           </div>
         </div>
@@ -384,7 +390,21 @@ function BackupDrawerBody({
                   {validatedPayload.data.cards.length}
                 </dd>
               </div>
-              <div className="col-span-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 sm:col-span-2">
+              {validatedPayload.data.grammarPoints !== undefined && (
+                <div className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2">
+                  <dt className="text-[var(--ink-secondary)]">ไวยากรณ์</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
+                    {validatedPayload.data.grammarPoints.length}
+                  </dd>
+                </div>
+              )}
+              <div
+                className={`rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 ${
+                  validatedPayload.data.grammarPoints !== undefined
+                    ? 'col-span-1'
+                    : 'col-span-2 sm:col-span-2'
+                }`}
+              >
                 <dt className="text-[var(--ink-secondary)]">ประวัติการทบทวน</dt>
                 <dd className="mt-0.5 text-sm font-semibold text-[var(--ink-primary)] tabular-nums">
                   {validatedPayload.data.reviewLogs.length}

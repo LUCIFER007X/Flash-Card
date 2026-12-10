@@ -2,6 +2,7 @@ import Dexie, { type EntityTable } from 'dexie';
 import type {
   Card,
   DayPack,
+  GrammarPoint,
   Language,
   Level,
   ReviewLog,
@@ -15,6 +16,7 @@ export class FlashcardDB extends Dexie {
   cards!: EntityTable<Card, 'id'>;
   reviewLogs!: EntityTable<ReviewLog, 'id'>;
   settings!: EntityTable<UserSettings, 'id'>;
+  grammarPoints!: EntityTable<GrammarPoint, 'id'>;
 
   constructor(name: string = 'flashcard-studio-db') {
     super(name);
@@ -26,6 +28,16 @@ export class FlashcardDB extends Dexie {
         'id, languageId, levelId, dayPackId, [levelId+dayPackId], [levelId+srs.dueAt], createdAt',
       reviewLogs: 'id, cardId, levelId, dayPackId, reviewedAt',
       settings: 'id',
+    });
+    this.version(2).stores({
+      languages: 'id, code, order',
+      levels: 'id, languageId, [languageId+order]',
+      dayPacks: 'id, languageId, levelId, [levelId+dayNumber]',
+      cards:
+        'id, languageId, levelId, dayPackId, [levelId+dayPackId], [levelId+srs.dueAt], createdAt',
+      reviewLogs: 'id, cardId, levelId, dayPackId, reviewedAt',
+      settings: 'id',
+      grammarPoints: 'id, languageId, levelId, [languageId+levelId], [levelId+order], status',
     });
   }
 }

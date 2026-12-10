@@ -1,0 +1,307 @@
+{
+  "levelId": "kr-t5",
+  "languageId": "kr",
+  "count": 12,
+  "entries": [
+    {
+      "id": "kr-t5-g-001",
+      "pattern": "-는 탓에",
+      "reading": "-neun tase",
+      "formula": "V + 는 / (으)ㄴ 탓에 | A + (으)ㄴ 탓에 | N + 탓에",
+      "meaning": "เป็นเพราะความผิด/ข้อบกพร่องของ...จึงเกิดผลเสีย · Attributing a negative outcome to a cause",
+      "explanation": "ใช้ตำหนิหรือชี้สาเหตุของผลลัพธ์ด้านลบ (ตรงข้ามกับ 덕분에 และเป็นทางการกว่า 바람에) นิยมใช้ทั้งในบทความข่าวและข้อสอบเขียน TOPIK II ข้อ 54",
+      "examples": [
+        {
+          "sentence": "오랜 가뭄이 지속된 탓에 올해 농작물 수확량이 크게 줄었다.",
+          "reading": "Oraen gamumi jisokdoen tase olhae nongjangmul suhwangnyangi keuge jureotda.",
+          "translation": "เป็นเพราะภัยแล้งยืดเยื้อมานาน ผลผลิตทางการเกษตรปีนี้จึงลดลงอย่างมาก"
+        },
+        {
+          "sentence": "사전 점검을 소홀히 한 탓에 시스템 오류가 발생했다.",
+          "reading": "Sajeon jeomgeomeul soholhi han tase siseutem oryuga balsaenghaetda.",
+          "translation": "เป็นเพราะละเลยการตรวจสอบล่วงหน้า จึงเกิดข้อผิดพลาดของระบบขึ้น"
+        }
+      ],
+      "cloze": {
+        "prompt": "무리하게 야근을 계속한 ___ 건강이 급격히 나빠졌다.",
+        "answer": "탓에",
+        "hint": "คำเชื่อมสาเหตุเชิงลบ (\"เป็นเพราะความบกพร่องของ...\")"
+      }
+    },
+    {
+      "id": "kr-t5-g-002",
+      "pattern": "-(으)ㄴ/는 반면(에)",
+      "reading": "-(eu)n / -neun banmyeon(e)",
+      "formula": "V + 는 반면에 | A + (으)ㄴ 반면에 | N + 인 반면에",
+      "meaning": "ในทางตรงกันข้าม / ขณะที่อีกด้านหนึ่ง... · Formal contrast \"whereas / on the other hand\"",
+      "explanation": "ใช้เปรียบเทียบด้านตรงข้ามสองด้านของสิ่งเดียวกัน หรือเปรียบเทียบสองกลุ่มที่แตกต่างกันชัดเจน เป็นไวยากรณ์คู่บุญของข้อสอบเขียนกราฟ TOPIK II ข้อ 53",
+      "examples": [
+        {
+          "sentence": "온라인 쇼핑은 시간 제약이 없는 반면에 실물을 직접 확인하기 어렵다.",
+          "reading": "Onlain syopingeun sigan jeyagi eomneun banmyeone silmureul jikjeop hwaginhagi eoryeopda.",
+          "translation": "การช้อปปิ้งออนไลน์ไม่มีข้อจำกัดเรื่องเวลา แต่ในทางกลับกันก็ตรวจสอบของจริงได้ยาก"
+        },
+        {
+          "sentence": "청년층의 이용률은 급증한 반면 고령층의 이용률은 정체되었다.",
+          "reading": "Cheongnyeoncheungui iyongnyureun geupjeunghan banmyeon goryeongcheungui iyongnyureun jeongchedoeeotda.",
+          "translation": "อัตราการใช้งานในกลุ่มคนรุ่นใหม่พุ่งสูงขึ้น ขณะที่กลุ่มผู้สูงอายุยังคงทรงตัว"
+        }
+      ],
+      "cloze": {
+        "prompt": "도시 생활은 편리___ 반면에 주거 비용이 매우 높다. (편리하다)",
+        "answer": "한",
+        "hint": "편리하다 (Adj) + -(으)ㄴ 반면에 -> 편리한"
+      }
+    },
+    {
+      "id": "kr-t5-g-003",
+      "pattern": "-는 통에",
+      "reading": "-neun tonge",
+      "formula": "V stem + 는 통에 | N + 통에",
+      "meaning": "ท่ามกลางความวุ่นวายของ...จนทำให้... · Amidst commotion/disruption causing a negative result",
+      "explanation": "ใช้เมื่อสถานการณ์รอบข้างวุ่นวาย อึกทึก หรือโกลาหลมาก จนส่งผลกระทบเชิงลบตามมา มักใช้กับเหตุการณ์ที่มีเสียงดัง ฝูงชน หรือความชุลมุน",
+      "examples": [
+        {
+          "sentence": "옆 건물에서 하루 종일 공사를 하는 통에 도저히 집중할 수 없었다.",
+          "reading": "Yeop geonmureseo haru jongil gongsareul haneun tonge dojeohi jipjunghal su eopseotda.",
+          "translation": "เพราะตึกข้างๆ ก่อสร้างเสียงดังตลอดทั้งวัน เลยไม่มีสมาธิเลยแม้แต่นิดเดียว"
+        },
+        {
+          "sentence": "아이들이 거실에서 뛰어노는 통에 전화 목소리가 잘 안 들렸다.",
+          "reading": "Aideuri geosireseo ttwieononeun tonge jeonhwa moksoriga jal an deullyeotda.",
+          "translation": "ท่ามกลางเสียงเด็กๆ วิ่งเล่นในห้องนั่งเล่น ทำให้ได้ยินเสียงในสายไม่ชัด"
+        }
+      ],
+      "cloze": {
+        "prompt": "관객들이 한꺼번에 쏟아져 나오___ 통에 일행과 헤어지고 말았다.",
+        "answer": "는",
+        "hint": "โครงสร้าง V + ___ 통에"
+      }
+    },
+    {
+      "id": "kr-t5-g-004",
+      "pattern": "-기 마련이다",
+      "reading": "-gi maryeonida",
+      "formula": "V/A stem + 기 마련이다",
+      "meaning": "ย่อมเป็นธรรมดาที่จะ... / เป็นเรื่องที่หลีกเลี่ยงไม่ได้ · Bound to / naturally expected",
+      "explanation": "กล่าวถึงกฎเกณฑ์ธรรมชาติหรือความจริงทั่วไปในชีวิตที่ย่อมต้องเป็นไปเช่นนั้นตามเหตุและผล นิยมใช้ในบทความแสดงทัศนะและการให้กำลังใจ",
+      "examples": [
+        {
+          "sentence": "누구나 처음 해 보는 일 앞에서는 실수하기 마련이다.",
+          "reading": "Nuguna cheoeum hae boneun il apeseoneun silsuhagi maryeonida.",
+          "translation": "ใครๆ ก็ย่อมทำพลาดได้เป็นธรรมดาเมื่อต้องเผชิญงานที่ทำเป็นครั้งแรก"
+        },
+        {
+          "sentence": "과도한 욕심을 부리면 결국 탈이 나기 마련입니다.",
+          "reading": "Gwadohan yoksimeul burimyeon gyeolguk tari nagi maryeonimnida.",
+          "translation": "หากโลภมากเกินพอดี สุดท้ายก็ย่อมเกิดปัญหาตามมาเป็นธรรมดา"
+        }
+      ],
+      "cloze": {
+        "prompt": "노력 없이 얻은 성과는 오래가지 못하___ 마련이다.",
+        "answer": "기",
+        "hint": "โครงสร้าง V/A + ___ 마련이다"
+      }
+    },
+    {
+      "id": "kr-t5-g-005",
+      "pattern": "-(으)ㄹ 정도로",
+      "reading": "-(eu)l jeongdoro",
+      "formula": "V/A + (으)ㄹ 정도로 | N + 정도로",
+      "meaning": "ถึงขนาดที่ว่า... / ในระดับที่... · To the extent that",
+      "explanation": "ใช้ยกตัวอย่างเปรียบเทียบเพื่อให้เห็นระดับความเข้มข้นของอาการหรือสถานการณ์ในประโยคหลัง (เช่น เหนื่อยจนลืมตาไม่ขึ้น, อร่อยจนลืมเวลา)",
+      "examples": [
+        {
+          "sentence": "목소리가 쉬어서 말을 못 할 정도로 목감기가 심했다.",
+          "reading": "Moksoriga swieoseo mareul mot hal jeongdoro mokgamgiga simhaetda.",
+          "translation": "เจ็บคอหนักมากถึงขนาดที่เสียงแหบจนพูดแทบไม่ได้"
+        },
+        {
+          "sentence": "그는 한국어 소설을 번역할 정도로 어휘력이 뛰어나다.",
+          "reading": "Geuneun Hangugeo soseoreul beonyeokhal jeongdoro eohwiryeogi ttwieonada.",
+          "translation": "เขามีคลังคำศัพท์ยอดเยี่ยมถึงระดับที่แปลนิยายภาษาเกาหลีได้"
+        }
+      ],
+      "cloze": {
+        "prompt": "눈을 뜰 수 없___ 정도로 햇빛이 강하게 내리쬈다. (없다)",
+        "answer": "을",
+        "hint": "없다 มีตัวสะกด + 을 정도로"
+      }
+    },
+    {
+      "id": "kr-t5-g-006",
+      "pattern": "-(으)ㄴ/는 셈이다",
+      "reading": "-(eu)n / -neun semida",
+      "formula": "V อดีต / A: -(으)ㄴ 셈이다 | V ปัจจุบัน: -는 셈이다 | N + 인 셈이다",
+      "meaning": "ถือว่าเท่ากับ... / เรียกได้ว่า... · Practically / virtually amounts to",
+      "explanation": "ใช้สรุปประเมินว่าเมื่อคำนวณหรือพิจารณาภาพรวมแล้ว สิ่งหนึ่งแทบจะเทียบเท่ากับอีกสิ่งหนึ่ง (เช่น จ่ายราคานี้ได้ทั้งสองชิ้นก็ถือว่าได้ฟรีหนึ่งชิ้น)",
+      "examples": [
+        {
+          "sentence": "할인 쿠폰을 적용하니 정가의 절반 값에 산 셈이다.",
+          "reading": "Harin kuponeul jeokyonghani jeonggaui jeolban gapse san semida.",
+          "translation": "พอใช้คูปองส่วนลดแล้วก็ถือว่าซื้อมาในราคาครึ่งเดียวของราคาเต็ม"
+        },
+        {
+          "sentence": "기초 설계가 끝났으니 전체 공정의 절반은 마친 셈입니다.",
+          "reading": "Gicho seolgyega kkeunnasseuni jeonche gongjeongui jeolbaneun machin semimnida.",
+          "translation": "ในเมื่อออกแบบโครงสร้างพื้นฐานเสร็จแล้ว ก็ถือว่างานคืบหน้าไปครึ่งทางแล้ว"
+        }
+      ],
+      "cloze": {
+        "prompt": "십 년 넘게 이 동네에 살았으니 거의 고향이나 다름없___ 셈이다.",
+        "answer": "는",
+        "hint": "다름없다 ใช้รูปขยายนามปัจจุบัน -는 셈이다"
+      }
+    },
+    {
+      "id": "kr-t5-g-007",
+      "pattern": "-다시피 하다",
+      "reading": "-dasipi hada",
+      "formula": "V stem + 다시피 하다 | ดูเพิ่มเติม: 알다시피 / 보다시피 (อย่างที่รู้/เห็น)",
+      "meaning": "แทบจะเรียกได้ว่า... / ทำจนเกือบเหมือน... · Virtually / practically doing",
+      "explanation": "ใช้เกินจริงเล็กน้อยเพื่อเน้นว่ากริยานั้นเกิดขึ้นบ่อยมากหรือเกือบสมบูรณ์ 100% เช่น แทบจะกินนอนที่ห้องสมุด (도서관에서 살다시피 하다)",
+      "examples": [
+        {
+          "sentence": "시험 기간에는 도서관에서 살다시피 하며 공부했다.",
+          "reading": "Siheom giganeneun doseogwaneseo saldasipi hamyeo gongbuhaetda.",
+          "translation": "ช่วงสอบฉันอ่านหนังสือจนแทบจะกินนอนอยู่ที่ห้องสมุดเลย"
+        },
+        {
+          "sentence": "일주일 내내 야근하느라 집에는 잠만 자러 들어가다시피 했다.",
+          "reading": "Iljuil naenae yageunhaneura jibeneun jamman jareo deureogadasipi haetda.",
+          "translation": "ทำโอทีตลอดทั้งสัปดาห์จนแทบจะกลับบ้านแค่เพื่อไปนอนเท่านั้น"
+        }
+      ],
+      "cloze": {
+        "prompt": "그 영화가 너무 좋아서 대사를 거의 외우___ 했어요.",
+        "answer": "다시피",
+        "hint": "โครงสร้าง V + ___ 하다 (\"แทบจะท่องจำได้\")"
+      }
+    },
+    {
+      "id": "kr-t5-g-008",
+      "pattern": "-(으)ㅁ으로써",
+      "reading": "-(eu)meurosseo",
+      "formula": "V (มีตัวสะกด) + 음으로써 | V (ไม่มีตัวสะกด/ㄹ) + ㅁ으로써",
+      "meaning": "โดยการ... / ด้วยวิธีการ... (ภาษาทางการ) · By means of / through doing",
+      "explanation": "เชื่อมวิธีการหรือเครื่องมือเข้ากับผลลัพธ์เชิงบวกหรือเป้าหมายสำคัญ นิยมอย่างสูงในบทความวิชาการ แถลงการณ์ และเรียงความ TOPIK ระดับ 5–6",
+      "examples": [
+        {
+          "sentence": "일회용품 사용을 줄임으로써 환경 보호에 동참할 수 있다.",
+          "reading": "Ilhoeyongpum sayongeul jurimeurosseo hwangyeong bohoe dongchamhal su itda.",
+          "translation": "เราสามารถมีส่วนร่วมในการปกป้องสิ่งแวดล้อมได้โดยการลดใช้พลาสติกแบบใช้ครั้งเดียว"
+        },
+        {
+          "sentence": "서로의 입장을 경청함으로써 갈등을 원만히 해결하였다.",
+          "reading": "Seoroui ipjangeul gyeongcheonghameurosseo galdeungeul wonmanhi haegyeolhayeotda.",
+          "translation": "คลี่คลายความขัดแย้งได้อย่างราบรื่นด้วยการตั้งใจรับฟังมุมมองของกันและกัน"
+        }
+      ],
+      "cloze": {
+        "prompt": "지속적인 연구 투자를 확대___ 기술 경쟁력을 확보했다. (확대하다)",
+        "answer": "함으로써",
+        "hint": "확대하다 + -(으)ㅁ으로써 -> 확대함으로써"
+      }
+    },
+    {
+      "id": "kr-t5-g-009",
+      "pattern": "-는가 하면",
+      "reading": "-neunga hamyeon",
+      "formula": "V + 는가 하면 | A + (으)ㄴ가 하면 | N + 인가 하면",
+      "meaning": "ในขณะที่มีบางส่วน...อีกส่วนหนึ่งก็... · While on one hand ..., on the other ...",
+      "explanation": "ใช้ยกสองกรณีหรือสองลักษณะที่แตกต่างกัน (หรือตรงข้ามกัน) ซึ่งเกิดขึ้นควบคู่กันไปภายในกลุ่มเดียวกันหรือสถานการณ์เดียวกัน",
+      "examples": [
+        {
+          "sentence": "혼자 여행하는 것을 즐기는 사람이 있는가 하면 단체 여행을 선호하는 사람도 있다.",
+          "reading": "Honja yeohaenghaneun geoseul jeulgineun sarami inneunga hamyeon danche yeohaengeul seonhohaneun saramdo itda.",
+          "translation": "ในขณะที่มีคนชอบเที่ยวคนเดียว ก็มีคนที่นิยมเที่ยวแบบเป็นกลุ่มเช่นกัน"
+        },
+        {
+          "sentence": "아침에는 맑은가 하면 오후에는 갑자기 소나기가 쏟아지곤 했다.",
+          "reading": "Achimeneun malgeunga hamyeon ohueneun gapjagi sonagiga ssodajigon haetda.",
+          "translation": "ตอนเช้าอากาศยังแจ่มใสอยู่ดีๆ พอตกบ่ายก็มักมีฝนไล่ช้างเทลงมากะทันหัน"
+        }
+      ],
+      "cloze": {
+        "prompt": "찬성하는 의견이 많___ 하면 우려를 표하는 목소리도 적지 않다. (많다)",
+        "answer": "은가",
+        "hint": "많다 (Adj มีตัวสะกด) + 은가 하면"
+      }
+    },
+    {
+      "id": "kr-t5-g-010",
+      "pattern": "-느라고",
+      "reading": "-neurago",
+      "formula": "V stem + 느라고 (ประธานทั้งสองฝั่งต้องเหมือนกัน)",
+      "meaning": "มัวแต่ทำ...อยู่เลยทำให้... · Because one was busy doing X (often negative result)",
+      "explanation": "ใช้บอกสาเหตุว่าผู้กระทำทุ่มเทหรือมัวแต่ทำกริยาหน้าอยู่ จึงไม่สามารถทำอีกอย่างได้หรือเกิดผลเสียตามมา ประโยคหน้าห้ามใช้รูปอดีต และประธานต้องเป็นสิ่งมีชีวิตเดียวกันทั้งสองฝั่ง",
+      "examples": [
+        {
+          "sentence": "밤새 발표 자료를 수정하느라고 한숨도 못 잤어요.",
+          "reading": "Bamsae balpyo jaryoreul sujeonghaneurago hansumdo mot jasseoyo.",
+          "translation": "มัวแต่แก้เอกสารนำเสนอทั้งคืนเลยไม่ได้นอนสักงีบ"
+        },
+        {
+          "sentence": "밀린 이메일에 답장하느라고 점심시간을 놓쳐 버렸다.",
+          "reading": "Millin imeire dapjanghaneurago jeomsimsiganul nochyeo beoryeotda.",
+          "translation": "มัวแต่ตอบอีเมลที่ค้างไว้เลยพลาดเวลาพักกลางวันไป"
+        }
+      ],
+      "cloze": {
+        "prompt": "아이들을 돌보___ 정신이 하나도 없었어요.",
+        "answer": "느라고",
+        "hint": "โครงสร้าง V + ___ (\"มัวแต่ดูแลลูกๆ อยู่เลย...\")"
+      }
+    },
+    {
+      "id": "kr-t5-g-011",
+      "pattern": "-(으)ㄹ지라도",
+      "reading": "-(eu)ljirado",
+      "formula": "V/A + (으)ㄹ지라도 | N + (이)ㄹ지라도",
+      "meaning": "ถึงแม้ว่าจะ...ก็ตาม (สมมติขั้นสุด) · Even if / even though (emphatic formal)",
+      "explanation": "ให้ความหมายยอมรับเงื่อนไขแบบเด็ดเดี่ยวและเป็นทางการกว่า -아/어도 มักใช้คู่กับ 아무리 หรือ 비록 เพื่อเน้นว่าผลลัพธ์ในประโยคหลังจะไม่มีวันเปลี่ยนแปลง",
+      "examples": [
+        {
+          "sentence": "비록 지금은 실패할지라도 그 경험이 훗날 큰 자산이 될 것이다.",
+          "reading": "Birok jigeumeun silpaehaljirado geu gyeongheomi hunnal keun jasani doel geosida.",
+          "translation": "ถึงแม้ตอนนี้จะล้มเหลว แต่ประสบการณ์นั้นจะกลายเป็นทรัพย์สินอันล้ำค่าในวันหน้า"
+        },
+        {
+          "sentence": "아무리 바쁠지라도 가족과 식사할 시간만큼은 꼭 지키려 한다.",
+          "reading": "Amuri bappeuljirado gajokgwa siksahal siganmankeumeun kkok jikiryeo handa.",
+          "translation": "ไม่ว่าจะยุ่งแค่ไหนก็ตาม ฉันก็ตั้งใจจะรักษาเวลาทานข้าวกับครอบครัวไว้ให้ได้"
+        }
+      ],
+      "cloze": {
+        "prompt": "비용이 다소 많이 ___ 지라도 안전 기준을 타협할 수는 없다. (들다)",
+        "answer": "들",
+        "hint": "들다 ราก ㄹ ใช้ 들지라도 (เติม 들)"
+      }
+    },
+    {
+      "id": "kr-t5-g-012",
+      "pattern": "-고서야",
+      "reading": "-goseoya",
+      "formula": "V stem + 고서야",
+      "meaning": "ต่อเมื่อได้ทำ...แล้วเท่านั้นจึงค่อย... · Only after doing X did Y finally happen",
+      "explanation": "เน้นว่าเหตุการณ์ในประโยคหลังไม่เคยเกิดขึ้นเลยจนกระทั่งผ่านเหตุการณ์ในประโยคหน้าไปแล้ว (มักสื่อว่าเพิ่งมารู้ตัวหรือเพิ่งได้ผลหลังผ่านจุดสำคัญ)",
+      "examples": [
+        {
+          "sentence": "건강을 잃고서야 평소의 생활 습관이 얼마나 중요한지 깨달았다.",
+          "reading": "Geongangeul ilkoseoya pyeongsoui saenghwal seupgwani eolmana jungyohanji kkaedaratda.",
+          "translation": "ต่อเมื่อสูญเสียสุขภาพไปแล้วเท่านั้น จึงค่อยตระหนักว่านิสัยประจำวันสำคัญเพียงใด"
+        },
+        {
+          "sentence": "직접 현장을 방문하고서야 주민들의 고충을 온전히 이해하게 되었다.",
+          "reading": "Jikjeop hyeonjangeul bangmunhagoseoya jumindeurui gochungeul onjeonhi ihaehage doeeotda.",
+          "translation": "ต่อเมื่อได้ลงพื้นที่จริงแล้วเท่านั้น จึงค่อยเข้าใจความลำบากของชาวบ้านอย่างแท้จริง"
+        }
+      ],
+      "cloze": {
+        "prompt": "부모가 되___ 비로소 어머니의 마음을 헤아리게 되었다.",
+        "answer": "고서야",
+        "hint": "โครงสร้าง V + ___ (\"ต่อเมื่อได้เป็นพ่อแม่แล้วเท่านั้นจึง...\")"
+      }
+    }
+  ]
+}

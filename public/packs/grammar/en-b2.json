@@ -1,0 +1,315 @@
+{
+  "levelId": "en-b2",
+  "languageId": "en",
+  "count": 14,
+  "entries": [
+    {
+      "id": "en-b2-g-001",
+      "pattern": "Third Conditional (Unreal Past)",
+      "formula": "If + S + had + V3, S + would / could / might + have + V3",
+      "meaning": "ประโยคเงื่อนไขแบบที่ 3 — สมมติสิ่งที่ตรงข้ามกับอดีตที่ผ่านมาแล้ว · Imaginary past situations & regrets",
+      "explanation": "ใช้จินตนาการว่าผลลัพธ์ในอดีตจะเปลี่ยนไปอย่างไรหากเกิดอีกอย่างขึ้น มักใช้แสดงความเสียดายหรือโล่งใจ เหตุการณ์จริงจบไปแล้วและแก้ไขไม่ได้",
+      "examples": [
+        {
+          "sentence": "If we had booked the seats earlier, we would have paid half the price.",
+          "translation": "ถ้าเราจองที่นั่งเร็วกว่านี้ เราคงจ่ายแค่ครึ่งราคาไปแล้ว"
+        },
+        {
+          "sentence": "She might have missed the connection if the guard hadn't helped her.",
+          "translation": "เธออาจตกเครื่องต่อเที่ยวบินไปแล้วถ้าเจ้าหน้าที่ไม่ได้ช่วยไว้"
+        }
+      ],
+      "cloze": {
+        "prompt": "If he had checked the map, he wouldn't ___ taken the wrong exit.",
+        "answer": "have",
+        "hint": "โครงสร้าง would/wouldn't + ___ + V3"
+      }
+    },
+    {
+      "id": "en-b2-g-002",
+      "pattern": "Mixed Conditionals",
+      "formula": "If + S + had + V3 (อดีต), S + would + V1 (ผลในปัจจุบัน)",
+      "meaning": "ประโยคเงื่อนไขแบบผสม — เหตุในอดีตส่งผลถึงปัจจุบัน · Past condition affecting present state",
+      "explanation": "เชื่อมเงื่อนไขที่ไม่จริงในอดีต (Third Conditional) เข้ากับผลลัพธ์ที่ยังคงเห็นอยู่ในปัจจุบัน (Second Conditional) เช่น ถ้าวันนั้นเรียนภาษาญี่ปุ่นไว้ วันนี้คงอ่านออกแล้ว",
+      "examples": [
+        {
+          "sentence": "If I had taken that scholarship, I would be living in Berlin now.",
+          "translation": "ถ้าตอนนั้นฉันรับทุนนั้นไว้ ตอนนี้ฉันคงอาศัยอยู่ที่เบอร์ลินแล้ว"
+        },
+        {
+          "sentence": "She wouldn't feel so stressed today if she had prepared last week.",
+          "translation": "วันนี้เธอคงไม่เครียดขนาดนี้ถ้าเตรียมตัวไว้ตั้งแต่สัปดาห์ก่อน"
+        }
+      ],
+      "cloze": {
+        "prompt": "If they had saved more money, they ___ own a house today.",
+        "answer": "would",
+        "hint": "ผลลัพธ์ในปัจจุบันของ Mixed Conditional"
+      }
+    },
+    {
+      "id": "en-b2-g-003",
+      "pattern": "Wish / If only (Present & Past Regrets)",
+      "formula": "wish + Past Simple (อยากให้ปัจจุบันต่างไป) | wish + had + V3 (เสียดายอดีต)",
+      "meaning": "ปรารถนาให้สิ่งต่างๆ แตกต่างจากความเป็นจริง · Expressing present wishes & past regrets",
+      "explanation": "ใช้ wish / If only + Past Simple เมื่ออยากให้สถานการณ์ปัจจุบันเปลี่ยนไป (I wish I spoke Japanese) และใช้ + had + V3 เมื่อเสียดายเรื่องที่ทำไปแล้วในอดีต ใช้ wish + would สำหรับพฤติกรรมของคนอื่นที่น่ารำคาญ",
+      "examples": [
+        {
+          "sentence": "I wish I had more free time to practice photography.",
+          "translation": "ฉันอยากมีเวลาว่างมากกว่านี้เพื่อฝึกถ่ายภาพจัง"
+        },
+        {
+          "sentence": "If only we had brought our raincoats on that hike!",
+          "translation": "รู้อย่างนี้น่าจะเอาเสื้อกันฝนไปเดินป่าด้วยวันนั้น!"
+        }
+      ],
+      "cloze": {
+        "prompt": "He wishes he ___ not spoken so harshly during the meeting.",
+        "answer": "had",
+        "hint": "แสดงความเสียดายต่อการกระทำในอดีต (wish + ___ + V3)"
+      }
+    },
+    {
+      "id": "en-b2-g-004",
+      "pattern": "Past Modals (must have / might have / should have)",
+      "formula": "S + must / might / can't / should + have + V3",
+      "meaning": "คาดเดาเหตุการณ์ในอดีตและตำหนิ/เสียดายในอดีต · Past deduction & criticism",
+      "explanation": "must have V3 = ต้องเกิดแบบนั้นแน่ๆ, might/could have V3 = อาจจะเคยเกิด, can't have V3 = ไม่มีทางเป็นไปได้ในอดีต ส่วน should have V3 แปลว่า \"น่าจะทำ (แต่ไม่ได้ทำ)\"",
+      "examples": [
+        {
+          "sentence": "The streets are soaked; it must have rained heavily overnight.",
+          "translation": "ถนนเปียกโชกไปหมด เมื่อคืนฝนต้องตกหนักมากแน่ๆ"
+        },
+        {
+          "sentence": "You should have told me about the deadline sooner.",
+          "translation": "คุณน่าจะบอกฉันเรื่องกำหนดส่งให้เร็วกว่านี้นะ"
+        }
+      ],
+      "cloze": {
+        "prompt": "I can't find my glasses; I might ___ left them at the café.",
+        "answer": "have",
+        "hint": "Past Modal: might + ___ + V3"
+      }
+    },
+    {
+      "id": "en-b2-g-005",
+      "pattern": "Non-Defining Relative Clauses",
+      "formula": "Noun, who / which / whose / where ..., Main V",
+      "meaning": "อนุประโยคขยายนามแบบให้ข้อมูลเสริม (มีจุลภาคคั่น) · Extra non-essential information",
+      "explanation": "ให้ข้อมูลเพิ่มเติมที่ตัดออกแล้วประโยคหลักยังคงสมบูรณ์ ต้องมีเครื่องหมาย comma คั่นหน้า-หลัง ห้ามใช้ that แทน who/which และห้ามละคำเชื่อม สามารถใช้ , which ขยายทั้งประโยคข้างหน้าได้ด้วย",
+      "examples": [
+        {
+          "sentence": "Kyoto, which was Japan's imperial capital, attracts millions of visitors.",
+          "translation": "เกียวโตซึ่งเคยเป็นเมืองหลวงของจักรวรรดิญี่ปุ่นดึงดูดนักท่องเที่ยวหลายล้านคน"
+        },
+        {
+          "sentence": "He finished the marathon in three hours, which amazed everyone.",
+          "translation": "เขาวิ่งมาราธอนจบในสามชั่วโมง ซึ่งทำให้ทุกคนประหลาดใจมาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "My uncle, ___ runs a bakery in Chiang Mai, taught me this recipe.",
+        "answer": "who",
+        "hint": "Non-defining clause ขยายคน (ห้ามใช้ that)"
+      }
+    },
+    {
+      "id": "en-b2-g-006",
+      "pattern": "Causative: have / get something done",
+      "formula": "S + have / get + Object + V3",
+      "meaning": "ให้ช่างหรือผู้อื่นทำให้ (หรือประสบเหตุที่ถูกกระทำ) · Arranging a service or experiencing an event",
+      "explanation": "ใช้เมื่อเราไม่ได้ลงมือทำเองแต่จ้างหรือให้ผู้เชี่ยวชาญทำให้ (cut hair, repair car, translate document) get เป็นกันเองกว่า have และยังใช้เล่าเหตุการณ์ไม่พึงประสงค์ได้ด้วย (had his bike stolen)",
+      "examples": [
+        {
+          "sentence": "We need to have the air conditioner serviced before summer.",
+          "translation": "เราต้องเรียกช่างมาล้างและตรวจเช็กแอร์ก่อนหน้าร้อน"
+        },
+        {
+          "sentence": "She got her passport renewed in just three days.",
+          "translation": "เธอไปทำเรื่องต่ออายุหนังสือเดินทางเสร็จภายในสามวันเท่านั้น"
+        }
+      ],
+      "cloze": {
+        "prompt": "I am going to have my suit ___ before the wedding.",
+        "answer": "cleaned",
+        "hint": "โครงสร้าง have + Object + V3 (clean -> ?)"
+      }
+    },
+    {
+      "id": "en-b2-g-007",
+      "pattern": "Future Perfect (will have + V3)",
+      "formula": "S + will have + V3 (+ by + Future Time)",
+      "meaning": "จะทำเสร็จสิ้นสมบูรณ์แล้วก่อนจุดเวลาหนึ่งในอนาคต · Completed actions before a future deadline",
+      "explanation": "มองย้อนกลับมาจากจุดเวลาในอนาคตเพื่อบอกว่าสิ่งนั้นจะเสร็จสมบูรณ์แล้ว มักใช้คู่กับ by next month, by the time + Present Simple, by 2030",
+      "examples": [
+        {
+          "sentence": "By next Friday, the team will have completed all user tests.",
+          "translation": "ภายในวันศุกร์หน้า ทีมงานจะทดสอบผู้ใช้ครบทั้งหมดแล้ว"
+        },
+        {
+          "sentence": "Will you have finished reading the novel before book club?",
+          "translation": "คุณจะอ่านนิยายเล่มนั้นจบก่อนถึงวันชมรมหนังสือไหม"
+        }
+      ],
+      "cloze": {
+        "prompt": "By the end of this year, she will ___ saved enough for a deposit.",
+        "answer": "have",
+        "hint": "โครงสร้าง Future Perfect: will + ___ + V3"
+      }
+    },
+    {
+      "id": "en-b2-g-008",
+      "pattern": "Passive Reporting Structures",
+      "formula": "It is said/believed that + Clause | S + is/are believed to + V1 / have V3",
+      "meaning": "โครงสร้างรายงานความเชื่อหรือข่าวลืออย่างเป็นทางการ · Formal impersonal reporting",
+      "explanation": "พบบ่อยในข่าว บทความวิชาการ และรายงาน โดยไม่ระบุแหล่งข่าวตรงๆ หากเหตุการณ์เกิดก่อนเวลาที่รายงานให้ใช้ perfect infinitive (to have + V3)",
+      "examples": [
+        {
+          "sentence": "It is widely believed that sleep quality affects long-term memory.",
+          "translation": "เป็นที่เชื่อกันอย่างกว้างขวางว่าคุณภาพการนอนส่งผลต่อความจำระยะยาว"
+        },
+        {
+          "sentence": "The ancient temple is thought to have been built in the ninth century.",
+          "translation": "เชื่อกันว่าวัดโบราณแห่งนี้ถูกสร้างขึ้นในศตวรรษที่เก้า"
+        }
+      ],
+      "cloze": {
+        "prompt": "The new battery is expected ___ last twice as long.",
+        "answer": "to",
+        "hint": "โครงสร้าง S + is expected ___ + V1"
+      }
+    },
+    {
+      "id": "en-b2-g-009",
+      "pattern": "Participle Clauses (V-ing / V3)",
+      "formula": "V-ing (กระทำเอง) / V3 (ถูกกระทำ) ..., Main S + V",
+      "meaning": "อนุประโยคลดรูปด้วย Participle เพื่อความกระชับ · Concise adverbial & relative clauses",
+      "explanation": "ช่วยลดรูปประโยคที่ซ้ำประธานให้กระชับและสละสลวยขึ้น ใช้ V-ing เมื่อประธานหลักเป็นผู้กระทำ และใช้ V3 เมื่อประธานหลักเป็นผู้ถูกกระทำ ข้อควรระวังคือประธานของทั้งสองส่วนต้องเป็นตัวเดียวกัน",
+      "examples": [
+        {
+          "sentence": "Walking along the riverfront, we spotted a small jazz bar.",
+          "translation": "ขณะเดินเลียบแม่น้ำ พวกเราก็สังเกตเห็นบาร์แจ๊สเล็กๆ แห่งหนึ่ง"
+        },
+        {
+          "sentence": "Built entirely of cedar wood, the hall smells wonderfully fresh.",
+          "translation": "ด้วยความที่สร้างจากไม้ซีดาร์ทั้งหมด หอประชุมจึงมีกลิ่นหอมสดชื่นมาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ in 1960, the lighthouse still guides ships safely into port.",
+        "answer": "Built",
+        "hint": "ประภาคาร \"ถูกสร้าง\" ใช้ V3 ขึ้นต้นประโยค (build -> ?)"
+      }
+    },
+    {
+      "id": "en-b2-g-010",
+      "pattern": "Cleft Sentences for Emphasis",
+      "formula": "It is/was + [Focus] + that/who + ... | What + S + V + is/was + [Focus]",
+      "meaning": "ประโยคเน้นส่วนสำคัญ (It-cleft & What-cleft) · Highlighting key information",
+      "explanation": "ใช้ดึงความสนใจของผู้ฟังไปยังข้อมูลที่ต้องการเน้นเป็นพิเศษ เช่น เน้นบุคคล เวลา สาเหตุ หรือสิ่งที่ต้องการจริง ๆ ช่วยให้การพูดและเขียนโต้แย้งมีน้ำหนักมากขึ้น",
+      "examples": [
+        {
+          "sentence": "It was her calm attitude that kept the whole team focused.",
+          "translation": "ทัศนคติที่ใจเย็นของเธอนั่นแหละที่ทำให้ทั้งทีมมีสมาธิ"
+        },
+        {
+          "sentence": "What I appreciate most about this app is its clean layout.",
+          "translation": "สิ่งที่ฉันชื่นชอบที่สุดในแอปนี้คือการจัดวางที่สะอาดตา"
+        }
+      ],
+      "cloze": {
+        "prompt": "___ we really need right now is a clear priority list.",
+        "answer": "What",
+        "hint": "โครงสร้าง What-cleft สำหรับเน้นสิ่งที่ต้องการ"
+      }
+    },
+    {
+      "id": "en-b2-g-011",
+      "pattern": "Had better / Would rather",
+      "formula": "S + had better (not) + V1 | S + would rather (not) + V1 (than V1)",
+      "meaning": "ควรรีบทำไม่งั้นจะเกิดผลเสีย / อยากเลือกทำมากกว่า · Urgent advice & personal preference",
+      "explanation": "had better ('d better) ใช้เตือนอย่างจริงจังว่าถ้าไม่ทำจะเกิดปัญหา (ไม่ใช่เรื่องอดีต) ส่วน would rather ('d rather) ใช้บอกความชอบหรือทางเลือกที่ต้องการมากกว่า หากมีประธานอื่นตามหลัง would rather ให้ใช้ Past Simple (I'd rather you didn't smoke)",
+      "examples": [
+        {
+          "sentence": "We had better leave now, or we will miss the last ferry.",
+          "translation": "เรารีบออกตอนนี้ดีกว่า ไม่งั้นจะตกเรือเฟอร์รีรอบสุดท้าย"
+        },
+        {
+          "sentence": "I would rather cook at home than wait an hour for a table.",
+          "translation": "ฉันยอมทำกับข้าวกินเองที่บ้านดีกว่ารอโต๊ะตั้งหนึ่งชั่วโมง"
+        }
+      ],
+      "cloze": {
+        "prompt": "You had ___ not forget to attach the signed contract.",
+        "answer": "better",
+        "hint": "โครงสร้างคำเตือนเร่งด่วน had ___ (not) + V1"
+      }
+    },
+    {
+      "id": "en-b2-g-012",
+      "pattern": "Gerund vs Infinitive (Meaning Change)",
+      "formula": "remember/forget/stop/try + V-ing (อดีต/หยุดทำ/ลองดู) vs + to V1 (หน้าที่/หยุดเพื่อ/พยายาม)",
+      "meaning": "กริยาที่เปลี่ยนความหมายเมื่อตามด้วย V-ing หรือ to V1 · Verbs changing meaning by complement",
+      "explanation": "stop smoking = เลิกสูบ, stop to smoke = หยุดเดินเพื่อแวะสูบ; remember locking = จำได้ว่าล็อกแล้ว, remember to lock = อย่าลืมไปล็อก; try adding salt = ลองเติมเกลือดู, try to lift = พยายามยก",
+      "examples": [
+        {
+          "sentence": "She stopped to buy a bottle of water halfway up the trail.",
+          "translation": "เธอหยุดพักระหว่างทางขึ้นเขาเพื่อซื้อน้ำหนึ่งขวด"
+        },
+        {
+          "sentence": "I clearly remember locking the balcony door before we left.",
+          "translation": "ฉันจำได้ชัดเจนว่าได้ล็อกประตูระเบียงแล้วก่อนเราออกมา"
+        }
+      ],
+      "cloze": {
+        "prompt": "Please remember ___ turn off the oven when the timer rings.",
+        "answer": "to",
+        "hint": "เตือนไม่ให้ลืมทำสิ่งที่จะเกิดขึ้น (remember ___ V1)"
+      }
+    },
+    {
+      "id": "en-b2-g-013",
+      "pattern": "Reporting Verbs (suggest / deny / advise)",
+      "formula": "suggest/deny/admit + V-ing | advise/remind/warn + O + to V1 | apologize for + V-ing",
+      "meaning": "กริยารายงานคำพูดที่มีโครงสร้างเฉพาะ · Specific verb patterns in indirect speech",
+      "explanation": "แทนที่จะใช้ said ซ้ำๆ ภาษาอังกฤษระดับกลาง-สูงใช้กริยาที่สื่อน้ำเสียงชัด เช่น suggest, deny, insist, advise, warn โดยแต่ละตัวมีโครงสร้างตามหลังเฉพาะ (ระวัง: suggest ห้ามตามด้วย O + to V1)",
+      "examples": [
+        {
+          "sentence": "The guide advised us to bring waterproof shoes for the canyon.",
+          "translation": "ไกด์แนะนำให้พวกเราเตรียมรองเท้ากันน้ำสำหรับเดินหุบเขา"
+        },
+        {
+          "sentence": "He apologized for arriving twenty minutes behind schedule.",
+          "translation": "เขาขอโทษที่มาถึงช้ากว่ากำหนดยี่สิบนาที"
+        }
+      ],
+      "cloze": {
+        "prompt": "Maria suggested ___ a table by the window for lunch.",
+        "answer": "booking",
+        "hint": "suggest ตามด้วย V-ing (book -> ?)"
+      }
+    },
+    {
+      "id": "en-b2-g-014",
+      "pattern": "Condition & Result Linkers (unless / provided that)",
+      "formula": "unless (= if not) | provided that / as long as (= only if) + Present Simple",
+      "meaning": "คำเชื่อมเงื่อนไขขั้นสูง (\"เว้นแต่ว่า / ตราบใดที่ / โดยมีเงื่อนไขว่า\") · Precise conditional connectors",
+      "explanation": "unless มีความหมายปฏิเสธในตัว (= if ... not) จึงไม่ใช้คู่กับปฏิเสธซ้ำซ้อน ส่วน provided that และ as long as ใช้กำหนดเงื่อนไขที่เข้มงวดและชัดเจนกว่า if ธรรมดา",
+      "examples": [
+        {
+          "sentence": "We cannot ship the order unless the billing address is confirmed.",
+          "translation": "เราไม่สามารถจัดส่งสินค้าได้เว้นแต่จะมีการยืนยันที่อยู่ออกบิลแล้ว"
+        },
+        {
+          "sentence": "You may borrow my camera as long as you handle it carefully.",
+          "translation": "คุณยืมกล้องของฉันได้ตราบใดที่คุณใช้งานอย่างระมัดระวัง"
+        }
+      ],
+      "cloze": {
+        "prompt": "The outdoor market will stay open ___ a storm hits the coast.",
+        "answer": "unless",
+        "hint": "แปลว่า \"เว้นแต่ว่า\" (= if not)"
+      }
+    }
+  ]
+}

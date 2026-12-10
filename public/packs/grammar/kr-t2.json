@@ -1,0 +1,307 @@
+{
+  "levelId": "kr-t2",
+  "languageId": "kr",
+  "count": 12,
+  "entries": [
+    {
+      "id": "kr-t2-g-001",
+      "pattern": "-(으)ㄹ 거예요",
+      "reading": "-(eu)l geoyeyo",
+      "formula": "V (มีตัวสะกด) + 을 거예요 | V (ไม่มีตัวสะกด/ㄹ) + ㄹ 거예요",
+      "meaning": "จะ... (แผนการในอนาคตหรือการคาดเดา) · Future plan or supposition",
+      "explanation": "เมื่อประธานเป็นฉัน/เรา ใช้บอกความตั้งใจหรือแผนในอนาคต (I will / am going to) เมื่อประธานเป็นสิ่งอื่นหรือคนอื่น ใช้บอกการคาดเดาอย่างมีเหตุผล (It will probably...)",
+      "examples": [
+        {
+          "sentence": "다음 달부터 수영을 다시 시작할 거예요.",
+          "reading": "Daeum dalbuteo suyeongeul dasi sijakhal geoyeyo.",
+          "translation": "ตั้งแต่เดือนหน้าฉันจะกลับมาเริ่มว่ายน้ำอีกครั้ง"
+        },
+        {
+          "sentence": "지금 출발하면 길이 많이 막힐 거예요.",
+          "reading": "Jigeum chulbalhamyeon giri mani makhil geoyeyo.",
+          "translation": "ถ้าออกเดินทางตอนนี้รถน่าจะติดมากแน่ๆ"
+        }
+      ],
+      "cloze": {
+        "prompt": "이번 주말에는 집에서 푹 ___ 거예요. (쉬다)",
+        "answer": "쉴",
+        "hint": "쉬다 ไม่มีตัวสะกด + ㄹ"
+      }
+    },
+    {
+      "id": "kr-t2-g-002",
+      "pattern": "-(으)ㄹ 수 있다/없다",
+      "reading": "-(eu)l su itda / eopda",
+      "formula": "V (มีตัวสะกด) + 을 수 있다/없다 | V (ไม่มีตัวสะกด/ㄹ) + ㄹ 수 있다/없다",
+      "meaning": "สามารถ...ได้ / ไม่สามารถ...ได้ · Ability & possibility \"can / cannot\"",
+      "explanation": "ใช้บอกความสามารถที่ฝึกฝนมา (ว่ายน้ำได้ พูดเกาหลีได้) หรือความเป็นไปได้ตามสถานการณ์ (วันนี้ไปได้/ไปไม่ได้) รูปปฏิเสธคือ -(으)ㄹ 수 없다 ซึ่งมีความหมายใกล้เคียงกับ 못 + V",
+      "examples": [
+        {
+          "sentence": "이 앱을 쓰면 오프라인에서도 단어를 복습할 수 있어요.",
+          "reading": "I aebeul sseumyeon opeuraineseodo daneoreul bokseuphal su isseoyo.",
+          "translation": "ถ้าใช้แอปนี้ก็สามารถทบทวนคำศัพท์ได้แม้ตอนออฟไลน์"
+        },
+        {
+          "sentence": "다리를 다쳐서 당분간 등산을 할 수 없어요.",
+          "reading": "Darireul dachyeoseo dangbungan deungsaneul hal su eopseoyo.",
+          "translation": "เพราะขาเจ็บ ช่วงนี้เลยไม่สามารถปีนเขาได้"
+        }
+      ],
+      "cloze": {
+        "prompt": "예약을 안 해서 오늘은 식당에 들어___ 수 없었어요. (가다)",
+        "answer": "갈",
+        "hint": "들어가다 + ㄹ 수 없다"
+      }
+    },
+    {
+      "id": "kr-t2-g-003",
+      "pattern": "-아/어서",
+      "reading": "-a / -eoseo",
+      "formula": "V/A stem + 아서 / 어서 (ห้ามใส่รูปอดีต -았/었- ข้างหน้า!)",
+      "meaning": "เพราะว่า... / ทำ...แล้วจึง... · Cause/reason & closely connected sequence",
+      "explanation": "ใช้บอกเหตุผลทั่วไปหรือการกระทำสองอย่างที่ต่อเนื่องกันโดยตรง ข้อห้ามสำคัญมาก: 1) ห้ามเติม -았/었- หน้า -아서 2) ประโยคหลังห้ามเป็นคำสั่ง (-(으)세요) หรือชักชวน (-(으)ㅂ시다)",
+      "examples": [
+        {
+          "sentence": "차가 너무 막혀서 약속 시간에 십 분 늦었어요.",
+          "reading": "Chaga neomu makhyeoseo yaksok sigane sip bun neujeosseoyo.",
+          "translation": "เพราะรถติดมาก เลยไปถึงเวลานัดสายไปสิบนาที"
+        },
+        {
+          "sentence": "시장에 가서 신선한 과일을 사 왔어요.",
+          "reading": "Sijange gaseo sinseonhan gwaireul sa wasseoyo.",
+          "translation": "ไปตลาดแล้วซื้อผลไม้สดกลับมา"
+        }
+      ],
+      "cloze": {
+        "prompt": "날씨가 너무 추___ 따뜻한 국물이 먹고 싶어요. (춥다)",
+        "answer": "워서",
+        "hint": "춥다 ผันแบบ ㅂ 불규칙 + 어서 -> 추워서"
+      }
+    },
+    {
+      "id": "kr-t2-g-004",
+      "pattern": "-(으)니까",
+      "reading": "-(eu)nikka",
+      "formula": "V/A (มีตัวสะกด) + 으니까 | (ไม่มีตัวสะกด/ㄹ) + 니까 (ใช้รูปอดีตข้างหน้าได้)",
+      "meaning": "ในเมื่อ... / เพราะว่า... (ใช้กับคำสั่งและคำชวนได้) · Reason supporting imperatives/suggestions",
+      "explanation": "ต่างจาก -아/어서 ตรงที่ -(으)니까 ใช้ได้เมื่อประโยคหลังเป็นคำสั่ง (-(으)세요), คำชวน (-(으)ㄹ까요?), หรือคำแนะนำ (-는 게 좋아요) และสามารถใส่รูปอดีต -았/었으니까 ได้ด้วย",
+      "examples": [
+        {
+          "sentence": "비가 올 것 같으니까 우산을 챙겨 가세요.",
+          "reading": "Biga ol geot gateunikka usaneul chaenggyeo gaseyo.",
+          "translation": "ดูเหมือนฝนจะตก เอาพกร่มติดตัวไปด้วยนะคะ"
+        },
+        {
+          "sentence": "벌써 늦었으니까 오늘은 택시를 타고 갑시다.",
+          "reading": "Beolsseo neujeosseunikka oneureun taeksireul tago gapsida.",
+          "translation": "ดึกมากแล้ว วันนี้เรานั่งแท็กซี่กลับกันเถอะ"
+        }
+      ],
+      "cloze": {
+        "prompt": "시간이 많이 없___ 서둘러 출발합시다. (없다)",
+        "answer": "으니까",
+        "hint": "없다 มีตัวสะกด เติมคำเชื่อมเหตุผลที่ใช้กับคำชวนได้"
+      }
+    },
+    {
+      "id": "kr-t2-g-005",
+      "pattern": "-지만",
+      "reading": "-jiman",
+      "formula": "V/A stem + 지만 | N + (이)지만",
+      "meaning": "แต่ว่า... / ถึงแม้...แต่ · Contrast \"but / although\"",
+      "explanation": "ใช้เชื่อมสองประโยคที่มีความหมายขัดแย้งกันอย่างชัดเจน สามารถใช้รูปอดีต -았/었지만 และรูปอนาคต -겠지만 ข้างหน้าได้ตามปกติ",
+      "examples": [
+        {
+          "sentence": "이 아파트는 역에서 조금 멀지만 아주 조용해요.",
+          "reading": "I apateuneun yeogeseo jogeum meoljiman aju joyonghaeyo.",
+          "translation": "อพาร์ตเมนต์นี้อยู่ไกลจากสถานีนิดหน่อยแต่เงียบสงบมาก"
+        },
+        {
+          "sentence": "어제 밤새 공부했지만 시험이 생각보다 까다로웠어요.",
+          "reading": "Eoje bamsae gongbuhaetjiman siheomi saenggakboda kkadarowosseoyo.",
+          "translation": "เมื่อคืนอ่านหนังสือทั้งคืน แต่ข้อสอบยากกว่าที่คิด"
+        }
+      ],
+      "cloze": {
+        "prompt": "가격은 비싸___ 디자인이 정말 마음에 들어요.",
+        "answer": "지만",
+        "hint": "คำเชื่อมแสดงความขัดแย้ง \"แต่ว่า\""
+      }
+    },
+    {
+      "id": "kr-t2-g-006",
+      "pattern": "-(으)려고 하다",
+      "reading": "-(eu)ryeogo hada",
+      "formula": "V (มีตัวสะกด) + 으려고 하다 | V (ไม่มีตัวสะกด/ㄹ) + 려고 하다",
+      "meaning": "ตั้งใจว่าจะ... / กำลังจะ... · Intention & plan \"intend to\"",
+      "explanation": "ใช้แสดงความตั้งใจหรือแผนการที่คิดไว้ในใจ (V stem ลงท้าย ㄹ เช่น 만들다 จะใช้ 만들려고 ไม่ตัด ㄹ ออก) ใช้ได้เฉพาะกับคำกริยาเท่านั้น",
+      "examples": [
+        {
+          "sentence": "내년에는 한국어능력시험 4급에 도전하려고 해요.",
+          "reading": "Naenyeoneneun Hangugeoneungnyeoksiheom sageube dojeonharyeogo haeyo.",
+          "translation": "ปีหน้าตั้งใจว่าจะลองสอบ TOPIK ระดับ 4 ดูครับ"
+        },
+        {
+          "sentence": "집을 나서려고 할 때 갑자기 전화가 왔어요.",
+          "reading": "Jibeul naseoryeogo hal ttae gapjagi jeonhwaga wasseoyo.",
+          "translation": "ตอนที่กำลังจะก้าวออกจากบ้าน จู่ๆ ก็มีโทรศัพท์เข้ามา"
+        }
+      ],
+      "cloze": {
+        "prompt": "방학 동안 운전면허를 따___ 해요.",
+        "answer": "려고",
+        "hint": "따다 ไม่มีตัวสะกด + โครงสร้างความตั้งใจ"
+      }
+    },
+    {
+      "id": "kr-t2-g-007",
+      "pattern": "-아/어야 되다/하다",
+      "reading": "-a / -eoya doeda / hada",
+      "formula": "V/A stem + 아야 / 어야 되다 (ภาษาพูด) หรือ 하다 (เป็นทางการกว่า)",
+      "meaning": "ต้อง... / จำเป็นต้อง... · Obligation & necessity \"must / have to\"",
+      "explanation": "ใช้บอกหน้าที่ กฎเกณฑ์ หรือเงื่อนไขที่จำเป็นต้องทำ ทั้ง 되다 และ 하다 แทนกันได้เกือบทั้งหมด โดย 하다 จะเน้นความรับผิดชอบและใช้บ่อยในภาษาเขียน",
+      "examples": [
+        {
+          "sentence": "금요일 오후 다섯 시까지 보고서를 제출해야 합니다.",
+          "reading": "Geumyoil ohu daseot sikkaji bogoseoreul jechulhaeya hamnida.",
+          "translation": "ต้องส่งรายงานภายในห้าโมงเย็นวันศุกร์ครับ"
+        },
+        {
+          "sentence": "감기가 심하니까 며칠 동안 푹 쉬어야 돼요.",
+          "reading": "Gamgiga simhanikka myeochil dongan puk swieoya dwaeyo.",
+          "translation": "เพราะเป็นหวัดหนัก จึงต้องพักผ่อนให้เต็มที่สักสองสามวัน"
+        }
+      ],
+      "cloze": {
+        "prompt": "비행기를 타려면 여권을 꼭 챙겨___ 해요.",
+        "answer": "야",
+        "hint": "โครงสร้าง 챙기다 -> 챙겨___ 해요 (ต้อง...)"
+      }
+    },
+    {
+      "id": "kr-t2-g-008",
+      "pattern": "-(으)면",
+      "reading": "-(eu)myeon",
+      "formula": "V/A (มีตัวสะกด) + 으면 | (ไม่มีตัวสะกด/ㄹ) + 면 | N + (이)면",
+      "meaning": "ถ้า... / เมื่อ... · Conditional \"if / when\"",
+      "explanation": "ใช้ตั้งเงื่อนไขสมมติ (ถ้าฝนตก...) หรือบอกเหตุการณ์ที่เกิดซ้ำตามเงื่อนไข (พอถึงฤดูใบไม้ผลิ ดอกไม้ก็บาน) มักใช้คู่กับ 만약 เพื่อเน้นความเป็นเงื่อนไข",
+      "examples": [
+        {
+          "sentence": "궁금한 점이 있으면 언제든지 메시지 보내세요.",
+          "reading": "Gunggeumhan jeomi isseumyeon eonjedeunji mesiji bonaeseyo.",
+          "translation": "ถ้ามีข้อสงสัย ส่งข้อความมาได้ทุกเมื่อเลยนะคะ"
+        },
+        {
+          "sentence": "봄이 되면 강변에 벚꽃이 활짝 펴요.",
+          "reading": "Bomi doemyeon gangbyeone beotkkosi hwaljjak pyeoyo.",
+          "translation": "พอถึงฤดูใบไม้ผลิ ดอกซากุระริมแม่น้ำก็จะบานสะพรั่ง"
+        }
+      ],
+      "cloze": {
+        "prompt": "시간이 남___ 근처 박물관에도 들를게요. (남다)",
+        "answer": "으면",
+        "hint": "남다 มีตัวสะกด เติมรูปเงื่อนไข \"ถ้า...\""
+      }
+    },
+    {
+      "id": "kr-t2-g-009",
+      "pattern": "-고 있다",
+      "reading": "-go itda",
+      "formula": "V stem + 고 있다",
+      "meaning": "กำลัง...อยู่ (หรือคงสภาพการสวมใส่อยู่) · Present/past progressive & resultant state",
+      "explanation": "บอกการกระทำที่กำลังดำเนินอยู่ (กำลังกิน กำลังเรียน) และเมื่อใช้กับกริยาสวมใส่ (입다, 쓰다, 신다) จะแปลว่า \"สวมใส่อยู่\" (안경을 쓰고 있어요 = ใส่แว่นอยู่)",
+      "examples": [
+        {
+          "sentence": "지금 주방에서 저녁 식사를 준비하고 있어요.",
+          "reading": "Jigeum jubangeseo jeonyeok siksareul junbihago isseoyo.",
+          "translation": "ตอนนี้กำลังเตรียมอาหารเย็นอยู่ในครัวค่ะ"
+        },
+        {
+          "sentence": "파란 코트를 입고 있는 사람이 제 선배예요.",
+          "reading": "Paran koteureul ipgo inneun sarami je seonbaeyeyo.",
+          "translation": "คนที่สวมโค้ตสีน้ำเงินอยู่คือรุ่นพี่ของฉันเอง"
+        }
+      ],
+      "cloze": {
+        "prompt": "동생은 방에서 이어폰을 끼고 음악을 듣___ 있어요.",
+        "answer": "고",
+        "hint": "โครงสร้างกำลังกระทำ V + ___ 있다"
+      }
+    },
+    {
+      "id": "kr-t2-g-010",
+      "pattern": "-(으)ㄹ 때",
+      "reading": "-(eu)l ttae",
+      "formula": "V/A (มีตัวสะกด) + 을 때 | (ไม่มีตัวสะกด/ㄹ) + ㄹ 때 | N + 때",
+      "meaning": "ตอนที่... / เมื่อเวลา... · Expressing time \"when / during\"",
+      "explanation": "ระบุช่วงเวลาที่เกิดเหตุการณ์หนึ่งๆ ถ้าเหตุการณ์จบไปแล้วสามารถใช้ -았/었을 때 เพื่อเน้นว่าเป็นช่วงอดีตได้ เช่น 어렸을 때 (ตอนเป็นเด็ก)",
+      "examples": [
+        {
+          "sentence": "기분이 우울할 때 따뜻한 차를 마시면 한결 나아져요.",
+          "reading": "Gibuni uulhal ttae ttatteutan chareul masimyeon hangyeol naajyeoyo.",
+          "translation": "เวลาอารมณ์หม่นหมอง พอได้ดื่มชาอุ่นๆ ก็จะรู้สึกดีขึ้นมาก"
+        },
+        {
+          "sentence": "부산에 여행 갔을 때 광안리 바다를 처음 봤어요.",
+          "reading": "Busane yeohaeng gasseul ttae Gwangalli badareul cheoeum bwasseoyo.",
+          "translation": "ตอนที่ไปเที่ยวปูซาน ฉันได้เห็นทะเลควังอัลลีเป็นครั้งแรก"
+        }
+      ],
+      "cloze": {
+        "prompt": "길을 건___ 때 좌우를 꼭 확인하세요. (건너다)",
+        "answer": "널",
+        "hint": "건너다 ไม่มีตัวสะกด + ㄹ (건너 + ㄹ -> 건널)"
+      }
+    },
+    {
+      "id": "kr-t2-g-011",
+      "pattern": "-아/어 보다",
+      "reading": "-a / -eo boda",
+      "formula": "V stem + 아/어 보다 (ลองทำ) | -아/어 봤어요 (เคยลองแล้ว)",
+      "meaning": "ลอง...ดู / เคยลอง... · Trying something & past experience",
+      "explanation": "ใช้ชวนหรือบอกว่าจะลองทำสิ่งใดดู และเมื่อผันเป็นอดีต (-아/어 봤어요) จะสื่อว่ามีประสบการณ์เคยทำสิ่งนั้นมาแล้ว (เช่น อาหารนี้เคยลองกินแล้ว)",
+      "examples": [
+        {
+          "sentence": "이 구두가 편한지 한번 신어 봐도 될까요?",
+          "reading": "I guduga pyeonhanji hanbeon sineo bwado doelkkayo?",
+          "translation": "ขอลองสวมรองเท้าคู่นี้ดูว่าใส่สบายไหมได้ไหมคะ"
+        },
+        {
+          "sentence": "전주에 가서 한복을 입고 걸어 봤어요.",
+          "reading": "Jeonjue gaseo hanbogeul ipgo georeo bwasseoyo.",
+          "translation": "ฉันไปชอนจูแล้วเคยลองใส่ชุดฮันบกเดินเที่ยวมาแล้ว"
+        }
+      ],
+      "cloze": {
+        "prompt": "아직 안 드셔 보셨으면 이 떡볶이를 꼭 먹어 ___ . (보다 - สุภาพ)",
+        "answer": "보세요",
+        "hint": "ชวนให้ลองกินอย่างสุภาพ (보다 + -(으)세요)"
+      }
+    },
+    {
+      "id": "kr-t2-g-012",
+      "pattern": "-(으)면서",
+      "reading": "-(eu)myeonseo",
+      "formula": "V (มีตัวสะกด) + 으면서 | V (ไม่มีตัวสะกด/ㄹ) + 면서",
+      "meaning": "พร้อมกับ... / ในขณะที่... · Simultaneous actions \"while\"",
+      "explanation": "ใช้เมื่อประธานคนเดียวกันทำสองกิจกรรมพร้อมกันในเวลาเดียวกัน เช่น เดินไปฟังเพลงไป ข้อสำคัญคือประธานของทั้งสองฝั่งต้องเป็นคนเดียวกัน",
+      "examples": [
+        {
+          "sentence": "아침에 뉴스를 들으면서 출근 준비를 해요.",
+          "reading": "Achime nyuseureul deureumyeonseo chulgeun junbireul haeyo.",
+          "translation": "ตอนเช้าฉันเตรียมตัวไปทำงานไปพร้อมกับฟังข่าว"
+        },
+        {
+          "sentence": "친구와 커피를 마시면서 여행 계획을 세웠어요.",
+          "reading": "Chinguwa keopireul masimyeonseo yeohaeng gyehoegeul sewosseoyo.",
+          "translation": "ฉันวางแผนเที่ยวไปพร้อมกับดื่มกาแฟกับเพื่อน"
+        }
+      ],
+      "cloze": {
+        "prompt": "음악을 들___ 산책하는 것을 좋아해요. (듣다)",
+        "answer": "으면서",
+        "hint": "듣다 ผันแบบ ㄷ 불규칙 -> 들 + 으면서"
+      }
+    }
+  ]
+}

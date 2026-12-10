@@ -1,0 +1,307 @@
+{
+  "levelId": "kr-t1",
+  "languageId": "kr",
+  "count": 12,
+  "entries": [
+    {
+      "id": "kr-t1-g-001",
+      "pattern": "-은/는",
+      "reading": "-eun / -neun",
+      "formula": "N (มีตัวสะกด/받침) + 은 | N (ไม่มีตัวสะกด) + 는",
+      "meaning": "คำชี้หัวข้อและเปรียบเทียบ · Topic & contrast marker",
+      "explanation": "วางหลังคำนามเพื่อระบุหัวข้อหลักของประโยค (As for...) หรือใช้เปรียบเทียบสองสิ่งตรงกันข้าม (เช่น ฉันชอบกาแฟ แต่ชาไม่ค่อยชอบ)",
+      "examples": [
+        {
+          "sentence": "저는 태국에서 온 대학생입니다.",
+          "reading": "Jeoneun Taegugeseo on daehaksaengimnida.",
+          "translation": "ฉันเป็นนักศึกษามหาวิทยาลัยที่มาจากประเทศไทยครับ"
+        },
+        {
+          "sentence": "여름은 덥지만 겨울은 추워요.",
+          "reading": "Yeoreumeun deopjiman gyeoureun chuwoyo.",
+          "translation": "ฤดูร้อนอากาศร้อน แต่ฤดูหนาวอากาศหนาว"
+        }
+      ],
+      "cloze": {
+        "prompt": "한국어___ 재미있지만 조금 어려워요.",
+        "answer": "는",
+        "hint": "คำนาม 한국어 ไม่มีตัวสะกด (받침)"
+      }
+    },
+    {
+      "id": "kr-t1-g-002",
+      "pattern": "-이/가",
+      "reading": "-i / -ga",
+      "formula": "N (มีตัวสะกด) + 이 | N (ไม่มีตัวสะกด) + 가",
+      "meaning": "คำชี้ประธานของประโยค · Subject marker",
+      "explanation": "ชี้ผู้กระทำหรือสิ่งที่เป็นประธานของกริยาและคำคุณศัพท์ มักใช้เมื่อแนะนำข้อมูลใหม่หรือเน้นว่า \"ใคร/อะไร\" เป็นผู้ทำ (คู่กับ 있다/없다, 아니다, 되다)",
+      "examples": [
+        {
+          "sentence": "오늘 아침부터 비가 많이 와요.",
+          "reading": "Oneul achimbuteo biga mani wayo.",
+          "translation": "ฝนตกหนักตั้งแต่เช้าวันนี้เลย"
+        },
+        {
+          "sentence": "교실에 학생이 열 명 있어요.",
+          "reading": "Gyosire haksaengi yeol myeong isseoyo.",
+          "translation": "ในห้องเรียนมีนักเรียนอยู่สิบคน"
+        }
+      ],
+      "cloze": {
+        "prompt": "이 식당은 김치찌개___ 정말 맛있어요.",
+        "answer": "가",
+        "hint": "คำนาม 김치찌개 ไม่มีตัวสะกด"
+      }
+    },
+    {
+      "id": "kr-t1-g-003",
+      "pattern": "-을/를",
+      "reading": "-eul / -reul",
+      "formula": "N (มีตัวสะกด) + 을 | N (ไม่มีตัวสะกด) + 를",
+      "meaning": "คำชี้กรรมตรงของกริยา · Direct object marker",
+      "explanation": "วางหลังคำนามที่เป็นกรรมถูกกระทำโดยกริยาสกรรม (transitive verb) เช่น กิน อ่าน ดื่ม ซื้อ ในภาษาพูดอาจละได้บ้างแต่ในข้อสอบ TOPIK ควรใช้ให้ถูกต้องเสมอ",
+      "examples": [
+        {
+          "sentence": "아침마다 따뜻한 커피를 마셔요.",
+          "reading": "Achimmada ttatteutan keopireul masyeoyo.",
+          "translation": "ทุกเช้าฉันดื่มกาแฟอุ่นๆ"
+        },
+        {
+          "sentence": "도서관에서 한국 역사 책을 빌렸어요.",
+          "reading": "Doseogwaneseo Hanguk yeoksa chaegeul billyeosseoyo.",
+          "translation": "ฉันยืมหนังสือประวัติศาสตร์เกาหลีจากห้องสมุด"
+        }
+      ],
+      "cloze": {
+        "prompt": "주말에 친구와 함께 영화___ 봤어요.",
+        "answer": "를",
+        "hint": "คำนาม 영화 ไม่มีตัวสะกด"
+      }
+    },
+    {
+      "id": "kr-t1-g-004",
+      "pattern": "-이에요/예요",
+      "reading": "-ieyo / -yeyo",
+      "formula": "N (มีตัวสะกด) + 이에요 | N (ไม่มีตัวสะกด) + 예요",
+      "meaning": "เป็น / คือ (รูปสุภาพ) · Polite copula \"to be\"",
+      "explanation": "รูปผันสุภาพของ -이다 ใช้บอกว่าประธานเป็นหรือคืออะไร รูปปฏิเสธคือ -이/가 아니에요 (ไม่ใช่...) ส่วนรูปทางการคือ -입니다",
+      "examples": [
+        {
+          "sentence": "이분은 우리 회사의 새 팀장님이에요.",
+          "reading": "Ibuneun uri hoesaui sae timjangnimieyo.",
+          "translation": "ท่านนี้คือหัวหน้าทีมคนใหม่ของบริษัทเราค่ะ"
+        },
+        {
+          "sentence": "여기가 서울에서 가장 오래된 서점이에요.",
+          "reading": "Yeogiga Seoureseo gajang oraedoen seojeomieyo.",
+          "translation": "ที่นี่คือร้านหนังสือที่เก่าแก่ที่สุดในโซล"
+        }
+      ],
+      "cloze": {
+        "prompt": "제 취미는 사진 찍기___ .",
+        "answer": "예요",
+        "hint": "คำนาม 찍기 ไม่มีตัวสะกด"
+      }
+    },
+    {
+      "id": "kr-t1-g-005",
+      "pattern": "-아/어요",
+      "reading": "-a / -eoyo",
+      "formula": "สระ ㅏ/ㅗ + 아요 | สระอื่น + 어요 | 하다 -> 해요",
+      "meaning": "ลงท้ายประโยคปัจจุบันแบบสุภาพ · Polite informal present ending",
+      "explanation": "รูปลงท้ายที่ใช้บ่อยที่สุดในชีวิตประจำวันของเกาหลี ใช้ได้ทั้งประโยคบอกเล่า คำถาม (ขึ้นเสียงสูง) และคำชวน ต้องระวังกริยาผันไม่ปกติ เช่น ㅂ, ㄷ, 르, ㅡ",
+      "examples": [
+        {
+          "sentence": "매일 저녁 공원에서 삼십 분씩 걸어요.",
+          "reading": "Maeil jeonyeok gongwoneseo samsip bunssik georeoyo.",
+          "translation": "ทุกเย็นฉันเดินออกกำลังกายที่สวนสาธารณะวันละสามสิบนาที"
+        },
+        {
+          "sentence": "요즘 날씨가 아주 맑고 시원해요.",
+          "reading": "Yojeum nalssiga aju malkgo siwonhaeyo.",
+          "translation": "ช่วงนี้อากาศแจ่มใสและเย็นสบายมาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "저는 매일 밤 열한 시에 ___ . (자다)",
+        "answer": "자요",
+        "hint": "ผันกริยา 자다 เป็นรูปสุภาพ -아/어요"
+      }
+    },
+    {
+      "id": "kr-t1-g-006",
+      "pattern": "-에",
+      "reading": "-e",
+      "formula": "สถานที่/เวลา + 에 (ใช้คู่กับ 있다, 없다, 가다, 오다, 살다)",
+      "meaning": "ที่ / ไปยัง / ณ เวลา · Static location, destination & time marker",
+      "explanation": "ใช้บอกตำแหน่งที่ตั้งอยู่นิ่งๆ (책상 위에 있어요), จุดหมายปลายทางของการเคลื่อนที่ (학교에 가요), และระบุเวลาที่ชัดเจน (월요일에, 3시에) แต่ไม่ใช้กับ 오늘, 내일, 어제",
+      "examples": [
+        {
+          "sentence": "내일 오전 아홉 시에 회의가 있어요.",
+          "reading": "Naeil ojeon ahop sie hoeuiga isseoyo.",
+          "translation": "พรุ่งนี้เก้าโมงเช้ามีการประชุม"
+        },
+        {
+          "sentence": "이번 방학에 제주도에 갈 예정이에요.",
+          "reading": "Ibeon banghage Jejudoe gal yejeongieyo.",
+          "translation": "ปิดเทอมนี้วางแผนว่าจะไปเกาะเชจู"
+        }
+      ],
+      "cloze": {
+        "prompt": "고양이가 소파 아래___ 자고 있어요.",
+        "answer": "에",
+        "hint": "คำชี้ตำแหน่งที่ตั้ง (아래___)"
+      }
+    },
+    {
+      "id": "kr-t1-g-007",
+      "pattern": "-에서",
+      "reading": "-eseo",
+      "formula": "สถานที่ + 에서 + กริยาการกระทำ | จุดเริ่มต้น + 에서",
+      "meaning": "ที่ (สถานที่เกิดการกระทำ) / จาก · Location of action or starting point",
+      "explanation": "ต่างจาก -에 ตรงที่ -에서 ใช้กับสถานที่ที่มี \"การกระทำ\" เกิดขึ้น (กิน เรียน ทำงาน พบกัน) และยังแปลว่า \"จาก...\" เมื่อบอกจุดเริ่มต้นหรือประเทศที่มา",
+      "examples": [
+        {
+          "sentence": "카페에서 친구를 기다리면서 책을 읽었어요.",
+          "reading": "Kapeeseo chingureul gidarimyeonseo chaegeul ilgeosseoyo.",
+          "translation": "ฉันอ่านหนังสือระหว่างรอเพื่อนอยู่ที่คาเฟ่"
+        },
+        {
+          "sentence": "집에서 지하철역까지 걸어서 오 분 걸려요.",
+          "reading": "Jibeseo jihacheollyeokkkaji georeoseo o bun geollyeoyo.",
+          "translation": "จากบ้านถึงสถานีรถไฟใต้ดินเดินใช้เวลาห้านาที"
+        }
+      ],
+      "cloze": {
+        "prompt": "오늘 점심은 회사 근처 식당___ 먹었어요.",
+        "answer": "에서",
+        "hint": "สถานที่ที่มีการกระทำ (먹다)"
+      }
+    },
+    {
+      "id": "kr-t1-g-008",
+      "pattern": "-았/었어요",
+      "reading": "-at / -eosseoyo",
+      "formula": "สระ ㅏ/ㅗ + 았어요 | สระอื่น + 었어요 | 하다 -> 했어요",
+      "meaning": "อดีตกาลแบบสุภาพ · Polite past tense",
+      "explanation": "ใช้เล่าเหตุการณ์ที่เกิดขึ้นและเสร็จสิ้นแล้วในอดีต หลักการเลือก 았 หรือ 었 เหมือนการผัน -아/어요 ทุกประการ (เช่น 가다 -> 갔어요, 먹다 -> 먹었어요, 공부하다 -> 공부했어요)",
+      "examples": [
+        {
+          "sentence": "어제 저녁에 가족과 함께 불고기를 만들었어요.",
+          "reading": "Eoje jeonyeoge gajokgwa hamkke bulgogireul mandeureosseoyo.",
+          "translation": "เมื่อเย็นวานฉันทำบุลโกกิร่วมกับครอบครัว"
+        },
+        {
+          "sentence": "지난주에 새로 나온 전시회를 구경했어요.",
+          "reading": "Jinanjue saero naon jeonsihoereul gugyeonghaesseoyo.",
+          "translation": "สัปดาห์ที่แล้วฉันไปชมนิทรรศการที่เพิ่งเปิดใหม่"
+        }
+      ],
+      "cloze": {
+        "prompt": "어젯밤에 너무 피곤해서 일찍 ___ . (자다)",
+        "answer": "잤어요",
+        "hint": "ผัน 자다 เป็นอดีตกาลสุภาพ"
+      }
+    },
+    {
+      "id": "kr-t1-g-009",
+      "pattern": "-고",
+      "reading": "-go",
+      "formula": "V / A stem + 고",
+      "meaning": "และ / แล้วก็ (เชื่อมลักษณะหรือลำดับการกระทำ) · Listing & sequential \"and\"",
+      "explanation": "ใช้เชื่อมสองประโยคที่กล่าวถึงลักษณะคู่กัน (สูงและใจดี) หรือการกระทำสองอย่างตามลำดับเวลา (ล้างมือแล้วกินข้าว) โดยมักใส่กาลอดีต/อนาคตไว้ที่กริยาตัวท้ายสุด",
+      "examples": [
+        {
+          "sentence": "이 가방은 가볍고 색깔도 예뻐요.",
+          "reading": "I gabangeun gabyeopgo saekkkaldo yeppeoyo.",
+          "translation": "กระเป๋าใบนี้เบาและสีก็สวยด้วย"
+        },
+        {
+          "sentence": "손을 씻고 저녁을 먹으러 내려갔어요.",
+          "reading": "Soneul ssitgo jeonyeogeul meogeureo naeryeogasseoyo.",
+          "translation": "ล้างมือแล้วก็ลงไปกินข้าวเย็น"
+        }
+      ],
+      "cloze": {
+        "prompt": "아침에 일어나서 세수하___ 밥을 먹어요.",
+        "answer": "고",
+        "hint": "คำเชื่อมลำดับการกระทำ \"แล้วก็\""
+      }
+    },
+    {
+      "id": "kr-t1-g-010",
+      "pattern": "-고 싶다",
+      "reading": "-go sipda",
+      "formula": "V stem + 고 싶다 (ประธานบุรุษที่ 1/2) | V stem + 고 싶어하다 (บุรุษที่ 3)",
+      "meaning": "อยากจะ... · Expressing desire \"want to\"",
+      "explanation": "ใช้กับคำกริยาเพื่อบอกความปรารถนาของผู้พูด (I want to) หรือถามผู้ฟัง (Do you want to?) หากพูดถึงความอยากของบุคคลที่ 3 (เขา/เธอ) ต้องเปลี่ยนเป็น -고 싶어하다",
+      "examples": [
+        {
+          "sentence": "올해 겨울에는 눈이 많이 오는 곳에 가고 싶어요.",
+          "reading": "Olhae gyeoureneun nuni mani oneun gose gago sipeoyo.",
+          "translation": "หน้าหนาวปีนี้ฉันอยากไปที่ที่มีหิมะตกเยอะๆ"
+        },
+        {
+          "sentence": "동생은 유학 가서 디자인을 배우고 싶어해요.",
+          "reading": "Dongsaengeun yuhak gaseo dijaineul baeugo sipeohaeyo.",
+          "translation": "น้องอยากไปเรียนต่อต่างประเทศเพื่อเรียนดีไซน์"
+        }
+      ],
+      "cloze": {
+        "prompt": "한국에 가면 꼭 전통 시장을 구경하___ 싶어요.",
+        "answer": "고",
+        "hint": "โครงสร้าง V + ___ 싶다"
+      }
+    },
+    {
+      "id": "kr-t1-g-011",
+      "pattern": "-(으)세요",
+      "reading": "-(eu)seyo",
+      "formula": "V/A (มีตัวสะกด) + 으세요 | (ไม่มีตัวสะกด / ㄹ) + 세요",
+      "meaning": "กรุณา... / รูปยกย่องสุภาพ · Polite imperative & subject honorific",
+      "explanation": "ใช้ได้ 2 หน้าที่หลัก: 1) ขอร้องหรือสั่งอย่างสุภาพ (\"กรุณานั่งลงค่ะ\") 2) แสดงความเคารพต่อประธานที่เป็นผู้ใหญ่ (할머니께서 주무세요) กริยาราก ㄹ เช่น 만들다 ตัด ㄹ ออกเป็น 만드세요",
+      "examples": [
+        {
+          "sentence": "여기에 성함과 연락처를 적어 주세요.",
+          "reading": "Yeogie seonghamgwa yeollakcheoreul jeogeo juseyo.",
+          "translation": "กรุณาเขียนชื่อ-นามสกุลและเบอร์ติดต่อตรงนี้ครับ"
+        },
+        {
+          "sentence": "선생님께서는 매일 아침 신문을 읽으세요.",
+          "reading": "Seonsaengnimkkeseoneun maeil achim sinmuneul ilgeuseyo.",
+          "translation": "คุณครูอ่านหนังสือพิมพ์ทุกเช้า"
+        }
+      ],
+      "cloze": {
+        "prompt": "잠시만 여기에서 기다리___ .",
+        "answer": "세요",
+        "hint": "기다리다 ไม่มีตัวสะกด เติมรูปขอร้องสุภาพ"
+      }
+    },
+    {
+      "id": "kr-t1-g-012",
+      "pattern": "안 + V/A · -지 않다",
+      "reading": "an + V/A · -ji anta",
+      "formula": "안 + V/A (วางหน้า하다 -> 공부 안 해요) | V/A stem + 지 않아요",
+      "meaning": "ไม่... (ปฏิเสธทั่วไป) · General negation \"do not / is not\"",
+      "explanation": "ทั้งสองรูปแปลว่า \"ไม่\" โดย 안 นิยมในภาษาพูดและวางหน้ากริยา (สำหรับ N+하다 ต้องวางระหว่าง N กับ 하다 เช่น 운동을 안 해요) ส่วน -지 않다 ฟังดูสุภาพและเป็นทางการกว่า",
+      "examples": [
+        {
+          "sentence": "저는 매운 음식을 잘 안 먹어요.",
+          "reading": "Jeoneun maeun eumsigeul jal an meogeoyo.",
+          "translation": "ฉันไม่ค่อยกินอาหารเผ็ดค่ะ"
+        },
+        {
+          "sentence": "오늘 시험 문제가 생각보다 어렵지 않았어요.",
+          "reading": "Oneul siheom munjega saenggakboda eoryeopji anasseoyo.",
+          "translation": "ข้อสอบวันนี้ไม่ได้ยากอย่างที่คิดไว้"
+        }
+      ],
+      "cloze": {
+        "prompt": "이 옷은 가격에 비해 품질이 나쁘___ 않아요.",
+        "answer": "지",
+        "hint": "รูปปฏิเสธ V/A + ___ 않다"
+      }
+    }
+  ]
+}

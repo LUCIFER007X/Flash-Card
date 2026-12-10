@@ -1,0 +1,2966 @@
+{
+  "levelId": "jp-n3",
+  "languageId": "jp",
+  "count": 101,
+  "entries": [
+    {
+      "id": "jp-n3-g-001",
+      "pattern": "〜わけだ",
+      "reading": "wake da",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + という + わけだ",
+      "meaning": "no wonder; that's why; it follows that",
+      "explanation": "States a conclusion that follows naturally from known facts, often with a feeling of 'now I understand'. Often preceded by だから, それで or どうりで.",
+      "examples": [
+        {
+          "sentence": "三年も中国に住んでいたんですか。だから中国語が上手なわけですね。",
+          "reading": "{三|さん}{年|ねん}も{中国|ちゅうごく}に{住|す}んでいたんですか。だから{中国|ちゅうごく}{語|ご}が{上手|じょうず}なわけですね。",
+          "translation": "You lived in China for three years? That's why your Chinese is so good."
+        },
+        {
+          "sentence": "窓が全部開いている。どうりで寒いわけだ。",
+          "reading": "{窓|まど}が{全部|ぜんぶ}{開|あ}いている。どうりで{寒|さむ}いわけだ。",
+          "translation": "All the windows are open. No wonder it's cold."
+        },
+        {
+          "sentence": "この本は三百ページだから、一日に二十ページ読めば、十五日で読み終わるわけだ。",
+          "reading": "この{本|ほん}は{三百|さんびゃく}ページだから、{一|いち}{日|にち}に{二|に}{十|じゅう}ページ{読|よ}めば、{十|じゅう}{五|ご}{日|にち}で{読|よ}み{終|お}わるわけだ。",
+          "translation": "This book has 300 pages, so if I read twenty pages a day, that means I'll finish it in fifteen days."
+        }
+      ],
+      "cloze": {
+        "prompt": "窓が全部開いている。どうりで寒い___。",
+        "answer": "わけだ",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + という + わけだ"
+      }
+    },
+    {
+      "id": "jp-n3-g-002",
+      "pattern": "〜わけではない",
+      "reading": "wake de wa nai",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + という + わけではない",
+      "meaning": "it doesn't mean that; it's not that; not necessarily",
+      "explanation": "A partial or soft denial of what the listener might assume. Often with いつも, 全部 or 必ずしも. Not the same as 〜わけがない, which flatly rules something out.",
+      "examples": [
+        {
+          "sentence": "料理が嫌いなわけではないが、毎日作る時間がない。",
+          "reading": "{料理|りょうり}が{嫌|きら}いなわけではないが、{毎日|まいにち}{作|つく}る{時間|じかん}がない。",
+          "translation": "It's not that I dislike cooking, but I don't have time to cook every day."
+        },
+        {
+          "sentence": "値段が高ければおいしいというわけではない。",
+          "reading": "{値段|ねだん}が{高|たか}ければおいしいというわけではない。",
+          "translation": "Just because something is expensive doesn't mean it tastes good."
+        },
+        {
+          "sentence": "全然分からないわけではありませんが、もう少しゆっくり話していただけますか。",
+          "reading": "{全然|ぜんぜん}{分|わ}からないわけではありませんが、もう{少|すこ}しゆっくり{話|はな}していただけますか。",
+          "translation": "It's not that I don't understand at all, but could you speak a little more slowly?"
+        }
+      ],
+      "cloze": {
+        "prompt": "料理が嫌いな___が、毎日作る時間がない。",
+        "answer": "わけではない",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + という + わけではない"
+      }
+    },
+    {
+      "id": "jp-n3-g-003",
+      "pattern": "〜わけがない",
+      "reading": "wake ga nai",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + わけがない",
+      "meaning": "there's no way that; cannot possibly",
+      "explanation": "The speaker's strong conviction that something is impossible. Casual: 〜わけない. Close to 〜はずがない, but sounds more emotional and less based on reasoning.",
+      "examples": [
+        {
+          "sentence": "こんなに練習したんだから、負けるわけがない。",
+          "reading": "こんなに{練習|れんしゅう}したんだから、{負|ま}けるわけがない。",
+          "translation": "We've practiced this hard, so there's no way we'll lose."
+        },
+        {
+          "sentence": "あんなにまじめな人が、約束を忘れるわけがありません。",
+          "reading": "あんなにまじめな{人|ひと}が、{約束|やくそく}を{忘|わす}れるわけがありません。",
+          "translation": "There's no way someone that conscientious would forget a promise."
+        },
+        {
+          "sentence": "一日で漢字を百個覚えるなんて、できるわけがないよ。",
+          "reading": "{一|いち}{日|にち}で{漢字|かんじ}を{百|ひゃく}{個|こ}{覚|おぼ}えるなんて、できるわけがないよ。",
+          "translation": "Learn a hundred kanji in one day? There's no way you can do that."
+        }
+      ],
+      "cloze": {
+        "prompt": "こんなに練習したんだから、負ける___。",
+        "answer": "わけがない",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + の + わけがない"
+      }
+    },
+    {
+      "id": "jp-n3-g-004",
+      "pattern": "〜わけにはいかない",
+      "reading": "wake ni wa ikanai",
+      "formula": "Verb-dict / Verb-nai + わけにはいかない",
+      "meaning": "can't afford to; can't very well; must not (for social or moral reasons)",
+      "explanation": "The action is physically possible but ruled out by duty, circumstances or common sense. 〜ないわけにはいかない means 'have to; can't avoid doing'.",
+      "examples": [
+        {
+          "sentence": "明日は大事な会議があるから、休むわけにはいかない。",
+          "reading": "{明日|あした}は{大事|だいじ}な{会議|かいぎ}があるから、{休|やす}むわけにはいかない。",
+          "translation": "There's an important meeting tomorrow, so I can't afford to take the day off."
+        },
+        {
+          "sentence": "友達に頼まれたことだから、断るわけにはいかなかった。",
+          "reading": "{友達|ともだち}に{頼|たの}まれたことだから、{断|ことわ}るわけにはいかなかった。",
+          "translation": "It was a favor my friend had asked, so I couldn't very well say no."
+        },
+        {
+          "sentence": "招待されたのだから、パーティーに行かないわけにはいかない。",
+          "reading": "{招待|しょうたい}されたのだから、パーティーに{行|い}かないわけにはいかない。",
+          "translation": "I was invited, so I can't not go to the party."
+        }
+      ],
+      "cloze": {
+        "prompt": "明日は大事な会議があるから、休む___。",
+        "answer": "わけにはいかない",
+        "hint": "Verb-dict / Verb-nai + わけにはいかない"
+      }
+    },
+    {
+      "id": "jp-n3-g-005",
+      "pattern": "〜ものだ",
+      "reading": "mono da",
+      "formula": "Verb-dict / Verb-ta / i-Adj / na-Adj + な + ものだ",
+      "meaning": "it's natural that; one should; used to (nostalgia); how ...! (deep feeling)",
+      "explanation": "Main uses: general truth or natural tendency, a social norm (should), a nostalgic past habit with 〜たものだ, and deep feeling (時間がたつのは早いものだ). Casual: 〜もんだ.",
+      "examples": [
+        {
+          "sentence": "子どものころは、この川でよく泳いだものだ。",
+          "reading": "{子|こ}どものころは、この{川|かわ}でよく{泳|およ}いだものだ。",
+          "translation": "When I was a child, I used to swim in this river a lot."
+        },
+        {
+          "sentence": "新しい環境に慣れるには、時間がかかるものだ。",
+          "reading": "{新|あたら}しい{環境|かんきょう}に{慣|な}れるには、{時間|じかん}がかかるものだ。",
+          "translation": "It naturally takes time to get used to a new environment."
+        },
+        {
+          "sentence": "目上の人には敬語を使うものだ。",
+          "reading": "{目上|めうえ}の{人|ひと}には{敬語|けいご}を{使|つか}うものだ。",
+          "translation": "You're supposed to use honorific language with your superiors."
+        }
+      ],
+      "cloze": {
+        "prompt": "子どものころは、この川でよく泳いだ___。",
+        "answer": "ものだ",
+        "hint": "Verb-dict / Verb-ta / i-Adj / na-Adj + な + ものだ"
+      }
+    },
+    {
+      "id": "jp-n3-g-006",
+      "pattern": "〜ものではない",
+      "reading": "mono de wa nai",
+      "formula": "Verb-dict + ものではない",
+      "meaning": "one shouldn't; it's not right to",
+      "explanation": "Advice based on common sense or social norms, often from an older person. Casual: 〜もんじゃない. Sounds more like general wisdom than 〜べきではない.",
+      "examples": [
+        {
+          "sentence": "人の失敗を笑うものではない。",
+          "reading": "{人|ひと}の{失敗|しっぱい}を{笑|わら}うものではない。",
+          "translation": "You shouldn't laugh at other people's mistakes."
+        },
+        {
+          "sentence": "出された食べ物を残すものじゃないよ。",
+          "reading": "{出|だ}された{食|た}べ{物|もの}を{残|のこ}すものじゃないよ。",
+          "translation": "You shouldn't leave food that's been served to you."
+        },
+        {
+          "sentence": "夜遅くに人の家に電話をかけるものではありません。",
+          "reading": "{夜|よる}{遅|おそ}くに{人|ひと}の{家|いえ}に{電話|でんわ}をかけるものではありません。",
+          "translation": "One shouldn't phone someone's home late at night."
+        }
+      ],
+      "cloze": {
+        "prompt": "人の失敗を笑う___。",
+        "answer": "ものではない",
+        "hint": "Verb-dict + ものではない"
+      }
+    },
+    {
+      "id": "jp-n3-g-007",
+      "pattern": "〜もの / 〜もん",
+      "reading": "mono / mon",
+      "formula": "Sentence + もの / もん",
+      "meaning": "because (casual excuse or self-justification)",
+      "explanation": "Sounds pouty or self-justifying; often begins with だって. もん is more colloquial. Used by children and among close friends; avoid at work.",
+      "examples": [
+        {
+          "sentence": "「どうして食べないの？」「だって、ピーマン嫌いなんだもん。」",
+          "reading": "「どうして{食|た}べないの？」「だって、ピーマン{嫌|きら}いなんだもん。」",
+          "translation": "'Why aren't you eating?' 'Because I hate green peppers!'"
+        },
+        {
+          "sentence": "一人で行けるよ。もう子どもじゃないもん。",
+          "reading": "{一人|ひとり}で{行|い}けるよ。もう{子|こ}どもじゃないもん。",
+          "translation": "I can go by myself. I'm not a kid anymore!"
+        },
+        {
+          "sentence": "ケーキ、全部食べちゃった。だって、すごくおいしかったんだもん。",
+          "reading": "ケーキ、{全部|ぜんぶ}{食|た}べちゃった。だって、すごくおいしかったんだもん。",
+          "translation": "I ate the whole cake. Well, it was just so good!"
+        }
+      ],
+      "cloze": {
+        "prompt": "「どうして食べないの？」「だって、ピーマン嫌いなんだ___。」",
+        "answer": "もん",
+        "hint": "Sentence + もの / もん"
+      }
+    },
+    {
+      "id": "jp-n3-g-008",
+      "pattern": "〜ものだから / 〜もので",
+      "reading": "mono dakara / mono de",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + な + ものだから / もので",
+      "meaning": "because; since (explaining or excusing a situation)",
+      "explanation": "Explains or excuses something that wasn't fully under the speaker's control. The main clause can't be a command or request. もので is common in polite apologies.",
+      "examples": [
+        {
+          "sentence": "道がすごく混んでいたものだから、約束の時間に間に合わなかった。",
+          "reading": "{道|みち}がすごく{混|こ}んでいたものだから、{約束|やくそく}の{時間|じかん}に{間|ま}に{合|あ}わなかった。",
+          "translation": "The roads were really crowded, so I couldn't make it on time."
+        },
+        {
+          "sentence": "すみません、急いでいたもので、書類を持ってくるのを忘れてしまいました。",
+          "reading": "すみません、{急|いそ}いでいたもので、{書類|しょるい}を{持|も}ってくるのを{忘|わす}れてしまいました。",
+          "translation": "I'm sorry, I was in such a hurry that I forgot to bring the documents."
+        },
+        {
+          "sentence": "初めての海外旅行だったものだから、見るものすべてが珍しかった。",
+          "reading": "{初|はじ}めての{海外|かいがい}{旅行|りょこう}だったものだから、{見|み}るものすべてが{珍|めずら}しかった。",
+          "translation": "It was my first trip abroad, so everything I saw seemed new."
+        }
+      ],
+      "cloze": {
+        "prompt": "道がすごく混んでいた___、約束の時間に間に合わなかった。",
+        "answer": "ものだから",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + な + ものだから / もので"
+      }
+    },
+    {
+      "id": "jp-n3-g-009",
+      "pattern": "〜ことだ",
+      "reading": "koto da",
+      "formula": "Verb-dict / Verb-nai + ことだ",
+      "meaning": "should; the best thing is to (advice)",
+      "explanation": "Personal advice from someone in a position to give it (teacher, parent, senior). Not used toward superiors. Compare 〜ものだ, which appeals to general norms.",
+      "examples": [
+        {
+          "sentence": "日本語が上手になりたいなら、毎日少しずつでも話すことだ。",
+          "reading": "{日本語|にほんご}が{上手|じょうず}になりたいなら、{毎日|まいにち}{少|すこ}しずつでも{話|はな}すことだ。",
+          "translation": "If you want to get good at Japanese, you should speak it every day, even just a little."
+        },
+        {
+          "sentence": "風邪を早く治したければ、無理をしないでゆっくり休むことです。",
+          "reading": "{風邪|かぜ}を{早|はや}く{治|なお}したければ、{無理|むり}をしないでゆっくり{休|やす}むことです。",
+          "translation": "If you want to get over your cold quickly, the best thing is not to push yourself and to rest well."
+        },
+        {
+          "sentence": "人の話は最後までよく聞くことだ。",
+          "reading": "{人|ひと}の{話|はなし}は{最後|さいご}までよく{聞|き}くことだ。",
+          "translation": "You should always listen carefully to what people say, right to the end."
+        }
+      ],
+      "cloze": {
+        "prompt": "日本語が上手になりたいなら、毎日少しずつでも話す___。",
+        "answer": "ことだ",
+        "hint": "Verb-dict / Verb-nai + ことだ"
+      }
+    },
+    {
+      "id": "jp-n3-g-010",
+      "pattern": "〜ことはない",
+      "reading": "koto wa nai",
+      "formula": "Verb-dict + ことはない",
+      "meaning": "there's no need to; don't have to",
+      "explanation": "Reassures or advises that something is unnecessary. Don't confuse with 〜たことはない ('have never done').",
+      "examples": [
+        {
+          "sentence": "簡単な手術ですから、そんなに心配することはありませんよ。",
+          "reading": "{簡単|かんたん}な{手術|しゅじゅつ}ですから、そんなに{心配|しんぱい}することはありませんよ。",
+          "translation": "It's a simple operation, so there's no need to worry so much."
+        },
+        {
+          "sentence": "駅までは歩いて五分だから、タクシーを使うことはない。",
+          "reading": "{駅|えき}までは{歩|ある}いて{五|ご}{分|ふん}だから、タクシーを{使|つか}うことはない。",
+          "translation": "The station is a five-minute walk, so there's no need to take a taxi."
+        },
+        {
+          "sentence": "一回失敗したくらいで、あきらめることはないよ。",
+          "reading": "{一回|いっかい}{失敗|しっぱい}したくらいで、あきらめることはないよ。",
+          "translation": "There's no need to give up just because you failed once."
+        }
+      ],
+      "cloze": {
+        "prompt": "駅までは歩いて五分だから、タクシーを使う___。",
+        "answer": "ことはない",
+        "hint": "Verb-dict + ことはない"
+      }
+    },
+    {
+      "id": "jp-n3-g-011",
+      "pattern": "〜ことにしている",
+      "reading": "koto ni shite iru",
+      "formula": "Verb-dict / Verb-nai + ことにしている",
+      "meaning": "make it a rule to; make a point of",
+      "explanation": "A personal rule the speaker (or subject) decided on and keeps. Compare 〜ことになっている, a rule or plan set by others.",
+      "examples": [
+        {
+          "sentence": "健康のために、週に三回はジムに通うことにしている。",
+          "reading": "{健康|けんこう}のために、{週|しゅう}に{三|さん}{回|かい}はジムに{通|かよ}うことにしている。",
+          "translation": "For my health, I make it a rule to go to the gym at least three times a week."
+        },
+        {
+          "sentence": "夜十時以降は、スマホを見ないことにしています。",
+          "reading": "{夜|よる}{十|じゅう}{時|じ}{以降|いこう}は、スマホを{見|み}ないことにしています。",
+          "translation": "I make a point of not looking at my phone after 10 p.m."
+        },
+        {
+          "sentence": "父は、給料日には家族を外食に連れていくことにしている。",
+          "reading": "{父|ちち}は、{給料|きゅうりょう}{日|び}には{家族|かぞく}を{外食|がいしょく}に{連|つ}れていくことにしている。",
+          "translation": "My dad makes a point of taking the family out to eat on payday."
+        }
+      ],
+      "cloze": {
+        "prompt": "健康のために、週に三回はジムに通う___。",
+        "answer": "ことにしている",
+        "hint": "Verb-dict / Verb-nai + ことにしている"
+      }
+    },
+    {
+      "id": "jp-n3-g-012",
+      "pattern": "〜ことになっている",
+      "reading": "koto ni natte iru",
+      "formula": "Verb-dict / Verb-nai + ことになっている",
+      "meaning": "it has been arranged that; it's the rule that; be supposed to",
+      "explanation": "Rules, customs or plans decided by others (a company, school, society), not a personal choice. Compare 〜ことにしている.",
+      "examples": [
+        {
+          "sentence": "この寮では、夜十一時までに戻ることになっている。",
+          "reading": "この{寮|りょう}では、{夜|よる}{十|じゅう}{一|いち}{時|じ}までに{戻|もど}ることになっている。",
+          "translation": "In this dorm, you're supposed to be back by 11 p.m."
+        },
+        {
+          "sentence": "来月から大阪の支社で働くことになっています。",
+          "reading": "{来月|らいげつ}から{大阪|おおさか}の{支社|ししゃ}で{働|はたら}くことになっています。",
+          "translation": "It's been arranged that I'll work at the Osaka branch from next month."
+        },
+        {
+          "sentence": "図書館の中では、飲み物を飲んではいけないことになっている。",
+          "reading": "{図書館|としょかん}の{中|なか}では、{飲|の}み{物|もの}を{飲|の}んではいけないことになっている。",
+          "translation": "The rules say you can't have drinks inside the library."
+        }
+      ],
+      "cloze": {
+        "prompt": "この寮では、夜十一時までに戻る___。",
+        "answer": "ことになっている",
+        "hint": "Verb-dict / Verb-nai + ことになっている"
+      }
+    },
+    {
+      "id": "jp-n3-g-013",
+      "pattern": "〜こと（instruction）",
+      "reading": "koto (instruction)",
+      "formula": "Verb-dict / Verb-nai + こと",
+      "meaning": "must; do (written rule or instruction)",
+      "explanation": "Ends a sentence with こと to state a rule. Found in notices, regulations and teacher-to-student instructions. Impersonal; not used toward superiors.",
+      "examples": [
+        {
+          "sentence": "レポートは、来週の金曜日までに提出すること。",
+          "reading": "レポートは、{来週|らいしゅう}の{金曜日|きんようび}までに{提出|ていしゅつ}すること。",
+          "translation": "Reports must be submitted by next Friday."
+        },
+        {
+          "sentence": "図書館の本に、線を引かないこと。",
+          "reading": "{図書館|としょかん}の{本|ほん}に、{線|せん}を{引|ひ}かないこと。",
+          "translation": "Do not draw lines in library books."
+        },
+        {
+          "sentence": "試験中は、スマホの電源を切っておくこと。",
+          "reading": "{試験|しけん}{中|ちゅう}は、スマホの{電源|でんげん}を{切|き}っておくこと。",
+          "translation": "Keep your phone switched off during the exam."
+        }
+      ],
+      "cloze": {
+        "prompt": "レポートは、来週の金曜日までに提出する___。",
+        "answer": "こと",
+        "hint": "Verb-dict / Verb-nai + こと"
+      }
+    },
+    {
+      "id": "jp-n3-g-014",
+      "pattern": "〜ように言う / 〜ように頼む",
+      "reading": "〜ようにいう / 〜ようにたのむ (you ni iu / you ni tanomu)",
+      "formula": "Verb-dict / Verb-nai + ように言う / ように頼む",
+      "meaning": "tell someone to do; ask someone to do (reported command or request)",
+      "explanation": "Reports an instruction or request indirectly. Works with other verbs too: 伝える, 注意する, お願いする. Direct-quote version: 「〜てください」と言う.",
+      "examples": [
+        {
+          "sentence": "医者に、お酒を飲みすぎないように言われた。",
+          "reading": "{医者|いしゃ}に、お{酒|さけ}を{飲|の}みすぎないように{言|い}われた。",
+          "translation": "My doctor told me not to drink too much."
+        },
+        {
+          "sentence": "隣の部屋の人に、夜は音楽の音を小さくするように頼んだ。",
+          "reading": "{隣|となり}の{部屋|へや}の{人|ひと}に、{夜|よる}は{音楽|おんがく}の{音|おと}を{小|ちい}さくするように{頼|たの}んだ。",
+          "translation": "I asked the person next door to turn their music down at night."
+        },
+        {
+          "sentence": "山下さんに、明日の会議に遅れないように伝えてください。",
+          "reading": "{山下|やました}さんに、{明日|あした}の{会議|かいぎ}に{遅|おく}れないように{伝|つた}えてください。",
+          "translation": "Please tell Ms. Yamashita not to be late for tomorrow's meeting."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-015",
+      "pattern": "〜ようとする",
+      "reading": "you to suru",
+      "formula": "Verb-volitional + とする",
+      "meaning": "try to; attempt to; be about to",
+      "explanation": "Often an attempt that fails or is interrupted. 〜ようとしない = 'won't even try' (unwillingness). Compare 〜てみる, which means actually doing something to see how it goes.",
+      "examples": [
+        {
+          "sentence": "ドアを開けようとしたが、鍵がかかっていて開かなかった。",
+          "reading": "ドアを{開|あ}けようとしたが、{鍵|かぎ}がかかっていて{開|あ}かなかった。",
+          "translation": "I tried to open the door, but it was locked and wouldn't open."
+        },
+        {
+          "sentence": "家を出ようとしたとき、急に雨が降り出した。",
+          "reading": "{家|いえ}を{出|で}ようとしたとき、{急|きゅう}に{雨|あめ}が{降|ふ}り{出|だ}した。",
+          "translation": "Just as I was about to leave the house, it suddenly started to rain."
+        },
+        {
+          "sentence": "弟は何度注意しても、部屋を片付けようとしない。",
+          "reading": "{弟|おとうと}は{何|なん}{度|ど}{注意|ちゅうい}しても、{部屋|へや}を{片付|かたづ}けようとしない。",
+          "translation": "No matter how many times I tell him, my younger brother won't even try to tidy his room."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-016",
+      "pattern": "〜そうにない / 〜そうもない",
+      "reading": "sou ni nai / sou mo nai",
+      "formula": "Verb-stem + そうにない / そうもない",
+      "meaning": "unlikely to; doesn't look like it will",
+      "explanation": "Negative of the appearance 〜そうだ with verbs, based on what the speaker observes. More emphatic: 〜そうにもない. With adjectives use 〜なさそうだ instead.",
+      "examples": [
+        {
+          "sentence": "この雨は、夕方までやみそうにない。",
+          "reading": "この{雨|あめ}は、{夕方|ゆうがた}までやみそうにない。",
+          "translation": "This rain doesn't look like it will stop before evening."
+        },
+        {
+          "sentence": "仕事が多すぎて、今日中には終わりそうもない。",
+          "reading": "{仕事|しごと}が{多|おお}すぎて、{今日中|きょうじゅう}には{終|お}わりそうもない。",
+          "translation": "I have way too much work; it doesn't look like I'll finish today."
+        },
+        {
+          "sentence": "こんなにたくさんの料理、二人では食べきれそうにないね。",
+          "reading": "こんなにたくさんの{料理|りょうり}、{二人|ふたり}では{食|た}べきれそうにないね。",
+          "translation": "It doesn't look like the two of us will be able to finish all this food."
+        }
+      ],
+      "cloze": {
+        "prompt": "この雨は、夕方までやみ___。",
+        "answer": "そうにない",
+        "hint": "Verb-stem + そうにない / そうもない"
+      }
+    },
+    {
+      "id": "jp-n3-g-017",
+      "pattern": "〜一方だ",
+      "reading": "〜いっぽうだ (ippou da)",
+      "formula": "Verb-dict + 一方だ",
+      "meaning": "keep on -ing; more and more (change in one direction)",
+      "explanation": "Steady change in one direction, usually (not always) for the worse. Used with verbs of change such as 増える, 減る, 上がる, 悪くなる.",
+      "examples": [
+        {
+          "sentence": "この町の人口は、減る一方だ。",
+          "reading": "この{町|まち}の{人口|じんこう}は、{減|へ}る{一方|いっぽう}だ。",
+          "translation": "This town's population just keeps on shrinking."
+        },
+        {
+          "sentence": "物価は上がる一方なのに、給料は全然上がらない。",
+          "reading": "{物価|ぶっか}は{上|あ}がる{一方|いっぽう}なのに、{給料|きゅうりょう}は{全然|ぜんぜん}{上|あ}がらない。",
+          "translation": "Prices keep going up and up, yet my salary doesn't rise at all."
+        },
+        {
+          "sentence": "勉強をさぼっていたら、成績は下がる一方だった。",
+          "reading": "{勉強|べんきょう}をさぼっていたら、{成績|せいせき}は{下|さ}がる{一方|いっぽう}だった。",
+          "translation": "Since I kept skipping my studies, my grades just kept dropping."
+        }
+      ],
+      "cloze": {
+        "prompt": "この町の人口は、減る___。",
+        "answer": "一方だ",
+        "hint": "Verb-dict + 一方だ"
+      }
+    },
+    {
+      "id": "jp-n3-g-018",
+      "pattern": "〜一方で",
+      "reading": "〜いっぽうで (ippou de)",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + である + 一方で",
+      "meaning": "while; on the other hand; at the same time",
+      "explanation": "Presents two sides of one thing, or two parallel activities. Compare 〜に対して, which contrasts two different subjects.",
+      "examples": [
+        {
+          "sentence": "インターネットは便利な一方で、危険な面もある。",
+          "reading": "インターネットは{便利|べんり}な{一方|いっぽう}で、{危険|きけん}な{面|めん}もある。",
+          "translation": "The internet is convenient, but on the other hand it has its dangers."
+        },
+        {
+          "sentence": "この会社は給料が高い一方で、休みがとても少ない。",
+          "reading": "この{会社|かいしゃ}は{給料|きゅうりょう}が{高|たか}い{一方|いっぽう}で、{休|やす}みがとても{少|すく}ない。",
+          "translation": "This company pays well, but on the other hand there are very few days off."
+        },
+        {
+          "sentence": "彼女は会社で働く一方で、夜は大学院に通っている。",
+          "reading": "{彼女|かのじょ}は{会社|かいしゃ}で{働|はたら}く{一方|いっぽう}で、{夜|よる}は{大学院|だいがくいん}に{通|かよ}っている。",
+          "translation": "While working at a company, she also attends graduate school in the evenings."
+        }
+      ],
+      "cloze": {
+        "prompt": "インターネットは便利な___、危険な面もある。",
+        "answer": "一方で",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + である + 一方で"
+      }
+    },
+    {
+      "id": "jp-n3-g-019",
+      "pattern": "〜に対して",
+      "reading": "〜にたいして (ni taishite)",
+      "formula": "Noun + に対して / Noun + に対する + Noun / Verb-plain / i-Adj / na-Adj + な + のに対して",
+      "meaning": "toward; against; in contrast to",
+      "explanation": "Marks the target of an action, attitude or feeling, or contrasts two things. Compare 〜について, which marks the topic being discussed rather than a target.",
+      "examples": [
+        {
+          "sentence": "お客様に対して、そんな言い方をしてはいけない。",
+          "reading": "お{客様|きゃくさま}に{対|たい}して、そんな{言|い}い{方|かた}をしてはいけない。",
+          "translation": "You mustn't speak like that to a customer."
+        },
+        {
+          "sentence": "新しい税金に対する反対の声が高まっている。",
+          "reading": "{新|あたら}しい{税金|ぜいきん}に{対|たい}する{反対|はんたい}の{声|こえ}が{高|たか}まっている。",
+          "translation": "Opposition to the new tax is growing."
+        },
+        {
+          "sentence": "東京は晴れているのに対して、大阪は朝から大雨だ。",
+          "reading": "{東京|とうきょう}は{晴|は}れているのに{対|たい}して、{大阪|おおさか}は{朝|あさ}から{大雨|おおあめ}だ。",
+          "translation": "Whereas it's sunny in Tokyo, it's been pouring in Osaka since morning."
+        }
+      ],
+      "cloze": {
+        "prompt": "お客様___、そんな言い方をしてはいけない。",
+        "answer": "に対して",
+        "hint": "Noun + に対して / Noun + に対する + Noun / Verb-plain / i-Adj / na-Adj + な + のに対して"
+      }
+    },
+    {
+      "id": "jp-n3-g-020",
+      "pattern": "〜について",
+      "reading": "ni tsuite",
+      "formula": "Noun + について / Noun + についての + Noun",
+      "meaning": "about; concerning; regarding",
+      "explanation": "Marks the topic of speaking, thinking or research. More formal: 〜に関して. Compare 〜に対して (the target of an attitude or action).",
+      "examples": [
+        {
+          "sentence": "今日の授業では、日本の食文化について話し合いました。",
+          "reading": "{今日|きょう}の{授業|じゅぎょう}では、{日本|にほん}の{食|しょく}{文化|ぶんか}について{話|はな}し{合|あ}いました。",
+          "translation": "In today's class, we discussed Japanese food culture."
+        },
+        {
+          "sentence": "新しい商品についての質問は、こちらのメールアドレスまでお送りください。",
+          "reading": "{新|あたら}しい{商品|しょうひん}についての{質問|しつもん}は、こちらのメールアドレスまでお{送|おく}りください。",
+          "translation": "Please send any questions about the new product to this email address."
+        },
+        {
+          "sentence": "その事件について、警察はまだ何も発表していない。",
+          "reading": "その{事件|じけん}について、{警察|けいさつ}はまだ{何|なに}も{発表|はっぴょう}していない。",
+          "translation": "The police haven't announced anything about the incident yet."
+        }
+      ],
+      "cloze": {
+        "prompt": "今日の授業では、日本の食文化___話し合いました。",
+        "answer": "について",
+        "hint": "Noun + について / Noun + についての + Noun"
+      }
+    },
+    {
+      "id": "jp-n3-g-021",
+      "pattern": "〜によって / 〜による",
+      "reading": "ni yotte / ni yoru",
+      "formula": "Noun + によって / Noun + による + Noun",
+      "meaning": "by (agent); by means of; due to; depending on",
+      "explanation": "Uses: agent of a passive (formal, for creating or discovering), cause, means, and 'varies by'. 〜によっては = 'in some cases, depending on'.",
+      "examples": [
+        {
+          "sentence": "この橋は、有名な建築家によって設計された。",
+          "reading": "この{橋|はし}は、{有名|ゆうめい}な{建築|けんちく}{家|か}によって{設計|せっけい}された。",
+          "translation": "This bridge was designed by a famous architect."
+        },
+        {
+          "sentence": "台風による被害は、まだ正確には分かっていない。",
+          "reading": "{台風|たいふう}による{被害|ひがい}は、まだ{正確|せいかく}には{分|わ}かっていない。",
+          "translation": "The full extent of the damage caused by the typhoon is still unknown."
+        },
+        {
+          "sentence": "国によって、食事のマナーはずいぶん違う。",
+          "reading": "{国|くに}によって、{食事|しょくじ}のマナーはずいぶん{違|ちが}う。",
+          "translation": "Table manners differ quite a lot from country to country."
+        }
+      ],
+      "cloze": {
+        "prompt": "この橋は、有名な建築家___設計された。",
+        "answer": "によって",
+        "hint": "Noun + によって / Noun + による + Noun"
+      }
+    },
+    {
+      "id": "jp-n3-g-022",
+      "pattern": "〜によると / 〜によれば",
+      "reading": "ni yoru to / ni yoreba",
+      "formula": "Noun + によると / Noun + によれば",
+      "meaning": "according to",
+      "explanation": "Names the source of information. The sentence usually ends in a hearsay expression such as 〜そうだ, 〜らしい or 〜ということだ.",
+      "examples": [
+        {
+          "sentence": "天気予報によると、週末は大雪になるそうだ。",
+          "reading": "{天気|てんき}{予報|よほう}によると、{週末|しゅうまつ}は{大雪|おおゆき}になるそうだ。",
+          "translation": "According to the weather forecast, there's going to be heavy snow this weekend."
+        },
+        {
+          "sentence": "ニュースによれば、事故の原因はまだ分かっていないらしい。",
+          "reading": "ニュースによれば、{事故|じこ}の{原因|げんいん}はまだ{分|わ}かっていないらしい。",
+          "translation": "According to the news, the cause of the accident still isn't known."
+        },
+        {
+          "sentence": "姉の話によると、あのレストランは予約がないと入れないということだ。",
+          "reading": "{姉|あね}の{話|はなし}によると、あのレストランは{予約|よやく}がないと{入|はい}れないということだ。",
+          "translation": "According to my sister, you can't get into that restaurant without a reservation."
+        }
+      ],
+      "cloze": {
+        "prompt": "天気予報___、週末は大雪になるそうだ。",
+        "answer": "によると",
+        "hint": "Noun + によると / Noun + によれば"
+      }
+    },
+    {
+      "id": "jp-n3-g-023",
+      "pattern": "〜ばかりでなく",
+      "reading": "bakari de naku",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + ばかりでなく",
+      "meaning": "not only ... but also",
+      "explanation": "Same meaning as 〜だけでなく but a little more formal. The second part usually contains も or まで.",
+      "examples": [
+        {
+          "sentence": "この映画は子どもばかりでなく、大人も楽しめる。",
+          "reading": "この{映画|えいが}は{子|こ}どもばかりでなく、{大人|おとな}も{楽|たの}しめる。",
+          "translation": "Not only children but adults too can enjoy this film."
+        },
+        {
+          "sentence": "新しいスマホは画面が大きいばかりでなく、電池も長持ちする。",
+          "reading": "{新|あたら}しいスマホは{画面|がめん}が{大|おお}きいばかりでなく、{電池|でんち}も{長持|ながも}ちする。",
+          "translation": "The new smartphone not only has a big screen, its battery lasts a long time too."
+        },
+        {
+          "sentence": "運動は体にいいばかりでなく、ストレスを減らす効果もある。",
+          "reading": "{運動|うんどう}は{体|からだ}にいいばかりでなく、ストレスを{減|へ}らす{効果|こうか}もある。",
+          "translation": "Exercise is not only good for your body, it also helps reduce stress."
+        }
+      ],
+      "cloze": {
+        "prompt": "この映画は子ども___、大人も楽しめる。",
+        "answer": "ばかりでなく",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + ばかりでなく"
+      }
+    },
+    {
+      "id": "jp-n3-g-024",
+      "pattern": "〜だけでなく",
+      "reading": "dake de naku",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + だけでなく",
+      "meaning": "not only ... but also",
+      "explanation": "Common in both speech and writing. Casual: 〜だけじゃなくて. Slightly less formal than 〜ばかりでなく.",
+      "examples": [
+        {
+          "sentence": "この店は料理がおいしいだけでなく、値段も安い。",
+          "reading": "この{店|みせ}は{料理|りょうり}がおいしいだけでなく、{値段|ねだん}も{安|やす}い。",
+          "translation": "This restaurant not only has delicious food, it's cheap too."
+        },
+        {
+          "sentence": "地震の後、水だけでなく電気も止まってしまった。",
+          "reading": "{地震|じしん}の{後|あと}、{水|みず}だけでなく{電気|でんき}も{止|と}まってしまった。",
+          "translation": "After the earthquake, not only the water but also the electricity was cut off."
+        },
+        {
+          "sentence": "彼女は歌が上手なだけでなく、自分で曲も作っている。",
+          "reading": "{彼女|かのじょ}は{歌|うた}が{上手|じょうず}なだけでなく、{自分|じぶん}で{曲|きょく}も{作|つく}っている。",
+          "translation": "She not only sings well but also writes her own songs."
+        }
+      ],
+      "cloze": {
+        "prompt": "この店は料理がおいしい___、値段も安い。",
+        "answer": "だけでなく",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + だけでなく"
+      }
+    },
+    {
+      "id": "jp-n3-g-025",
+      "pattern": "〜も〜ば〜も",
+      "reading": "mo ... ba ... mo",
+      "formula": "Noun + も + Verb-ba + Noun + も / Noun + も + i-Adj stem + ければ + Noun + も",
+      "meaning": "both ... and ...; not only ... but also",
+      "explanation": "Lists two facts of the same kind for emphasis; contrasting pairs (いいときも悪いときも) are very common. Compare 〜し, which lists reasons.",
+      "examples": [
+        {
+          "sentence": "彼女は歌も歌えば、ピアノも弾く。",
+          "reading": "{彼女|かのじょ}は{歌|うた}も{歌|うた}えば、ピアノも{弾|ひ}く。",
+          "translation": "She both sings and plays the piano."
+        },
+        {
+          "sentence": "この町には、海もあれば山もある。",
+          "reading": "この{町|まち}には、{海|うみ}もあれば{山|やま}もある。",
+          "translation": "This town has both the sea and the mountains."
+        },
+        {
+          "sentence": "人生には、いいときもあれば悪いときもある。",
+          "reading": "{人生|じんせい}には、いいときもあれば{悪|わる}いときもある。",
+          "translation": "In life there are good times and there are bad times."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-026",
+      "pattern": "〜らしい（typical of）",
+      "reading": "rashii (typical of)",
+      "formula": "Noun + らしい",
+      "meaning": "typical of; befitting; truly like",
+      "explanation": "Having the qualities you expect of the noun. Negative: 〜らしくない ('not like'). Differs from the hearsay 〜らしい (N4) and from 〜っぽい (looks like X but isn't).",
+      "examples": [
+        {
+          "sentence": "今日は春らしい暖かい一日だった。",
+          "reading": "{今日|きょう}は{春|はる}らしい{暖|あたた}かい{一|いち}{日|にち}だった。",
+          "translation": "Today was a warm, truly spring-like day."
+        },
+        {
+          "sentence": "文句ばかり言うなんて、君らしくないね。",
+          "reading": "{文句|もんく}ばかり{言|い}うなんて、{君|きみ}らしくないね。",
+          "translation": "Complaining all the time isn't like you."
+        },
+        {
+          "sentence": "もっと学生らしい服装で来てください。",
+          "reading": "もっと{学生|がくせい}らしい{服装|ふくそう}で{来|き}てください。",
+          "translation": "Please come dressed in a way more appropriate for a student."
+        }
+      ],
+      "cloze": {
+        "prompt": "今日は春___暖かい一日だった。",
+        "answer": "らしい",
+        "hint": "Noun + らしい"
+      }
+    },
+    {
+      "id": "jp-n3-g-027",
+      "pattern": "〜っぽい",
+      "reading": "ppoi",
+      "formula": "Noun / Verb-stem / i-Adj stem + っぽい",
+      "meaning": "-ish; -like; tends to (casual)",
+      "explanation": "Noun + っぽい: seems like X though it isn't (大人っぽい). Verb-stem + っぽい: tends to (怒りっぽい). Compare 〜らしい, which means truly typical of X.",
+      "examples": [
+        {
+          "sentence": "この服はちょっと子どもっぽいから、別のにしよう。",
+          "reading": "この{服|ふく}はちょっと{子|こ}どもっぽいから、{別|べつ}のにしよう。",
+          "translation": "This outfit is a bit childish, so let's go with a different one."
+        },
+        {
+          "sentence": "最近忘れっぽくなって、困っている。",
+          "reading": "{最近|さいきん}{忘|わす}れっぽくなって、{困|こま}っている。",
+          "translation": "I've become forgetful lately, and it's a problem."
+        },
+        {
+          "sentence": "あの白っぽいビルが、新しい市役所です。",
+          "reading": "あの{白|しろ}っぽいビルが、{新|あたら}しい{市役所|しやくしょ}です。",
+          "translation": "That whitish building is the new city hall."
+        }
+      ],
+      "cloze": {
+        "prompt": "この服はちょっと子ども___から、別のにしよう。",
+        "answer": "っぽい",
+        "hint": "Noun / Verb-stem / i-Adj stem + っぽい"
+      }
+    },
+    {
+      "id": "jp-n3-g-028",
+      "pattern": "〜的",
+      "reading": "〜てき (teki)",
+      "formula": "Noun + 的な + Noun / Noun + 的に",
+      "meaning": "-ic; -al; in terms of",
+      "explanation": "Turns a (usually kanji) noun into a na-adjective: 的な before nouns, 的に before verbs and adjectives. Many are best learned as words: 具体的, 基本的, 積極的.",
+      "examples": [
+        {
+          "sentence": "日本の伝統的な料理を食べてみたい。",
+          "reading": "{日本|にほん}の{伝統|でんとう}{的|てき}な{料理|りょうり}を{食|た}べてみたい。",
+          "translation": "I'd like to try traditional Japanese food."
+        },
+        {
+          "sentence": "この問題は、経済的な理由で解決が難しい。",
+          "reading": "この{問題|もんだい}は、{経済|けいざい}{的|てき}な{理由|りゆう}で{解決|かいけつ}が{難|むずか}しい。",
+          "translation": "This problem is hard to solve for economic reasons."
+        },
+        {
+          "sentence": "個人的には、この案に賛成です。",
+          "reading": "{個人|こじん}{的|てき}には、この{案|あん}に{賛成|さんせい}です。",
+          "translation": "Personally, I'm in favor of this plan."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-029",
+      "pattern": "〜ような / 〜ように（like）",
+      "reading": "you na / you ni (like)",
+      "formula": "Verb-plain / Noun + の + ような / ように",
+      "meaning": "like; as; such as",
+      "explanation": "ような comes before nouns, ように before verbs and adjectives. AのようなB can also mean 'B such as A'. Casual: 〜みたいな / 〜みたいに.",
+      "examples": [
+        {
+          "sentence": "私も、あなたのような優しい看護師になりたいです。",
+          "reading": "{私|わたし}も、あなたのような{優|やさ}しい{看護|かんご}{師|し}になりたいです。",
+          "translation": "I want to become a kind nurse like you, too."
+        },
+        {
+          "sentence": "先生が言ったように、この文法はテストによく出る。",
+          "reading": "{先生|せんせい}が{言|い}ったように、この{文法|ぶんぽう}はテストによく{出|で}る。",
+          "translation": "As the teacher said, this grammar point often comes up on tests."
+        },
+        {
+          "sentence": "東京のような大きな都市では、家賃がとても高い。",
+          "reading": "{東京|とうきょう}のような{大|おお}きな{都市|とし}では、{家賃|やちん}がとても{高|たか}い。",
+          "translation": "In big cities such as Tokyo, rent is very high."
+        }
+      ],
+      "cloze": {
+        "prompt": "私も、あなたの___優しい看護師になりたいです。",
+        "answer": "ような",
+        "hint": "Verb-plain / Noun + の + ような / ように"
+      }
+    },
+    {
+      "id": "jp-n3-g-030",
+      "pattern": "まるで〜ようだ",
+      "reading": "marude ... you da",
+      "formula": "まるで + Verb-plain / Noun + の + ようだ",
+      "meaning": "just like; as if",
+      "explanation": "まるで signals a figurative comparison: it only seems so. Casual: まるで〜みたいだ. Compare N2 〜かのようだ.",
+      "examples": [
+        {
+          "sentence": "この部屋は広くて明るくて、まるでホテルのようだ。",
+          "reading": "この{部屋|へや}は{広|ひろ}くて{明|あか}るくて、まるでホテルのようだ。",
+          "translation": "This room is so big and bright, it's just like a hotel."
+        },
+        {
+          "sentence": "久しぶりに会った友達は、まるで別人のように変わっていた。",
+          "reading": "{久|ひさ}しぶりに{会|あ}った{友達|ともだち}は、まるで{別人|べつじん}のように{変|か}わっていた。",
+          "translation": "My friend, whom I hadn't seen in ages, had changed so much she seemed like a different person."
+        },
+        {
+          "sentence": "三月なのに、今日はまるで真夏のように暑い。",
+          "reading": "{三月|さんがつ}なのに、{今日|きょう}はまるで{真夏|まなつ}のように{暑|あつ}い。",
+          "translation": "It's only March, but today it's as hot as midsummer."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-031",
+      "pattern": "〜に違いない",
+      "reading": "〜にちがいない (ni chigai nai)",
+      "formula": "Verb-plain / i-Adj / na-Adj / Noun + に違いない",
+      "meaning": "must be; surely; no doubt",
+      "explanation": "Strong conviction based on evidence or intuition; a slightly written tone. Compare 〜に決まっている, which is more subjective and conversational.",
+      "examples": [
+        {
+          "sentence": "隣の家は何日も電気が消えている。家族で旅行に出かけたに違いない。",
+          "reading": "{隣|となり}の{家|いえ}は{何|なん}{日|にち}も{電気|でんき}が{消|き}えている。{家族|かぞく}で{旅行|りょこう}に{出|で}かけたに{違|ちが}いない。",
+          "translation": "The lights next door have been off for days. The family must have gone on a trip."
+        },
+        {
+          "sentence": "こんなに人が並んでいるんだから、この店のラーメンはおいしいに違いない。",
+          "reading": "こんなに{人|ひと}が{並|なら}んでいるんだから、この{店|みせ}のラーメンはおいしいに{違|ちが}いない。",
+          "translation": "With this many people in line, the ramen here must be good."
+        },
+        {
+          "sentence": "この手紙の字は、父の字に違いない。",
+          "reading": "この{手紙|てがみ}の{字|じ}は、{父|ちち}の{字|じ}に{違|ちが}いない。",
+          "translation": "The handwriting on this letter is surely my father's."
+        }
+      ],
+      "cloze": {
+        "prompt": "隣の家は何日も電気が消えている。家族で旅行に出かけた___。",
+        "answer": "に違いない",
+        "hint": "Verb-plain / i-Adj / na-Adj / Noun + に違いない"
+      }
+    },
+    {
+      "id": "jp-n3-g-032",
+      "pattern": "〜に決まっている",
+      "reading": "〜にきまっている (ni kimatte iru)",
+      "formula": "Verb-plain / i-Adj / na-Adj / Noun + に決まっている",
+      "meaning": "certainly; is bound to; of course",
+      "explanation": "A very confident, subjective judgment, common in conversation (〜に決まってる). More assertive than 〜に違いない and not suited to formal writing.",
+      "examples": [
+        {
+          "sentence": "練習もしないで試合に出たら、負けるに決まっている。",
+          "reading": "{練習|れんしゅう}もしないで{試合|しあい}に{出|で}たら、{負|ま}けるに{決|き}まっている。",
+          "translation": "If you play the match without practicing, you're bound to lose."
+        },
+        {
+          "sentence": "一人で富士山に登るなんて、お母さんが心配するに決まってるでしょう。",
+          "reading": "{一人|ひとり}で{富士山|ふじさん}に{登|のぼ}るなんて、お{母|かあ}さんが{心配|しんぱい}するに{決|き}まってるでしょう。",
+          "translation": "Climbing Mt. Fuji alone? Of course your mother's going to worry."
+        },
+        {
+          "sentence": "そんなうまい話、うそに決まっているよ。",
+          "reading": "そんなうまい{話|はなし}、うそに{決|き}まっているよ。",
+          "translation": "A deal that good? It's got to be a lie."
+        }
+      ],
+      "cloze": {
+        "prompt": "練習もしないで試合に出たら、負ける___。",
+        "answer": "に決まっている",
+        "hint": "Verb-plain / i-Adj / na-Adj / Noun + に決まっている"
+      }
+    },
+    {
+      "id": "jp-n3-g-033",
+      "pattern": "〜気がする",
+      "reading": "〜きがする (ki ga suru)",
+      "formula": "Verb-plain / i-Adj / na-Adj + な + 気がする / Verb-plain / Noun + の + ような + 気がする",
+      "meaning": "have a feeling that; feel like",
+      "explanation": "A vague, intuitive impression rather than a firm judgment; ような気がする is even softer. Different from N4 〜がする (a smell, sound or taste).",
+      "examples": [
+        {
+          "sentence": "この人とは、どこかで会ったことがある気がする。",
+          "reading": "この{人|ひと}とは、どこかで{会|あ}ったことがある{気|き}がする。",
+          "translation": "I feel like I've met this person somewhere before."
+        },
+        {
+          "sentence": "今日は何か、いいことがありそうな気がする。",
+          "reading": "{今日|きょう}は{何|なに}か、いいことがありそうな{気|き}がする。",
+          "translation": "I have a feeling something good is going to happen today."
+        },
+        {
+          "sentence": "ドアの鍵をかけ忘れたような気がして、家に戻った。",
+          "reading": "ドアの{鍵|かぎ}をかけ{忘|わす}れたような{気|き}がして、{家|いえ}に{戻|もど}った。",
+          "translation": "I had a feeling I'd forgotten to lock the door, so I went back home."
+        }
+      ],
+      "cloze": {
+        "prompt": "この人とは、どこかで会ったことがある___。",
+        "answer": "気がする",
+        "hint": "Verb-plain / i-Adj / na-Adj + な + 気がする / Verb-plain / Noun + の + ような + 気がする"
+      }
+    },
+    {
+      "id": "jp-n3-g-034",
+      "pattern": "〜ずに",
+      "reading": "zu ni",
+      "formula": "Verb-nai stem + ずに",
+      "meaning": "without doing",
+      "explanation": "More formal, written-style equivalent of 〜ないで. Irregular: する → せずに (not しずに), 来る → 来ずに (こずに).",
+      "examples": [
+        {
+          "sentence": "けさは朝ご飯を食べずに家を出た。",
+          "reading": "けさは{朝|あさ}ご{飯|はん}を{食|た}べずに{家|いえ}を{出|で}た。",
+          "translation": "This morning I left home without eating breakfast."
+        },
+        {
+          "sentence": "辞書を使わずに、この新聞記事が読めますか。",
+          "reading": "{辞書|じしょ}を{使|つか}わずに、この{新聞|しんぶん}{記事|きじ}が{読|よ}めますか。",
+          "translation": "Can you read this newspaper article without using a dictionary?"
+        },
+        {
+          "sentence": "彼は誰にも相談せずに、会社を辞めてしまった。",
+          "reading": "{彼|かれ}は{誰|だれ}にも{相談|そうだん}せずに、{会社|かいしゃ}を{辞|や}めてしまった。",
+          "translation": "He quit the company without consulting anyone."
+        }
+      ],
+      "cloze": {
+        "prompt": "けさは朝ご飯を食べ___家を出た。",
+        "answer": "ずに",
+        "hint": "Verb-nai stem + ずに"
+      }
+    },
+    {
+      "id": "jp-n3-g-035",
+      "pattern": "〜まま",
+      "reading": "mama",
+      "formula": "Verb-ta / Verb-nai / i-Adj / na-Adj + な / Noun + の + まま",
+      "meaning": "as it is; unchanged; while still (in a state)",
+      "explanation": "An expected change hasn't happened and the state continues. Often suggests something unusual or undesirable (leaving the lights on, shoes on indoors).",
+      "examples": [
+        {
+          "sentence": "エアコンをつけたまま寝てしまい、風邪をひいた。",
+          "reading": "エアコンをつけたまま{寝|ね}てしまい、{風邪|かぜ}をひいた。",
+          "translation": "I fell asleep with the air conditioner on and caught a cold."
+        },
+        {
+          "sentence": "この町は、私が子どもだったころのままだ。",
+          "reading": "この{町|まち}は、{私|わたし}が{子|こ}どもだったころのままだ。",
+          "translation": "This town is just as it was when I was a child."
+        },
+        {
+          "sentence": "靴のまま部屋に入らないでください。",
+          "reading": "{靴|くつ}のまま{部屋|へや}に{入|はい}らないでください。",
+          "translation": "Please don't come into the room with your shoes on."
+        }
+      ],
+      "cloze": {
+        "prompt": "エアコンをつけた___寝てしまい、風邪をひいた。",
+        "answer": "まま",
+        "hint": "Verb-ta / Verb-nai / i-Adj / na-Adj + な / Noun + の + まま"
+      }
+    },
+    {
+      "id": "jp-n3-g-036",
+      "pattern": "〜うちに",
+      "reading": "uchi ni",
+      "formula": "Verb-dict / Verb-te + いる / Verb-nai / i-Adj / na-Adj + な / Noun + の + うちに",
+      "meaning": "while (before it changes); before it's too late; in the course of",
+      "explanation": "Do something while a condition lasts, before it changes; or a change that happens unnoticed during an activity. Compare 〜間に, which marks a fixed period without that urgency.",
+      "examples": [
+        {
+          "sentence": "若いうちに、いろいろな国を旅行したほうがいい。",
+          "reading": "{若|わか}いうちに、いろいろな{国|くに}を{旅行|りょこう}したほうがいい。",
+          "translation": "You should travel to lots of countries while you're young."
+        },
+        {
+          "sentence": "スープが冷めないうちに、どうぞ召し上がってください。",
+          "reading": "スープが{冷|さ}めないうちに、どうぞ{召|め}し{上|あ}がってください。",
+          "translation": "Please have your soup before it gets cold."
+        },
+        {
+          "sentence": "音楽を聞いているうちに、いつの間にか眠ってしまった。",
+          "reading": "{音楽|おんがく}を{聞|き}いているうちに、いつの{間|ま}にか{眠|ねむ}ってしまった。",
+          "translation": "While I was listening to music, I fell asleep before I knew it."
+        }
+      ],
+      "cloze": {
+        "prompt": "若い___、いろいろな国を旅行したほうがいい。",
+        "answer": "うちに",
+        "hint": "Verb-dict / Verb-te + いる / Verb-nai / i-Adj / na-Adj + な / Noun + の + うちに"
+      }
+    },
+    {
+      "id": "jp-n3-g-037",
+      "pattern": "〜ところに / 〜ところへ / 〜ところを",
+      "reading": "tokoro ni / tokoro e / tokoro o",
+      "formula": "Verb-dict / Verb-te + いる / Verb-ta + ところに / ところへ / ところを",
+      "meaning": "just when; at the moment (someone arrives or something interrupts)",
+      "explanation": "ところに/へ: something happens or someone arrives at that moment, often interrupting. ところを: the scene is the object of a verb like 見る, 見つかる, 助ける. Set phrase: お忙しいところを.",
+      "examples": [
+        {
+          "sentence": "出かけようとしているところに、友達から電話がかかってきた。",
+          "reading": "{出|で}かけようとしているところに、{友達|ともだち}から{電話|でんわ}がかかってきた。",
+          "translation": "Just as I was about to go out, a friend called."
+        },
+        {
+          "sentence": "みんなで君の話をしているところへ、ちょうど君が来た。",
+          "reading": "みんなで{君|きみ}の{話|はなし}をしているところへ、ちょうど{君|きみ}が{来|き}た。",
+          "translation": "Just as we were all talking about you, you showed up."
+        },
+        {
+          "sentence": "授業中にスマホを見ているところを、先生に見られてしまった。",
+          "reading": "{授業|じゅぎょう}{中|ちゅう}にスマホを{見|み}ているところを、{先生|せんせい}に{見|み}られてしまった。",
+          "translation": "The teacher caught me looking at my phone during class."
+        }
+      ],
+      "cloze": {
+        "prompt": "出かけようとしている___、友達から電話がかかってきた。",
+        "answer": "ところに",
+        "hint": "Verb-dict / Verb-te + いる / Verb-ta + ところに / ところへ / ところを"
+      }
+    },
+    {
+      "id": "jp-n3-g-038",
+      "pattern": "〜ば〜ほど",
+      "reading": "ba ... hodo",
+      "formula": "Verb-ba + Verb-dict + ほど / i-Adj stem + ければ + i-Adj + ほど / na-Adj + なら + na-Adj + な + ほど",
+      "meaning": "the more ... the more",
+      "explanation": "The same word is repeated, first in the ば/なら form, then in plain form. The first part can be dropped: 考えるほど分からなくなる.",
+      "examples": [
+        {
+          "sentence": "日本語は、勉強すればするほど面白くなる。",
+          "reading": "{日本語|にほんご}は、{勉強|べんきょう}すればするほど{面白|おもしろ}くなる。",
+          "translation": "The more you study Japanese, the more interesting it gets."
+        },
+        {
+          "sentence": "スマホの画面は大きければ大きいほど見やすいが、持ち歩くのは大変だ。",
+          "reading": "スマホの{画面|がめん}は{大|おお}きければ{大|おお}きいほど{見|み}やすいが、{持|も}ち{歩|ある}くのは{大変|たいへん}だ。",
+          "translation": "The bigger a phone screen, the easier it is to see, but it's a pain to carry around."
+        },
+        {
+          "sentence": "部屋が静かなら静かなほど、よく眠れる。",
+          "reading": "{部屋|へや}が{静|しず}かなら{静|しず}かなほど、よく{眠|ねむ}れる。",
+          "translation": "The quieter the room, the better I sleep."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-039",
+      "pattern": "〜ほど",
+      "reading": "hodo",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + ほど",
+      "meaning": "to the extent that; so ... that",
+      "explanation": "Shows degree with an example or comparison. Often interchangeable with 〜くらい, but ほど sounds more formal and suits high degrees; it can't mark something as minimal.",
+      "examples": [
+        {
+          "sentence": "昨日は、立っていられないほど疲れていた。",
+          "reading": "{昨日|きのう}は、{立|た}っていられないほど{疲|つか}れていた。",
+          "translation": "Yesterday I was so tired I could hardly stand."
+        },
+        {
+          "sentence": "試験に合格したと聞いて、涙が出るほどうれしかった。",
+          "reading": "{試験|しけん}に{合格|ごうかく}したと{聞|き}いて、{涙|なみだ}が{出|で}るほどうれしかった。",
+          "translation": "When I heard I'd passed the exam, I was so happy I cried."
+        },
+        {
+          "sentence": "このあたりは、夜になると怖いほど静かだ。",
+          "reading": "このあたりは、{夜|よる}になると{怖|こわ}いほど{静|しず}かだ。",
+          "translation": "At night this area gets so quiet it's scary."
+        }
+      ],
+      "cloze": {
+        "prompt": "昨日は、立っていられない___疲れていた。",
+        "answer": "ほど",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + ほど"
+      }
+    },
+    {
+      "id": "jp-n3-g-040",
+      "pattern": "〜くらい / 〜ぐらい（extent）",
+      "reading": "kurai / gurai (extent)",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + くらい",
+      "meaning": "to the extent that; so ... that; at least (something minimal)",
+      "explanation": "Like 〜ほど, shows degree. くらい can also mark something as small or easy ('at least; such a simple thing as'), a use ほど doesn't have.",
+      "examples": [
+        {
+          "sentence": "おなかが痛くて、歩けないくらいだった。",
+          "reading": "おなかが{痛|いた}くて、{歩|ある}けないくらいだった。",
+          "translation": "My stomach hurt so much I could barely walk."
+        },
+        {
+          "sentence": "隣の部屋の音楽がうるさくて、自分の声も聞こえないぐらいだ。",
+          "reading": "{隣|となり}の{部屋|へや}の{音楽|おんがく}がうるさくて、{自分|じぶん}の{声|こえ}も{聞|き}こえないぐらいだ。",
+          "translation": "The music next door is so loud I can't even hear my own voice."
+        },
+        {
+          "sentence": "自分の部屋ぐらい、自分で掃除しなさい。",
+          "reading": "{自分|じぶん}の{部屋|へや}ぐらい、{自分|じぶん}で{掃除|そうじ}しなさい。",
+          "translation": "At least clean your own room yourself."
+        }
+      ],
+      "cloze": {
+        "prompt": "おなかが痛くて、歩けない___だった。",
+        "answer": "くらい",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + くらい"
+      }
+    },
+    {
+      "id": "jp-n3-g-041",
+      "pattern": "〜さえ",
+      "reading": "sae",
+      "formula": "Noun + さえ / Noun + でさえ / Noun + にさえ",
+      "meaning": "even",
+      "explanation": "Gives an extreme example, implying 'so naturally the others too'. More formal than 〜も or 〜でも in this sense. As a subject: 〜でさえ. Compare N1 〜すら.",
+      "examples": [
+        {
+          "sentence": "忙しくて、昼ご飯を食べる時間さえなかった。",
+          "reading": "{忙|いそが}しくて、{昼|ひる}ご{飯|はん}を{食|た}べる{時間|じかん}さえなかった。",
+          "translation": "I was so busy I didn't even have time to eat lunch."
+        },
+        {
+          "sentence": "こんな簡単な問題は、小学生でさえ解ける。",
+          "reading": "こんな{簡単|かんたん}な{問題|もんだい}は、{小学生|しょうがくせい}でさえ{解|と}ける。",
+          "translation": "Even an elementary school student could solve such an easy problem."
+        },
+        {
+          "sentence": "彼女は親友にさえ本当のことを話さなかった。",
+          "reading": "{彼女|かのじょ}は{親友|しんゆう}にさえ{本当|ほんとう}のことを{話|はな}さなかった。",
+          "translation": "She didn't tell the truth even to her best friend."
+        }
+      ],
+      "cloze": {
+        "prompt": "忙しくて、昼ご飯を食べる時間___なかった。",
+        "answer": "さえ",
+        "hint": "Noun + さえ / Noun + でさえ / Noun + にさえ"
+      }
+    },
+    {
+      "id": "jp-n3-g-042",
+      "pattern": "〜さえ〜ば",
+      "reading": "sae ... ba",
+      "formula": "Noun + さえ + Verb-ba / Verb-stem + さえ + すれば / Verb-te + さえ + いれば",
+      "meaning": "if only; as long as; provided that",
+      "explanation": "Stresses that this one condition is enough by itself, or is the only thing missing.",
+      "examples": [
+        {
+          "sentence": "このアプリさえあれば、どこでも日本語の勉強ができる。",
+          "reading": "このアプリさえあれば、どこでも{日本語|にほんご}の{勉強|べんきょう}ができる。",
+          "translation": "As long as you have this app, you can study Japanese anywhere."
+        },
+        {
+          "sentence": "時間さえあれば、もっと旅行に行きたいんですが。",
+          "reading": "{時間|じかん}さえあれば、もっと{旅行|りょこう}に{行|い}きたいんですが。",
+          "translation": "If only I had the time, I'd love to travel more."
+        },
+        {
+          "sentence": "薬を飲んで寝てさえいれば、すぐに治りますよ。",
+          "reading": "{薬|くすり}を{飲|の}んで{寝|ね}てさえいれば、すぐに{治|なお}りますよ。",
+          "translation": "As long as you take your medicine and stay in bed, you'll be better in no time."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-043",
+      "pattern": "〜こそ",
+      "reading": "koso",
+      "formula": "Noun + こそ",
+      "meaning": "precisely; it is ... that; (strong emphasis)",
+      "explanation": "Singles out one thing as the very one that matters. こちらこそ is a set reply: 'the thanks/pleasure is mine'. Related N2 forms: 〜からこそ, 〜てこそ.",
+      "examples": [
+        {
+          "sentence": "「いつもありがとう。」「いえ、こちらこそ。」",
+          "translation": "'Thanks for everything.' 'No, thank you!'"
+        },
+        {
+          "sentence": "今年こそ、たばこをやめるつもりだ。",
+          "reading": "{今年|ことし}こそ、たばこをやめるつもりだ。",
+          "translation": "This year, for sure, I'm going to quit smoking."
+        },
+        {
+          "sentence": "毎日の小さな努力こそが、大きな成功につながる。",
+          "reading": "{毎日|まいにち}の{小|ちい}さな{努力|どりょく}こそが、{大|おお}きな{成功|せいこう}につながる。",
+          "translation": "It's precisely small daily efforts that lead to great success."
+        }
+      ],
+      "cloze": {
+        "prompt": "「いつもありがとう。」「いえ、こちら___。」",
+        "answer": "こそ",
+        "hint": "Noun + こそ"
+      }
+    },
+    {
+      "id": "jp-n3-g-044",
+      "pattern": "〜として",
+      "reading": "to shite",
+      "formula": "Noun + として / Noun + としての + Noun",
+      "meaning": "as; in the role or capacity of",
+      "explanation": "States a role, status or category. Compare 〜にとって, which states from whose point of view a judgment is made.",
+      "examples": [
+        {
+          "sentence": "兄は、エンジニアとしてアメリカの会社で働いている。",
+          "reading": "{兄|あに}は、エンジニアとしてアメリカの{会社|かいしゃ}で{働|はたら}いている。",
+          "translation": "My older brother works as an engineer at an American company."
+        },
+        {
+          "sentence": "この町は、温泉地として有名です。",
+          "reading": "この{町|まち}は、{温泉|おんせん}{地|ち}として{有名|ゆうめい}です。",
+          "translation": "This town is famous as a hot-spring resort."
+        },
+        {
+          "sentence": "社会人としての責任を持って行動してください。",
+          "reading": "{社会|しゃかい}{人|じん}としての{責任|せきにん}を{持|も}って{行動|こうどう}してください。",
+          "translation": "Please act with the responsibility expected of a working adult."
+        }
+      ],
+      "cloze": {
+        "prompt": "兄は、エンジニア___アメリカの会社で働いている。",
+        "answer": "として",
+        "hint": "Noun + として / Noun + としての + Noun"
+      }
+    },
+    {
+      "id": "jp-n3-g-045",
+      "pattern": "〜にとって",
+      "reading": "ni totte",
+      "formula": "Noun + にとって / Noun + にとっての + Noun",
+      "meaning": "for; to (from the standpoint of)",
+      "explanation": "Followed by an evaluation (大切だ, 難しい, 便利だ). Not for actions or attitudes toward someone; use 〜に対して for those.",
+      "examples": [
+        {
+          "sentence": "私にとって、家族は何よりも大切なものです。",
+          "reading": "{私|わたし}にとって、{家族|かぞく}は{何|なに}よりも{大切|たいせつ}なものです。",
+          "translation": "To me, family is more important than anything."
+        },
+        {
+          "sentence": "このあたりの坂道は、お年寄りにとってはかなり大変だ。",
+          "reading": "このあたりの{坂道|さかみち}は、お{年寄|としよ}りにとってはかなり{大変|たいへん}だ。",
+          "translation": "The slopes around here are quite tough for elderly people."
+        },
+        {
+          "sentence": "留学は、彼にとっていい経験になったようだ。",
+          "reading": "{留学|りゅうがく}は、{彼|かれ}にとっていい{経験|けいけん}になったようだ。",
+          "translation": "Studying abroad seems to have been a good experience for him."
+        }
+      ],
+      "cloze": {
+        "prompt": "私___、家族は何よりも大切なものです。",
+        "answer": "にとって",
+        "hint": "Noun + にとって / Noun + にとっての + Noun"
+      }
+    },
+    {
+      "id": "jp-n3-g-046",
+      "pattern": "〜にしては",
+      "reading": "ni shite wa",
+      "formula": "Verb-plain / Noun + にしては",
+      "meaning": "for (considering it's); unexpectedly for",
+      "explanation": "The result is different from what you'd expect of X. Doesn't follow adjectives; compare 〜わりに, which can and focuses on degree (price, age, effort).",
+      "examples": [
+        {
+          "sentence": "初めて作ったにしては、このケーキはよくできている。",
+          "reading": "{初|はじ}めて{作|つく}ったにしては、このケーキはよくできている。",
+          "translation": "For a first attempt, this cake turned out really well."
+        },
+        {
+          "sentence": "彼は小学生にしては、ずいぶん難しい言葉を知っている。",
+          "reading": "{彼|かれ}は{小学生|しょうがくせい}にしては、ずいぶん{難|むずか}しい{言葉|ことば}を{知|し}っている。",
+          "translation": "For an elementary school kid, he knows some pretty difficult words."
+        },
+        {
+          "sentence": "十月にしては、今日はずいぶん暑いね。",
+          "reading": "{十月|じゅうがつ}にしては、{今日|きょう}はずいぶん{暑|あつ}いね。",
+          "translation": "It's pretty hot today for October."
+        }
+      ],
+      "cloze": {
+        "prompt": "初めて作った___、このケーキはよくできている。",
+        "answer": "にしては",
+        "hint": "Verb-plain / Noun + にしては"
+      }
+    },
+    {
+      "id": "jp-n3-g-047",
+      "pattern": "〜にしても",
+      "reading": "ni shite mo",
+      "formula": "Verb-plain / Noun + にしても",
+      "meaning": "even if; even considering; granted that",
+      "explanation": "Accepts a point, then says it doesn't change the speaker's view. Often accepts a fact; compare 〜としても, which is more purely hypothetical.",
+      "examples": [
+        {
+          "sentence": "忙しかったにしても、電話一本ぐらいできたでしょう。",
+          "reading": "{忙|いそが}しかったにしても、{電話|でんわ}{一本|いっぽん}ぐらいできたでしょう。",
+          "translation": "Even if you were busy, you could at least have made one phone call."
+        },
+        {
+          "sentence": "冗談にしても、そんな言い方はひどいよ。",
+          "reading": "{冗談|じょうだん}にしても、そんな{言|い}い{方|かた}はひどいよ。",
+          "translation": "Even if it was a joke, that was a terrible thing to say."
+        },
+        {
+          "sentence": "引っ越すにしても、来年の春以降になると思います。",
+          "reading": "{引|ひ}っ{越|こ}すにしても、{来年|らいねん}の{春|はる}{以降|いこう}になると{思|おも}います。",
+          "translation": "Even if we do move, I think it'll be after next spring."
+        }
+      ],
+      "cloze": {
+        "prompt": "忙しかった___、電話一本ぐらいできたでしょう。",
+        "answer": "にしても",
+        "hint": "Verb-plain / Noun + にしても"
+      }
+    },
+    {
+      "id": "jp-n3-g-048",
+      "pattern": "〜に関して / 〜に関する",
+      "reading": "〜にかんして / 〜にかんする (ni kanshite / ni kansuru)",
+      "formula": "Noun + に関して / Noun + に関する + Noun",
+      "meaning": "regarding; concerning; related to",
+      "explanation": "More formal than 〜について; common in business, news and writing. Before a noun, use に関する (or に関しての).",
+      "examples": [
+        {
+          "sentence": "新しいサービスに関してご質問がある方は、受付までどうぞ。",
+          "reading": "{新|あたら}しいサービスに{関|かん}してご{質問|しつもん}がある{方|かた}は、{受付|うけつけ}までどうぞ。",
+          "translation": "Anyone with questions regarding the new service, please come to the reception desk."
+        },
+        {
+          "sentence": "彼は日本の歴史に関する本をたくさん持っている。",
+          "reading": "{彼|かれ}は{日本|にほん}の{歴史|れきし}に{関|かん}する{本|ほん}をたくさん{持|も}っている。",
+          "translation": "He owns a lot of books on Japanese history."
+        },
+        {
+          "sentence": "事故の原因に関しては、現在調査中です。",
+          "reading": "{事故|じこ}の{原因|げんいん}に{関|かん}しては、{現在|げんざい}{調査|ちょうさ}{中|ちゅう}です。",
+          "translation": "The cause of the accident is currently under investigation."
+        }
+      ],
+      "cloze": {
+        "prompt": "新しいサービス___ご質問がある方は、受付までどうぞ。",
+        "answer": "に関して",
+        "hint": "Noun + に関して / Noun + に関する + Noun"
+      }
+    },
+    {
+      "id": "jp-n3-g-049",
+      "pattern": "〜に比べて",
+      "reading": "〜にくらべて (ni kurabete)",
+      "formula": "Noun + に比べて / Verb-dict + のに比べて",
+      "meaning": "compared to; in comparison with",
+      "explanation": "Also 〜と比べて, 〜に比べると and 〜に比べれば. Sets two things side by side more explicitly than 〜より.",
+      "examples": [
+        {
+          "sentence": "今年の夏は、去年に比べてずいぶん涼しい。",
+          "reading": "{今年|ことし}の{夏|なつ}は、{去年|きょねん}に{比|くら}べてずいぶん{涼|すず}しい。",
+          "translation": "This summer is much cooler compared to last year."
+        },
+        {
+          "sentence": "都会に比べて、田舎は家賃が安い。",
+          "reading": "{都会|とかい}に{比|くら}べて、{田舎|いなか}は{家賃|やちん}が{安|やす}い。",
+          "translation": "Compared to the city, rent in the countryside is cheap."
+        },
+        {
+          "sentence": "電車で行くのに比べて、車で行くと三十分ほど長くかかる。",
+          "reading": "{電車|でんしゃ}で{行|い}くのに{比|くら}べて、{車|くるま}で{行|い}くと{三十分|さんじゅっぷん}ほど{長|なが}くかかる。",
+          "translation": "Compared to going by train, driving takes about thirty minutes longer."
+        }
+      ],
+      "cloze": {
+        "prompt": "今年の夏は、去年___ずいぶん涼しい。",
+        "answer": "に比べて",
+        "hint": "Noun + に比べて / Verb-dict + のに比べて"
+      }
+    },
+    {
+      "id": "jp-n3-g-050",
+      "pattern": "〜に代わって",
+      "reading": "〜にかわって (ni kawatte)",
+      "formula": "Noun + に代わって / Noun + に代わり",
+      "meaning": "instead of; on behalf of; replacing",
+      "explanation": "Someone acts for another person, or something new replaces something old. Written form: 〜に代わり. Compare 〜代わりに (instead of doing; in exchange for).",
+      "examples": [
+        {
+          "sentence": "入院中の社長に代わって、副社長があいさつをした。",
+          "reading": "{入院|にゅういん}{中|ちゅう}の{社長|しゃちょう}に{代|か}わって、{副|ふく}{社長|しゃちょう}があいさつをした。",
+          "translation": "The vice president gave the speech on behalf of the president, who is in hospital."
+        },
+        {
+          "sentence": "最近は、紙の新聞に代わって、スマホでニュースを読む人が増えている。",
+          "reading": "{最近|さいきん}は、{紙|かみ}の{新聞|しんぶん}に{代|か}わって、スマホでニュースを{読|よ}む{人|ひと}が{増|ふ}えている。",
+          "translation": "More and more people these days read the news on their phones instead of in paper newspapers."
+        },
+        {
+          "sentence": "父に代わって、私が町内会の会議に出席しました。",
+          "reading": "{父|ちち}に{代|か}わって、{私|わたし}が{町内|ちょうない}{会|かい}の{会議|かいぎ}に{出席|しゅっせき}しました。",
+          "translation": "I attended the neighborhood association meeting in place of my father."
+        }
+      ],
+      "cloze": {
+        "prompt": "入院中の社長___、副社長があいさつをした。",
+        "answer": "に代わって",
+        "hint": "Noun + に代わって / Noun + に代わり"
+      }
+    },
+    {
+      "id": "jp-n3-g-051",
+      "pattern": "〜代わりに",
+      "reading": "〜かわりに (kawari ni)",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + 代わりに",
+      "meaning": "instead of; in exchange for; to make up for",
+      "explanation": "Three uses: substitution (instead of), exchange (in return for), and compensation (a downside balanced by an upside).",
+      "examples": [
+        {
+          "sentence": "今日は外で食べる代わりに、家でカレーを作った。",
+          "reading": "{今日|きょう}は{外|そと}で{食|た}べる{代|か}わりに、{家|いえ}でカレーを{作|つく}った。",
+          "translation": "Instead of eating out today, I made curry at home."
+        },
+        {
+          "sentence": "友達に英語を教える代わりに、ギターを教えてもらっている。",
+          "reading": "{友達|ともだち}に{英語|えいご}を{教|おし}える{代|か}わりに、ギターを{教|おし}えてもらっている。",
+          "translation": "In exchange for teaching my friend English, I'm getting guitar lessons."
+        },
+        {
+          "sentence": "このアパートは駅から遠い代わりに、家賃が安い。",
+          "reading": "このアパートは{駅|えき}から{遠|とお}い{代|か}わりに、{家賃|やちん}が{安|やす}い。",
+          "translation": "This apartment is far from the station, but to make up for it, the rent is cheap."
+        }
+      ],
+      "cloze": {
+        "prompt": "今日は外で食べる___、家でカレーを作った。",
+        "answer": "代わりに",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + の + 代わりに"
+      }
+    },
+    {
+      "id": "jp-n3-g-052",
+      "pattern": "〜に従って",
+      "reading": "〜にしたがって (ni shitagatte)",
+      "formula": "Noun + に従って / Verb-dict + に従って",
+      "meaning": "in accordance with; following; as ... (so ...)",
+      "explanation": "With nouns such as rules or instructions: 'following, obeying'. With Verb-dict: proportional change like 〜につれて, in a more formal tone.",
+      "examples": [
+        {
+          "sentence": "係の人の指示に従って、落ち着いて避難してください。",
+          "reading": "{係|かかり}の{人|ひと}の{指示|しじ}に{従|したが}って、{落|お}ち{着|つ}いて{避難|ひなん}してください。",
+          "translation": "Please evacuate calmly, following the staff's instructions."
+        },
+        {
+          "sentence": "高く登るに従って、気温が下がっていった。",
+          "reading": "{高|たか}く{登|のぼ}るに{従|したが}って、{気温|きおん}が{下|さ}がっていった。",
+          "translation": "The higher we climbed, the lower the temperature dropped."
+        },
+        {
+          "sentence": "町が大きくなるに従って、交通の問題も増えてきた。",
+          "reading": "{町|まち}が{大|おお}きくなるに{従|したが}って、{交通|こうつう}の{問題|もんだい}も{増|ふ}えてきた。",
+          "translation": "As the town grew, traffic problems increased too."
+        }
+      ],
+      "cloze": {
+        "prompt": "係の人の指示___、落ち着いて避難してください。",
+        "answer": "に従って",
+        "hint": "Noun + に従って / Verb-dict + に従って"
+      }
+    },
+    {
+      "id": "jp-n3-g-053",
+      "pattern": "〜につれて",
+      "reading": "ni tsurete",
+      "formula": "Verb-dict / Noun + につれて",
+      "meaning": "as (one thing changes, another changes too)",
+      "explanation": "Both halves describe gradual change. The main clause can't be a request or the speaker's intention. Close to 〜に従って and 〜とともに.",
+      "examples": [
+        {
+          "sentence": "年をとるにつれて、朝早く目が覚めるようになった。",
+          "reading": "{年|とし}をとるにつれて、{朝|あさ}{早|はや}く{目|め}が{覚|さ}めるようになった。",
+          "translation": "As I've gotten older, I've started waking up early in the morning."
+        },
+        {
+          "sentence": "日本での生活に慣れるにつれて、友達も増えていった。",
+          "reading": "{日本|にほん}での{生活|せいかつ}に{慣|な}れるにつれて、{友達|ともだち}も{増|ふ}えていった。",
+          "translation": "As I got used to life in Japan, I made more and more friends."
+        },
+        {
+          "sentence": "時間がたつにつれて、その事故のことは忘れられていった。",
+          "reading": "{時間|じかん}がたつにつれて、その{事故|じこ}のことは{忘|わす}れられていった。",
+          "translation": "As time passed, the accident was gradually forgotten."
+        }
+      ],
+      "cloze": {
+        "prompt": "年をとる___、朝早く目が覚めるようになった。",
+        "answer": "につれて",
+        "hint": "Verb-dict / Noun + につれて"
+      }
+    },
+    {
+      "id": "jp-n3-g-054",
+      "pattern": "〜とともに",
+      "reading": "to tomo ni",
+      "formula": "Noun + とともに / Verb-dict + とともに",
+      "meaning": "together with; along with; as; at the same time as",
+      "explanation": "Formal version of 〜と一緒に. Also marks events happening at the same moment, or proportional change like 〜につれて.",
+      "examples": [
+        {
+          "sentence": "社長は、社員とともに新しい工場の完成を喜んだ。",
+          "reading": "{社長|しゃちょう}は、{社員|しゃいん}とともに{新|あたら}しい{工場|こうじょう}の{完成|かんせい}を{喜|よろこ}んだ。",
+          "translation": "The company president celebrated the completion of the new factory together with the staff."
+        },
+        {
+          "sentence": "経済の発展とともに、人々の生活も大きく変わった。",
+          "reading": "{経済|けいざい}の{発展|はってん}とともに、{人々|ひとびと}の{生活|せいかつ}も{大|おお}きく{変|か}わった。",
+          "translation": "Along with economic development, people's lives changed greatly too."
+        },
+        {
+          "sentence": "ベルが鳴るとともに、学生たちは教室を飛び出した。",
+          "reading": "ベルが{鳴|な}るとともに、{学生|がくせい}たちは{教室|きょうしつ}を{飛|と}び{出|だ}した。",
+          "translation": "The moment the bell rang, the students rushed out of the classroom."
+        }
+      ],
+      "cloze": {
+        "prompt": "社長は、社員___新しい工場の完成を喜んだ。",
+        "answer": "とともに",
+        "hint": "Noun + とともに / Verb-dict + とともに"
+      }
+    },
+    {
+      "id": "jp-n3-g-055",
+      "pattern": "〜たびに",
+      "reading": "tabi ni",
+      "formula": "Verb-dict / Noun + の + たびに",
+      "meaning": "every time; whenever",
+      "explanation": "Each time A happens, B happens too. More emphatic than 〜と or 〜ときはいつも.",
+      "examples": [
+        {
+          "sentence": "この写真を見るたびに、大学時代を思い出す。",
+          "reading": "この{写真|しゃしん}を{見|み}るたびに、{大学|だいがく}{時代|じだい}を{思|おも}い{出|だ}す。",
+          "translation": "Every time I look at this photo, I remember my university days."
+        },
+        {
+          "sentence": "姉は出張のたびに、お土産を買ってきてくれる。",
+          "reading": "{姉|あね}は{出張|しゅっちょう}のたびに、お{土産|みやげ}を{買|か}ってきてくれる。",
+          "translation": "My older sister brings me a souvenir every time she goes on a business trip."
+        },
+        {
+          "sentence": "この川は、大雨が降るたびにあふれて、道が通れなくなる。",
+          "reading": "この{川|かわ}は、{大雨|おおあめ}が{降|ふ}るたびにあふれて、{道|みち}が{通|とお}れなくなる。",
+          "translation": "Every time there's heavy rain, this river overflows and the road becomes impassable."
+        }
+      ],
+      "cloze": {
+        "prompt": "この写真を見る___、大学時代を思い出す。",
+        "answer": "たびに",
+        "hint": "Verb-dict / Noun + の + たびに"
+      }
+    },
+    {
+      "id": "jp-n3-g-056",
+      "pattern": "〜ごとに",
+      "reading": "goto ni",
+      "formula": "Noun + ごとに / Verb-dict + ごとに",
+      "meaning": "every; each; at intervals of",
+      "explanation": "Regular repetition, or each unit in turn. With Verb-dict it's close to 〜たびに. Careful: 一日ごとに = every day, but 一日おきに (N4) = every other day.",
+      "examples": [
+        {
+          "sentence": "このバスは十五分ごとに出ています。",
+          "reading": "このバスは{十|じゅう}{五|ご}{分|ふん}ごとに{出|で}ています。",
+          "translation": "This bus leaves every fifteen minutes."
+        },
+        {
+          "sentence": "季節ごとに、店の飾りが変わる。",
+          "reading": "{季節|きせつ}ごとに、{店|みせ}の{飾|かざ}りが{変|か}わる。",
+          "translation": "The shop's decorations change with each season."
+        },
+        {
+          "sentence": "一回使うごとにポイントがたまるカードです。",
+          "reading": "{一回|いっかい}{使|つか}うごとにポイントがたまるカードです。",
+          "translation": "It's a card that earns you points every time you use it."
+        }
+      ],
+      "cloze": {
+        "prompt": "このバスは十五分___出ています。",
+        "answer": "ごとに",
+        "hint": "Noun + ごとに / Verb-dict + ごとに"
+      }
+    },
+    {
+      "id": "jp-n3-g-057",
+      "pattern": "〜最中に",
+      "reading": "〜さいちゅうに (saichuu ni)",
+      "formula": "Verb-te + いる / Noun + の + 最中に",
+      "meaning": "right in the middle of; while (busy with)",
+      "explanation": "Stresses the height of an activity, usually when something unexpected interrupts it. Stronger than 〜中に or 〜ている間に. Also 〜最中だ.",
+      "examples": [
+        {
+          "sentence": "大事な会議の最中に、携帯電話が鳴ってしまった。",
+          "reading": "{大事|だいじ}な{会議|かいぎ}の{最中|さいちゅう}に、{携帯|けいたい}{電話|でんわ}が{鳴|な}ってしまった。",
+          "translation": "My cell phone went off right in the middle of an important meeting."
+        },
+        {
+          "sentence": "料理をしている最中に、停電になった。",
+          "reading": "{料理|りょうり}をしている{最中|さいちゅう}に、{停電|ていでん}になった。",
+          "translation": "The power went out right in the middle of my cooking."
+        },
+        {
+          "sentence": "今、試験の最中だから、廊下では静かにしてください。",
+          "reading": "{今|いま}、{試験|しけん}の{最中|さいちゅう}だから、{廊下|ろうか}では{静|しず}かにしてください。",
+          "translation": "An exam is in progress right now, so please be quiet in the hallway."
+        }
+      ],
+      "cloze": {
+        "prompt": "大事な会議の___、携帯電話が鳴ってしまった。",
+        "answer": "最中に",
+        "hint": "Verb-te + いる / Noun + の + 最中に"
+      }
+    },
+    {
+      "id": "jp-n3-g-058",
+      "pattern": "〜ついでに",
+      "reading": "tsuide ni",
+      "formula": "Verb-dict / Verb-ta / Noun + の + ついでに",
+      "meaning": "while (at it); on the occasion of; since one is doing it anyway",
+      "explanation": "The main action happens anyway; the second is added because it's convenient. Compare N1 〜がてら.",
+      "examples": [
+        {
+          "sentence": "郵便局へ行くついでに、この手紙も出してきてくれる？",
+          "reading": "{郵便|ゆうびん}{局|きょく}へ{行|い}くついでに、この{手紙|てがみ}も{出|だ}してきてくれる？",
+          "translation": "Since you're going to the post office, could you mail this letter too?"
+        },
+        {
+          "sentence": "京都へ出張したついでに、昔の友達に会ってきた。",
+          "reading": "{京都|きょうと}へ{出張|しゅっちょう}したついでに、{昔|むかし}の{友達|ともだち}に{会|あ}ってきた。",
+          "translation": "While I was on a business trip to Kyoto, I took the chance to see an old friend."
+        },
+        {
+          "sentence": "買い物のついでに、図書館に本を返した。",
+          "reading": "{買|か}い{物|もの}のついでに、{図書館|としょかん}に{本|ほん}を{返|かえ}した。",
+          "translation": "I returned some books to the library while I was out shopping."
+        }
+      ],
+      "cloze": {
+        "prompt": "郵便局へ行く___、この手紙も出してきてくれる？",
+        "answer": "ついでに",
+        "hint": "Verb-dict / Verb-ta / Noun + の + ついでに"
+      }
+    },
+    {
+      "id": "jp-n3-g-059",
+      "pattern": "〜おかげで",
+      "reading": "okage de",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + おかげで",
+      "meaning": "thanks to; because of (good result)",
+      "explanation": "Cause of a good result, with a feeling of gratitude. Sometimes used sarcastically for a bad result (君のおかげで遅刻したよ). Compare 〜せいで (blame).",
+      "examples": [
+        {
+          "sentence": "先輩が手伝ってくれたおかげで、仕事が早く終わった。",
+          "reading": "{先輩|せんぱい}が{手伝|てつだ}ってくれたおかげで、{仕事|しごと}が{早|はや}く{終|お}わった。",
+          "translation": "Thanks to my senior colleague's help, the work was finished early."
+        },
+        {
+          "sentence": "薬が効いたおかげで、熱が下がった。",
+          "reading": "{薬|くすり}が{効|き}いたおかげで、{熱|ねつ}が{下|さ}がった。",
+          "translation": "Thanks to the medicine, my fever went down."
+        },
+        {
+          "sentence": "駅が近いおかげで、雨の日も楽に通勤できる。",
+          "reading": "{駅|えき}が{近|ちか}いおかげで、{雨|あめ}の{日|ひ}も{楽|らく}に{通勤|つうきん}できる。",
+          "translation": "Because the station is close by, commuting is easy even on rainy days."
+        }
+      ],
+      "cloze": {
+        "prompt": "先輩が手伝ってくれた___、仕事が早く終わった。",
+        "answer": "おかげで",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + の + おかげで"
+      }
+    },
+    {
+      "id": "jp-n3-g-060",
+      "pattern": "〜せいで",
+      "reading": "sei de",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + せいで",
+      "meaning": "because of; due to (bad result, blame)",
+      "explanation": "Cause of a bad result, placing blame. 〜のせいにする = 'blame something on'. The opposite feeling of 〜おかげで.",
+      "examples": [
+        {
+          "sentence": "電車が遅れたせいで、面接に遅刻してしまった。",
+          "reading": "{電車|でんしゃ}が{遅|おく}れたせいで、{面接|めんせつ}に{遅刻|ちこく}してしまった。",
+          "translation": "Because the train was delayed, I was late for my interview."
+        },
+        {
+          "sentence": "夜中に犬がうるさかったせいで、ほとんど眠れなかった。",
+          "reading": "{夜中|よなか}に{犬|いぬ}がうるさかったせいで、ほとんど{眠|ねむ}れなかった。",
+          "translation": "Because the dog was so noisy in the middle of the night, I could barely sleep."
+        },
+        {
+          "sentence": "私が道を間違えたせいで、みんなを待たせてしまった。",
+          "reading": "{私|わたし}が{道|みち}を{間違|まちが}えたせいで、みんなを{待|ま}たせてしまった。",
+          "translation": "Because I took a wrong turn, I kept everyone waiting."
+        }
+      ],
+      "cloze": {
+        "prompt": "電車が遅れた___、面接に遅刻してしまった。",
+        "answer": "せいで",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + の + せいで"
+      }
+    },
+    {
+      "id": "jp-n3-g-061",
+      "pattern": "〜たとたん / 〜たとたんに",
+      "reading": "ta totan / ta totan ni",
+      "formula": "Verb-ta + とたん / とたんに",
+      "meaning": "the moment; just as (something unexpected happens)",
+      "explanation": "The second event is sudden and outside the speaker's control. Not used for the speaker's own planned actions, requests or intentions.",
+      "examples": [
+        {
+          "sentence": "立ち上がったとたんに、めまいがした。",
+          "reading": "{立|た}ち{上|あ}がったとたんに、めまいがした。",
+          "translation": "The moment I stood up, I felt dizzy."
+        },
+        {
+          "sentence": "家を出たとたん、雨が降り出した。",
+          "reading": "{家|いえ}を{出|で}たとたん、{雨|あめ}が{降|ふ}り{出|だ}した。",
+          "translation": "Just as I stepped out of the house, it started to rain."
+        },
+        {
+          "sentence": "その歌手がステージに現れたとたん、会場から大きな拍手が起こった。",
+          "reading": "その{歌手|かしゅ}がステージに{現|あらわ}れたとたん、{会場|かいじょう}から{大|おお}きな{拍手|はくしゅ}が{起|お}こった。",
+          "translation": "The moment the singer appeared on stage, the audience burst into applause."
+        }
+      ],
+      "cloze": {
+        "prompt": "立ち上がっ___、めまいがした。",
+        "answer": "たとたんに",
+        "hint": "Verb-ta + とたん / とたんに"
+      }
+    },
+    {
+      "id": "jp-n3-g-062",
+      "pattern": "〜たら〜た",
+      "reading": "tara ... ta",
+      "formula": "Verb-ta + ら ... Verb-ta",
+      "meaning": "when I did A, (I found that) B; upon doing, I discovered",
+      "explanation": "After an action, the speaker notices or discovers something. The second clause is past and outside the speaker's control. 〜と〜た is a more written equivalent.",
+      "examples": [
+        {
+          "sentence": "窓を開けたら、外は一面の雪だった。",
+          "reading": "{窓|まど}を{開|あ}けたら、{外|そと}は{一|いち}{面|めん}の{雪|ゆき}だった。",
+          "translation": "When I opened the window, everything outside was covered in snow."
+        },
+        {
+          "sentence": "久しぶりに実家に帰ったら、近所に大きなマンションが建っていた。",
+          "reading": "{久|ひさ}しぶりに{実家|じっか}に{帰|かえ}ったら、{近所|きんじょ}に{大|おお}きなマンションが{建|た}っていた。",
+          "translation": "When I went back to my parents' place for the first time in ages, I found a big apartment building had gone up nearby."
+        },
+        {
+          "sentence": "かばんの中を探してみたら、なくしたと思っていた鍵が出てきた。",
+          "reading": "かばんの{中|なか}を{探|さが}してみたら、なくしたと{思|おも}っていた{鍵|かぎ}が{出|で}てきた。",
+          "translation": "When I searched my bag, the key I thought I'd lost turned up."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-063",
+      "pattern": "〜たって / 〜だって",
+      "reading": "tatte / datte",
+      "formula": "Verb-ta + って / i-Adj-ku + たって / na-Adj / Noun + だって",
+      "meaning": "even if; no matter (casual)",
+      "explanation": "Colloquial form of 〜ても / 〜でも, often with いくら or question words. だって also means 'because' at the start of a sentence, and 'even' after nouns.",
+      "examples": [
+        {
+          "sentence": "今から急いだって、もう間に合わないよ。",
+          "reading": "{今|いま}から{急|いそ}いだって、もう{間|ま}に{合|あ}わないよ。",
+          "translation": "Even if you hurry now, you won't make it."
+        },
+        {
+          "sentence": "高くたって、欲しいものは欲しい。",
+          "reading": "{高|たか}くたって、{欲|ほ}しいものは{欲|ほ}しい。",
+          "translation": "Even if it's expensive, I want what I want."
+        },
+        {
+          "sentence": "いくら便利だって、使い方が分からなければ意味がない。",
+          "reading": "いくら{便利|べんり}だって、{使|つか}い{方|かた}が{分|わ}からなければ{意味|いみ}がない。",
+          "translation": "No matter how convenient it is, it's pointless if you don't know how to use it."
+        }
+      ],
+      "cloze": {
+        "prompt": "今から急い___、もう間に合わないよ。",
+        "answer": "だって",
+        "hint": "Verb-ta + って / i-Adj-ku + たって / na-Adj / Noun + だって"
+      }
+    },
+    {
+      "id": "jp-n3-g-064",
+      "pattern": "〜ないことはない",
+      "reading": "nai koto wa nai",
+      "formula": "Verb-nai / i-Adj-ku + ない / na-Adj + でない + ことはない",
+      "meaning": "it's not that ... not; can if necessary; not impossible",
+      "explanation": "A double negative giving a hesitant 'yes'. Also 〜ないこともない. Don't confuse with Verb-dict + ことはない ('there's no need to').",
+      "examples": [
+        {
+          "sentence": "辛い料理は食べられないことはないけど、あまり好きじゃない。",
+          "reading": "{辛|から}い{料理|りょうり}は{食|た}べられないことはないけど、あまり{好|す}きじゃない。",
+          "translation": "It's not that I can't eat spicy food, but I don't really like it."
+        },
+        {
+          "sentence": "今から急げば、間に合わないことはないと思う。",
+          "reading": "{今|いま}から{急|いそ}げば、{間|ま}に{合|あ}わないことはないと{思|おも}う。",
+          "translation": "If we hurry now, I think we can just about make it."
+        },
+        {
+          "sentence": "この服、少し派手だけど、似合わないことはないよ。",
+          "reading": "この{服|ふく}、{少|すこ}し{派手|はで}だけど、{似合|にあ}わないことはないよ。",
+          "translation": "This outfit is a bit flashy, but it's not as if it doesn't suit you."
+        }
+      ],
+      "cloze": {
+        "prompt": "辛い料理は食べられ___けど、あまり好きじゃない。",
+        "answer": "ないことはない",
+        "hint": "Verb-nai / i-Adj-ku + ない / na-Adj + でない + ことはない"
+      }
+    },
+    {
+      "id": "jp-n3-g-065",
+      "pattern": "〜てしょうがない / 〜てしかたがない",
+      "reading": "te shou ga nai / te shikata ga nai",
+      "formula": "Verb-te / i-Adj-ku + て / na-Adj + で + しょうがない / しかたがない",
+      "meaning": "extremely; can't help (feeling); unbearably",
+      "explanation": "For feelings and sensations the speaker can't control. しょうがない is more casual. Unlike 〜てたまらない, it also works with spontaneous verbs like 気になる or 涙が出る.",
+      "examples": [
+        {
+          "sentence": "昨日あまり寝ていないので、眠くてしょうがない。",
+          "reading": "{昨日|きのう}あまり{寝|ね}ていないので、{眠|ねむ}くてしょうがない。",
+          "translation": "I barely slept last night, so I'm terribly sleepy."
+        },
+        {
+          "sentence": "来週の旅行が楽しみでしかたがない。",
+          "reading": "{来週|らいしゅう}の{旅行|りょこう}が{楽|たの}しみでしかたがない。",
+          "translation": "I'm so excited about next week's trip I can hardly wait."
+        },
+        {
+          "sentence": "一人暮らしを始めたばかりのころは、家族のことが気になってしかたがなかった。",
+          "reading": "{一人暮|ひとりぐ}らしを{始|はじ}めたばかりのころは、{家族|かぞく}のことが{気|き}になってしかたがなかった。",
+          "translation": "When I'd just started living alone, I couldn't stop worrying about my family."
+        }
+      ],
+      "cloze": {
+        "prompt": "昨日あまり寝ていないので、眠く___。",
+        "answer": "てしょうがない",
+        "hint": "Verb-te / i-Adj-ku + て / na-Adj + で + しょうがない / しかたがない"
+      }
+    },
+    {
+      "id": "jp-n3-g-066",
+      "pattern": "〜てたまらない",
+      "reading": "te tamaranai",
+      "formula": "Verb-te / i-Adj-ku + て / na-Adj + で + たまらない",
+      "meaning": "unbearably; dying to; extremely (feeling)",
+      "explanation": "Strong, direct feelings or bodily sensations; very common with desire (〜たくてたまらない). Not used for objective facts. Compare 〜てしかたがない.",
+      "examples": [
+        {
+          "sentence": "この部屋はエアコンがなくて、暑くてたまらない。",
+          "reading": "この{部屋|へや}はエアコンがなくて、{暑|あつ}くてたまらない。",
+          "translation": "This room has no air conditioning; it's unbearably hot."
+        },
+        {
+          "sentence": "三年ぶりに国の家族に会えるので、うれしくてたまらない。",
+          "reading": "{三|さん}{年|ねん}ぶりに{国|くに}の{家族|かぞく}に{会|あ}えるので、うれしくてたまらない。",
+          "translation": "I'm going to see my family back home for the first time in three years, and I'm overjoyed."
+        },
+        {
+          "sentence": "試合に負けたのが悔しくてたまらなかった。",
+          "reading": "{試合|しあい}に{負|ま}けたのが{悔|くや}しくてたまらなかった。",
+          "translation": "I was terribly frustrated that we lost the match."
+        }
+      ],
+      "cloze": {
+        "prompt": "この部屋はエアコンがなくて、暑く___。",
+        "answer": "てたまらない",
+        "hint": "Verb-te / i-Adj-ku + て / na-Adj + で + たまらない"
+      }
+    },
+    {
+      "id": "jp-n3-g-067",
+      "pattern": "〜てはじめて",
+      "reading": "te hajimete",
+      "formula": "Verb-te + はじめて",
+      "meaning": "only after; not until",
+      "explanation": "Something is realized or becomes possible only after an experience; often followed by 分かる, 気づく or 知る. Also written 〜て初めて.",
+      "examples": [
+        {
+          "sentence": "病気になってはじめて、健康のありがたさが分かった。",
+          "reading": "{病気|びょうき}になってはじめて、{健康|けんこう}のありがたさが{分|わ}かった。",
+          "translation": "It was only after I got sick that I appreciated how precious good health is."
+        },
+        {
+          "sentence": "一人で暮らしてはじめて、親の苦労が分かった。",
+          "reading": "{一人|ひとり}で{暮|く}らしてはじめて、{親|おや}の{苦労|くろう}が{分|わ}かった。",
+          "translation": "Only after living alone did I understand how hard my parents had worked."
+        },
+        {
+          "sentence": "実際に使ってみてはじめて、この機械の便利さに気づいた。",
+          "reading": "{実際|じっさい}に{使|つか}ってみてはじめて、この{機械|きかい}の{便利|べんり}さに{気|き}づいた。",
+          "translation": "It wasn't until I actually tried it that I realized how handy this machine is."
+        }
+      ],
+      "cloze": {
+        "prompt": "病気になっ___、健康のありがたさが分かった。",
+        "answer": "てはじめて",
+        "hint": "Verb-te + はじめて"
+      }
+    },
+    {
+      "id": "jp-n3-g-068",
+      "pattern": "〜てばかりいる",
+      "reading": "te bakari iru",
+      "formula": "Verb-te + ばかりいる",
+      "meaning": "do nothing but; keep on doing (critical)",
+      "explanation": "A repeated or constant action, usually with criticism or dissatisfaction. Compare N4 Noun + ばかり (甘い物ばかり食べる).",
+      "examples": [
+        {
+          "sentence": "弟は休みの日、ゲームをしてばかりいる。",
+          "reading": "{弟|おとうと}は{休|やす}みの{日|ひ}、ゲームをしてばかりいる。",
+          "translation": "On his days off, my younger brother does nothing but play games."
+        },
+        {
+          "sentence": "泣いてばかりいないで、どうしたのか話してごらん。",
+          "reading": "{泣|な}いてばかりいないで、どうしたのか{話|はな}してごらん。",
+          "translation": "Stop crying and tell me what happened."
+        },
+        {
+          "sentence": "休みの間、寝てばかりいたら、かえって疲れてしまった。",
+          "reading": "{休|やす}みの{間|あいだ}、{寝|ね}てばかりいたら、かえって{疲|つか}れてしまった。",
+          "translation": "I did nothing but sleep during the break, and it actually made me more tired."
+        }
+      ],
+      "cloze": {
+        "prompt": "弟は休みの日、ゲームをし___。",
+        "answer": "てばかりいる",
+        "hint": "Verb-te + ばかりいる"
+      }
+    },
+    {
+      "id": "jp-n3-g-069",
+      "pattern": "〜ばいい",
+      "reading": "ba ii",
+      "formula": "Verb-ba + いい / i-Adj stem + ければ + いい",
+      "meaning": "should; all you need to do is; I hope (with のに/けど: I wish)",
+      "explanation": "Asks for or gives advice (〜ばいいですか = 'what should I do?'). 〜ばいいのに = 'I wish'. 〜たらいい is a near-synonym; 〜ほうがいい sounds more insistent.",
+      "examples": [
+        {
+          "sentence": "「この書類、どこに出せばいいですか。」「二階の受付に出してください。」",
+          "reading": "「この{書類|しょるい}、どこに{出|だ}せばいいですか。」「{二|に}{階|かい}の{受付|うけつけ}に{出|だ}してください。」",
+          "translation": "'Where should I hand in this form?' 'Please take it to the reception desk on the second floor.'"
+        },
+        {
+          "sentence": "分からないことがあったら、遠慮しないで私に聞けばいいよ。",
+          "reading": "{分|わ}からないことがあったら、{遠慮|えんりょ}しないで{私|わたし}に{聞|き}けばいいよ。",
+          "translation": "If there's anything you don't understand, just ask me. Don't be shy."
+        },
+        {
+          "sentence": "明日、雨が降らなければいいんだけど。",
+          "reading": "{明日|あした}、{雨|あめ}が{降|ふ}らなければいいんだけど。",
+          "translation": "I hope it doesn't rain tomorrow."
+        }
+      ],
+      "cloze": {
+        "prompt": "「この書類、どこに出せ___ですか。」「二階の受付に出してください。」",
+        "answer": "ばいい",
+        "hint": "Verb-ba + いい / i-Adj stem + ければ + いい"
+      }
+    },
+    {
+      "id": "jp-n3-g-070",
+      "pattern": "〜場合（は）",
+      "reading": "〜ばあい（は） (baai wa)",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + 場合（は）",
+      "meaning": "in the case of; if; in the event that",
+      "explanation": "Typical of instructions, rules and announcements about possible situations. Unlike 〜たら, it is not used to narrate a one-off past event.",
+      "examples": [
+        {
+          "sentence": "雨の場合は、試合は中止になります。",
+          "reading": "{雨|あめ}の{場合|ばあい}は、{試合|しあい}は{中止|ちゅうし}になります。",
+          "translation": "In case of rain, the game will be canceled."
+        },
+        {
+          "sentence": "カードをなくした場合は、すぐに銀行に連絡してください。",
+          "reading": "カードをなくした{場合|ばあい}は、すぐに{銀行|ぎんこう}に{連絡|れんらく}してください。",
+          "translation": "If you lose your card, contact the bank immediately."
+        },
+        {
+          "sentence": "予約の時間に遅れる場合は、お電話でお知らせください。",
+          "reading": "{予約|よやく}の{時間|じかん}に{遅|おく}れる{場合|ばあい}は、お{電話|でんわ}でお{知|し}らせください。",
+          "translation": "If you are going to be late for your appointment, please let us know by phone."
+        }
+      ],
+      "cloze": {
+        "prompt": "雨の___、試合は中止になります。",
+        "answer": "場合は",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + の + 場合（は）"
+      }
+    },
+    {
+      "id": "jp-n3-g-071",
+      "pattern": "〜とすれば / 〜としたら",
+      "reading": "to sureba / to shitara",
+      "formula": "Verb-plain / i-Adj / na-Adj + だ / Noun + だ + とすれば / としたら",
+      "meaning": "if; supposing that; assuming",
+      "explanation": "Sets up a hypothesis and considers what follows. Often with もし or 仮に. としたら is more conversational; とすれば sounds more like logical reasoning.",
+      "examples": [
+        {
+          "sentence": "もし宝くじで一億円当たったとしたら、何に使いますか。",
+          "reading": "もし{宝|たから}くじで{一|いち}{億|おく}{円|えん}{当|あ}たったとしたら、{何|なに}に{使|つか}いますか。",
+          "translation": "If you won 100 million yen in the lottery, what would you spend it on?"
+        },
+        {
+          "sentence": "今から出発するとすれば、向こうに着くのは夜の九時ごろになる。",
+          "reading": "{今|いま}から{出発|しゅっぱつ}するとすれば、{向|む}こうに{着|つ}くのは{夜|よる}の{九時|くじ}ごろになる。",
+          "translation": "If we set off now, we'll get there at around nine at night."
+        },
+        {
+          "sentence": "彼の話が本当だとしたら、大変なことになる。",
+          "reading": "{彼|かれ}の{話|はなし}が{本当|ほんとう}だとしたら、{大変|たいへん}なことになる。",
+          "translation": "If what he says is true, we're in serious trouble."
+        }
+      ],
+      "cloze": {
+        "prompt": "もし宝くじで一億円当たった___、何に使いますか。",
+        "answer": "としたら",
+        "hint": "Verb-plain / i-Adj / na-Adj + だ / Noun + だ + とすれば / としたら"
+      }
+    },
+    {
+      "id": "jp-n3-g-072",
+      "pattern": "〜としても",
+      "reading": "to shite mo",
+      "formula": "Verb-plain / i-Adj / na-Adj + だ / Noun + だ + としても",
+      "meaning": "even if; even supposing",
+      "explanation": "Hypothetical concession: even assuming A, B still holds. More hypothetical than 〜ても; compare 〜にしても, which often accepts a fact.",
+      "examples": [
+        {
+          "sentence": "親に反対されたとしても、私は留学するつもりだ。",
+          "reading": "{親|おや}に{反対|はんたい}されたとしても、{私|わたし}は{留学|りゅうがく}するつもりだ。",
+          "translation": "Even if my parents are against it, I intend to study abroad."
+        },
+        {
+          "sentence": "今からタクシーに乗ったとしても、九時の飛行機には間に合わないだろう。",
+          "reading": "{今|いま}からタクシーに{乗|の}ったとしても、{九時|くじ}の{飛行機|ひこうき}には{間|ま}に{合|あ}わないだろう。",
+          "translation": "Even if we took a taxi now, we probably wouldn't make the nine o'clock flight."
+        },
+        {
+          "sentence": "それが本当だとしても、ほかの人に話すべきではない。",
+          "reading": "それが{本当|ほんとう}だとしても、ほかの{人|ひと}に{話|はな}すべきではない。",
+          "translation": "Even if that's true, you shouldn't tell anyone else."
+        }
+      ],
+      "cloze": {
+        "prompt": "親に反対された___、私は留学するつもりだ。",
+        "answer": "としても",
+        "hint": "Verb-plain / i-Adj / na-Adj + だ / Noun + だ + としても"
+      }
+    },
+    {
+      "id": "jp-n3-g-073",
+      "pattern": "〜とか（hearsay）",
+      "reading": "toka (hearsay)",
+      "formula": "Sentence + とか",
+      "meaning": "I heard something like; apparently",
+      "explanation": "Vague hearsay; softer and less certain than 〜そうだ. Often 〜とかいう話だ, 〜とか聞いた, or 〜とかで (giving a reported reason). Different from listing 〜とか〜とか.",
+      "examples": [
+        {
+          "sentence": "駅前の本屋、今月で閉店するとか。寂しくなりますね。",
+          "reading": "{駅前|えきまえ}の{本屋|ほんや}、{今月|こんげつ}で{閉店|へいてん}するとか。{寂|さび}しくなりますね。",
+          "translation": "I hear the bookstore by the station is closing at the end of this month. It'll be sad to see it go."
+        },
+        {
+          "sentence": "今年の冬は、例年より寒くなるとかいう話だよ。",
+          "reading": "{今年|ことし}の{冬|ふゆ}は、{例年|れいねん}より{寒|さむ}くなるとかいう{話|はなし}だよ。",
+          "translation": "Word is that this winter is going to be colder than usual."
+        },
+        {
+          "sentence": "部長は今日、熱があるとかで休んでいます。",
+          "reading": "{部長|ぶちょう}は{今日|きょう}、{熱|ねつ}があるとかで{休|やす}んでいます。",
+          "translation": "The department manager is off today; something about having a fever."
+        }
+      ],
+      "cloze": {
+        "prompt": "駅前の本屋、今月で閉店する___。寂しくなりますね。",
+        "answer": "とか",
+        "hint": "Sentence + とか"
+      }
+    },
+    {
+      "id": "jp-n3-g-074",
+      "pattern": "〜って",
+      "reading": "tte",
+      "formula": "Sentence + って / Noun + って",
+      "meaning": "(casual quotation) says that; I heard; as for; what is",
+      "explanation": "Casual stand-in for と (quoting), そうだ (hearsay, often 〜んだって) and は (topic, especially 'what is X?'). Common in speech; avoided in formal writing.",
+      "examples": [
+        {
+          "sentence": "彼女、今日は来られないって。",
+          "reading": "{彼女|かのじょ}、{今日|きょう}は{来|こ}られないって。",
+          "translation": "She says she can't come today."
+        },
+        {
+          "sentence": "駅前に新しいカフェができたんだって。行ってみない？",
+          "reading": "{駅前|えきまえ}に{新|あたら}しいカフェができたんだって。{行|い}ってみない？",
+          "translation": "Apparently a new café opened by the station. Want to go check it out?"
+        },
+        {
+          "sentence": "「ふろしき」って何ですか。",
+          "reading": "「ふろしき」って{何|なん}ですか。",
+          "translation": "What's a furoshiki?"
+        }
+      ],
+      "cloze": {
+        "prompt": "彼女、今日は来られない___。",
+        "answer": "って",
+        "hint": "Sentence + って / Noun + って"
+      }
+    },
+    {
+      "id": "jp-n3-g-075",
+      "pattern": "〜ということだ",
+      "reading": "to iu koto da",
+      "formula": "Sentence + ということだ",
+      "meaning": "I heard that; it means that; in other words",
+      "explanation": "Two uses: reporting information (more formal than 〜そうだ) and drawing a conclusion ('so that means ...'). The conclusion use often ends in ということですね.",
+      "examples": [
+        {
+          "sentence": "駅員さんの話では、事故のため電車は一時間ほど止まるということです。",
+          "reading": "{駅員|えきいん}さんの{話|はなし}では、{事故|じこ}のため{電車|でんしゃ}は{一|いち}{時間|じかん}ほど{止|と}まるということです。",
+          "translation": "According to the station attendant, trains will be stopped for about an hour because of an accident."
+        },
+        {
+          "sentence": "「申し込みは明日までです。」「じゃあ、今日中に書類を準備しなければならないということですね。」",
+          "reading": "「{申|もう}し{込|こ}みは{明日|あした}までです。」「じゃあ、{今日中|きょうじゅう}に{書類|しょるい}を{準備|じゅんび}しなければならないということですね。」",
+          "translation": "'Applications close tomorrow.' 'So that means I have to get my documents ready today, right?'"
+        },
+        {
+          "sentence": "全員が賛成したということは、この計画で進めてもいいということだ。",
+          "reading": "{全員|ぜんいん}が{賛成|さんせい}したということは、この{計画|けいかく}で{進|すす}めてもいいということだ。",
+          "translation": "Everyone agreeing means we can go ahead with this plan."
+        }
+      ],
+      "cloze": {
+        "prompt": "全員が賛成したということは、この計画で進めてもいい___。",
+        "answer": "ということだ",
+        "hint": "Sentence + ということだ"
+      }
+    },
+    {
+      "id": "jp-n3-g-076",
+      "pattern": "〜というのは",
+      "reading": "to iu no wa",
+      "formula": "Noun / Sentence + というのは",
+      "meaning": "what is meant by ... is; ... means; the reason is",
+      "explanation": "Introduces a word to define or a situation to comment on. Casual: 〜って. At the start of a sentence, というのは introduces a reason ending in 〜からだ. Written: 〜とは.",
+      "examples": [
+        {
+          "sentence": "「割り勘」というのは、食事代などをみんなで同じ金額ずつ払うことです。",
+          "reading": "「{割|わ}り{勘|かん}」というのは、{食事|しょくじ}{代|だい}などをみんなで{同|おな}じ{金額|きんがく}ずつ{払|はら}うことです。",
+          "translation": "'Warikan' means everyone paying the same share of a meal or other bill."
+        },
+        {
+          "sentence": "一人で海外に住むというのは、思ったより大変なことだ。",
+          "reading": "{一人|ひとり}で{海外|かいがい}に{住|す}むというのは、{思|おも}ったより{大変|たいへん}なことだ。",
+          "translation": "Living abroad on your own is harder than you'd think."
+        },
+        {
+          "sentence": "来週の旅行には行けなくなった。というのは、急に出張が入ったからだ。",
+          "reading": "{来週|らいしゅう}の{旅行|りょこう}には{行|い}けなくなった。というのは、{急|きゅう}に{出張|しゅっちょう}が{入|はい}ったからだ。",
+          "translation": "I can't go on next week's trip after all. That's because a business trip suddenly came up."
+        }
+      ],
+      "cloze": {
+        "prompt": "「割り勘」___、食事代などをみんなで同じ金額ずつ払うことです。",
+        "answer": "というのは",
+        "hint": "Noun / Sentence + というのは"
+      }
+    },
+    {
+      "id": "jp-n3-g-077",
+      "pattern": "〜というより",
+      "reading": "to iu yori",
+      "formula": "Verb-plain / i-Adj / na-Adj / Noun + というより",
+      "meaning": "rather than; not so much A as B",
+      "explanation": "Corrects or refines a description: the second one fits better. Often followed by むしろ.",
+      "examples": [
+        {
+          "sentence": "今日は涼しいというより、寒いくらいだ。",
+          "reading": "{今日|きょう}は{涼|すず}しいというより、{寒|さむ}いくらいだ。",
+          "translation": "Today it's not so much cool as almost cold."
+        },
+        {
+          "sentence": "彼女は友達というより、家族のような存在だ。",
+          "reading": "{彼女|かのじょ}は{友達|ともだち}というより、{家族|かぞく}のような{存在|そんざい}だ。",
+          "translation": "She's less a friend than something like family to me."
+        },
+        {
+          "sentence": "それは意見というより、ただの文句だよ。",
+          "reading": "それは{意見|いけん}というより、ただの{文句|もんく}だよ。",
+          "translation": "That's not so much an opinion as just a complaint."
+        }
+      ],
+      "cloze": {
+        "prompt": "今日は涼しい___、寒いくらいだ。",
+        "answer": "というより",
+        "hint": "Verb-plain / i-Adj / na-Adj / Noun + というより"
+      }
+    },
+    {
+      "id": "jp-n3-g-078",
+      "pattern": "〜わりに / 〜わりには",
+      "reading": "wari ni / wari ni wa",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + わりに",
+      "meaning": "considering; for (unexpectedly)",
+      "explanation": "The result doesn't match the degree you'd expect from A (price, age, effort). Can follow adjectives, unlike 〜にしては.",
+      "examples": [
+        {
+          "sentence": "この店は値段のわりに、量が多くておいしい。",
+          "reading": "この{店|みせ}は{値段|ねだん}のわりに、{量|りょう}が{多|おお}くておいしい。",
+          "translation": "For the price, this restaurant gives you big, tasty portions."
+        },
+        {
+          "sentence": "兄はよく食べるわりには、全然太らない。",
+          "reading": "{兄|あに}はよく{食|た}べるわりには、{全然|ぜんぜん}{太|ふと}らない。",
+          "translation": "Considering how much he eats, my older brother never gains weight."
+        },
+        {
+          "sentence": "このホテルは駅から近いわりに、静かでよく眠れた。",
+          "reading": "このホテルは{駅|えき}から{近|ちか}いわりに、{静|しず}かでよく{眠|ねむ}れた。",
+          "translation": "Considering how close it is to the station, the hotel was quiet and I slept well."
+        }
+      ],
+      "cloze": {
+        "prompt": "この店は値段の___、量が多くておいしい。",
+        "answer": "わりに",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + の + わりに"
+      }
+    },
+    {
+      "id": "jp-n3-g-079",
+      "pattern": "〜くせに",
+      "reading": "kuse ni",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + くせに",
+      "meaning": "even though; despite (critical, reproachful)",
+      "explanation": "Like 〜のに, but with contempt or reproach toward the subject. Both clauses share the same subject; rarely used about oneself. Casual.",
+      "examples": [
+        {
+          "sentence": "自分では何もしないくせに、人の仕事には文句ばかり言う。",
+          "reading": "{自分|じぶん}では{何|なに}もしないくせに、{人|ひと}の{仕事|しごと}には{文句|もんく}ばかり{言|い}う。",
+          "translation": "He never does anything himself, yet he's always complaining about other people's work."
+        },
+        {
+          "sentence": "知っているくせに、どうして教えてくれなかったの？",
+          "reading": "{知|し}っているくせに、どうして{教|おし}えてくれなかったの？",
+          "translation": "You knew all along, so why didn't you tell me?"
+        },
+        {
+          "sentence": "弟は体が大きいくせに、小さな虫をこわがる。",
+          "reading": "{弟|おとうと}は{体|からだ}が{大|おお}きいくせに、{小|ちい}さな{虫|むし}をこわがる。",
+          "translation": "My younger brother is so big, and yet he's scared of tiny bugs."
+        }
+      ],
+      "cloze": {
+        "prompt": "自分では何もしない___、人の仕事には文句ばかり言う。",
+        "answer": "くせに",
+        "hint": "Verb-plain / i-Adj / na-Adj + な / Noun + の + くせに"
+      }
+    },
+    {
+      "id": "jp-n3-g-080",
+      "pattern": "〜から〜にかけて",
+      "reading": "kara ... ni kakete",
+      "formula": "Noun + から + Noun + にかけて",
+      "meaning": "from ... through; over (a period or area)",
+      "explanation": "A rough span of time or space whose edges aren't exact; common in weather reports. Compare 〜から〜まで, which marks clear start and end points.",
+      "examples": [
+        {
+          "sentence": "今夜から明日の朝にかけて、強い雨が降るでしょう。",
+          "reading": "{今夜|こんや}から{明日|あした}の{朝|あさ}にかけて、{強|つよ}い{雨|あめ}が{降|ふ}るでしょう。",
+          "translation": "Heavy rain is expected from tonight through tomorrow morning."
+        },
+        {
+          "sentence": "関東から東北にかけての広い地域で、強い揺れが観測された。",
+          "reading": "{関東|かんとう}から{東北|とうほく}にかけての{広|ひろ}い{地域|ちいき}で、{強|つよ}い{揺|ゆ}れが{観測|かんそく}された。",
+          "translation": "Strong shaking was recorded over a wide area from Kanto to Tohoku."
+        },
+        {
+          "sentence": "この花は、三月から四月にかけてきれいに咲く。",
+          "reading": "この{花|はな}は、{三月|さんがつ}から{四月|しがつ}にかけてきれいに{咲|さ}く。",
+          "translation": "This flower blooms beautifully from March through April."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-081",
+      "pattern": "〜ぶり",
+      "reading": "buri",
+      "formula": "Noun + ぶり / Verb-stem + ぶり",
+      "meaning": "for the first time in (a period); manner, way of doing",
+      "explanation": "Time span + ぶり: the first time in that long (〜ぶりに / 〜ぶりの). Noun or Verb-stem + ぶり: the way someone does something (仕事ぶり, 話しぶり).",
+      "examples": [
+        {
+          "sentence": "五年ぶりに高校の友達に会って、話が止まらなかった。",
+          "reading": "{五|ご}{年|ねん}ぶりに{高校|こうこう}の{友達|ともだち}に{会|あ}って、{話|はなし}が{止|と}まらなかった。",
+          "translation": "I saw my high school friends for the first time in five years, and we couldn't stop talking."
+        },
+        {
+          "sentence": "久しぶりですね。お元気でしたか。",
+          "reading": "{久|ひさ}しぶりですね。お{元気|げんき}でしたか。",
+          "translation": "It's been a long time. How have you been?"
+        },
+        {
+          "sentence": "新入社員の仕事ぶりを見て、部長は安心したようだ。",
+          "reading": "{新入|しんにゅう}{社員|しゃいん}の{仕事|しごと}ぶりを{見|み}て、{部長|ぶちょう}は{安心|あんしん}したようだ。",
+          "translation": "The manager seemed relieved after seeing how the new employee works."
+        }
+      ],
+      "cloze": {
+        "prompt": "五年___に高校の友達に会って、話が止まらなかった。",
+        "answer": "ぶり",
+        "hint": "Noun + ぶり / Verb-stem + ぶり"
+      }
+    },
+    {
+      "id": "jp-n3-g-082",
+      "pattern": "〜っけ",
+      "reading": "kke",
+      "formula": "Verb-ta / Noun + だ / Noun + だった + っけ",
+      "meaning": "was it?; did I?; (trying to recall)",
+      "explanation": "Checks something you've forgotten, or recalls the past fondly (〜たっけ). Polite forms: 〜でしたっけ, 〜ましたっけ.",
+      "examples": [
+        {
+          "sentence": "あれ、会議って何時からだっけ？",
+          "reading": "あれ、{会議|かいぎ}って{何|なん}{時|じ}からだっけ？",
+          "translation": "Wait, what time does the meeting start again?"
+        },
+        {
+          "sentence": "すみません、お名前、何とおっしゃいましたっけ。",
+          "reading": "すみません、お{名前|なまえ}、{何|なん}とおっしゃいましたっけ。",
+          "translation": "I'm sorry, what did you say your name was?"
+        },
+        {
+          "sentence": "子どものころ、よくこの公園で遊んだっけ。",
+          "reading": "{子|こ}どものころ、よくこの{公園|こうえん}で{遊|あそ}んだっけ。",
+          "translation": "I used to play in this park a lot as a kid, didn't I."
+        }
+      ],
+      "cloze": {
+        "prompt": "あれ、会議って何時からだ___？",
+        "answer": "っけ",
+        "hint": "Verb-ta / Noun + だ / Noun + だった + っけ"
+      }
+    },
+    {
+      "id": "jp-n3-g-083",
+      "pattern": "〜ますように",
+      "reading": "masu you ni",
+      "formula": "Verb-stem + ますように / Verb-stem + ませんように",
+      "meaning": "I hope; may (wish, prayer)",
+      "explanation": "Used for wishes and prayers, e.g. at a shrine or on tanabata strips, and at the end of letters wishing someone well.",
+      "examples": [
+        {
+          "sentence": "試験に合格できますように。",
+          "reading": "{試験|しけん}に{合格|ごうかく}できますように。",
+          "translation": "I hope I pass the exam."
+        },
+        {
+          "sentence": "明日の遠足、雨が降りませんように。",
+          "reading": "{明日|あした}の{遠足|えんそく}、{雨|あめ}が{降|ふ}りませんように。",
+          "translation": "Please don't let it rain on tomorrow's school outing."
+        },
+        {
+          "sentence": "家族みんなが元気で過ごせますように。",
+          "reading": "{家族|かぞく}みんなが{元気|げんき}で{過|す}ごせますように。",
+          "translation": "May everyone in my family stay healthy."
+        }
+      ],
+      "cloze": {
+        "prompt": "試験に合格でき___。",
+        "answer": "ますように",
+        "hint": "Verb-stem + ますように / Verb-stem + ませんように"
+      }
+    },
+    {
+      "id": "jp-n3-g-084",
+      "pattern": "〜ふりをする",
+      "reading": "furi o suru",
+      "formula": "Verb-plain / i-Adj / na-Adj + な / Noun + の + ふりをする",
+      "meaning": "pretend to; act as if",
+      "explanation": "Deliberately giving a false impression. Verb-ta is common: 寝たふり, 死んだふり.",
+      "examples": [
+        {
+          "sentence": "母に呼ばれたが、聞こえないふりをしてゲームを続けた。",
+          "reading": "{母|はは}に{呼|よ}ばれたが、{聞|き}こえないふりをしてゲームを{続|つづ}けた。",
+          "translation": "My mother called me, but I pretended not to hear and kept playing my game."
+        },
+        {
+          "sentence": "彼は本当は知っているのに、知らないふりをしている。",
+          "reading": "{彼|かれ}は{本当|ほんとう}は{知|し}っているのに、{知|し}らないふりをしている。",
+          "translation": "He actually knows, but he's pretending not to."
+        },
+        {
+          "sentence": "電車の中で、寝たふりをして席を譲らない人がいる。",
+          "reading": "{電車|でんしゃ}の{中|なか}で、{寝|ね}たふりをして{席|せき}を{譲|ゆず}らない{人|ひと}がいる。",
+          "translation": "Some people on the train pretend to be asleep so they don't have to give up their seats."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-085",
+      "pattern": "〜向き / 〜向け",
+      "reading": "〜むき / 〜むけ (muki / muke)",
+      "formula": "Noun + 向き / Noun + 向け",
+      "meaning": "suitable for / aimed at; intended for",
+      "explanation": "向き: happens to suit X well. 向け: made on purpose for X. 向き also means 'facing' (南向きの部屋).",
+      "examples": [
+        {
+          "sentence": "この料理は作り方が簡単なので、初心者向きだ。",
+          "reading": "この{料理|りょうり}は{作|つく}り{方|かた}が{簡単|かんたん}なので、{初心者|しょしんしゃ}{向|む}きだ。",
+          "translation": "This dish is easy to make, so it's well suited to beginners."
+        },
+        {
+          "sentence": "この雑誌は、若い女性向けに作られている。",
+          "reading": "この{雑誌|ざっし}は、{若|わか}い{女性|じょせい}{向|む}けに{作|つく}られている。",
+          "translation": "This magazine is made for young women."
+        },
+        {
+          "sentence": "子ども向けの番組だが、大人が見ても十分楽しめる。",
+          "reading": "{子|こ}ども{向|む}けの{番組|ばんぐみ}だが、{大人|おとな}が{見|み}ても{十分|じゅうぶん}{楽|たの}しめる。",
+          "translation": "It's a program aimed at children, but adults can enjoy it too."
+        }
+      ],
+      "cloze": {
+        "prompt": "この料理は作り方が簡単なので、初心者___だ。",
+        "answer": "向き",
+        "hint": "Noun + 向き / Noun + 向け"
+      }
+    },
+    {
+      "id": "jp-n3-g-086",
+      "pattern": "〜がち",
+      "reading": "gachi",
+      "formula": "Verb-stem / Noun + がち",
+      "meaning": "tend to; be prone to; often",
+      "explanation": "A frequent tendency toward something undesirable. Compare 〜やすい (easily happens, can be neutral) and 〜気味 (a slight sign of a condition now).",
+      "examples": [
+        {
+          "sentence": "冬になると、つい家にこもりがちになる。",
+          "reading": "{冬|ふゆ}になると、つい{家|いえ}にこもりがちになる。",
+          "translation": "When winter comes, I tend to stay cooped up at home."
+        },
+        {
+          "sentence": "娘は小さいころ病気がちだったが、今はとても元気だ。",
+          "reading": "{娘|むすめ}は{小|ちい}さいころ{病気|びょうき}がちだったが、{今|いま}はとても{元気|げんき}だ。",
+          "translation": "My daughter was often sick when she was little, but now she's very healthy."
+        },
+        {
+          "sentence": "一人暮らしだと、野菜が不足しがちです。",
+          "reading": "{一人暮|ひとりぐ}らしだと、{野菜|やさい}が{不足|ふそく}しがちです。",
+          "translation": "When you live alone, you tend not to get enough vegetables."
+        }
+      ],
+      "cloze": {
+        "prompt": "冬になると、つい家にこもり___になる。",
+        "answer": "がち",
+        "hint": "Verb-stem / Noun + がち"
+      }
+    },
+    {
+      "id": "jp-n3-g-087",
+      "pattern": "〜気味",
+      "reading": "〜ぎみ (gimi)",
+      "formula": "Noun / Verb-stem + 気味",
+      "meaning": "a touch of; slightly; somewhat (in that condition)",
+      "explanation": "A slight sign of a (usually negative) condition at present. Compare 〜がち, which means something happens often.",
+      "examples": [
+        {
+          "sentence": "少し風邪気味なので、今日は早めに帰ります。",
+          "reading": "{少|すこ}し{風邪|かぜ}{気味|ぎみ}なので、{今日|きょう}は{早|はや}めに{帰|かえ}ります。",
+          "translation": "I have a bit of a cold, so I'll head home early today."
+        },
+        {
+          "sentence": "最近、仕事が忙しくて疲れ気味だ。",
+          "reading": "{最近|さいきん}、{仕事|しごと}が{忙|いそが}しくて{疲|つか}れ{気味|ぎみ}だ。",
+          "translation": "Work has been busy lately, and I'm feeling a little worn out."
+        },
+        {
+          "sentence": "人手が足りず、工事は予定より遅れ気味だ。",
+          "reading": "{人手|ひとで}が{足|た}りず、{工事|こうじ}は{予定|よてい}より{遅|おく}れ{気味|ぎみ}だ。",
+          "translation": "They're short-handed, so the construction is running a little behind schedule."
+        }
+      ],
+      "cloze": {
+        "prompt": "少し風邪___なので、今日は早めに帰ります。",
+        "answer": "気味",
+        "hint": "Noun / Verb-stem + 気味"
+      }
+    },
+    {
+      "id": "jp-n3-g-088",
+      "pattern": "〜だらけ",
+      "reading": "darake",
+      "formula": "Noun + だらけ",
+      "meaning": "full of; covered with; riddled with",
+      "explanation": "An unpleasantly large amount of something covering or filling a place; usually negative. Compare N1 〜まみれ (covered in something sticky or dirty).",
+      "examples": [
+        {
+          "sentence": "子どもたちは、泥だらけになって帰ってきた。",
+          "reading": "{子|こ}どもたちは、{泥|どろ}だらけになって{帰|かえ}ってきた。",
+          "translation": "The children came home covered in mud."
+        },
+        {
+          "sentence": "急いで書いたレポートは、間違いだらけだった。",
+          "reading": "{急|いそ}いで{書|か}いたレポートは、{間違|まちが}いだらけだった。",
+          "translation": "The report I wrote in a hurry was full of mistakes."
+        },
+        {
+          "sentence": "引っ越したばかりで、部屋はまだ段ボールだらけだ。",
+          "reading": "{引|ひ}っ{越|こ}したばかりで、{部屋|へや}はまだ{段|だん}ボールだらけだ。",
+          "translation": "I've just moved, so my place is still full of cardboard boxes."
+        }
+      ],
+      "cloze": {
+        "prompt": "子どもたちは、泥___になって帰ってきた。",
+        "answer": "だらけ",
+        "hint": "Noun + だらけ"
+      }
+    },
+    {
+      "id": "jp-n3-g-089",
+      "pattern": "〜切る / 〜切れない",
+      "reading": "〜きる / 〜きれない (kiru / kirenai)",
+      "formula": "Verb-stem + 切る / Verb-stem + 切れない",
+      "meaning": "do completely; finish / can't finish; too many to",
+      "explanation": "Doing something through to the very end. Also describes a total state: 疲れ切る ('be utterly exhausted'). Often written in kana: 〜きる / 〜きれない.",
+      "examples": [
+        {
+          "sentence": "三時間かけて、長い小説を最後まで読み切った。",
+          "reading": "{三|さん}{時間|じかん}かけて、{長|なが}い{小説|しょうせつ}を{最後|さいご}まで{読|よ}み{切|き}った。",
+          "translation": "It took three hours, but I read the long novel right to the end."
+        },
+        {
+          "sentence": "注文しすぎて、料理を食べ切れなかった。",
+          "reading": "{注文|ちゅうもん}しすぎて、{料理|りょうり}を{食|た}べ{切|き}れなかった。",
+          "translation": "We ordered too much and couldn't finish all the food."
+        },
+        {
+          "sentence": "山の上では、数え切れないほどの星が見えた。",
+          "reading": "{山|やま}の{上|うえ}では、{数|かぞ}え{切|き}れないほどの{星|ほし}が{見|み}えた。",
+          "translation": "From the mountaintop we could see more stars than we could count."
+        }
+      ],
+      "cloze": {
+        "prompt": "山の上では、数え___ほどの星が見えた。",
+        "answer": "切れない",
+        "hint": "Verb-stem + 切る / Verb-stem + 切れない"
+      }
+    },
+    {
+      "id": "jp-n3-g-090",
+      "pattern": "〜かける",
+      "reading": "kakeru",
+      "formula": "Verb-stem + かける / Verb-stem + かけの + Noun",
+      "meaning": "half-done; start to; be about to",
+      "explanation": "An action has started but isn't finished, or something is on the verge of happening (死にかける). Verb-stem + かけの + noun describes the half-finished thing.",
+      "examples": [
+        {
+          "sentence": "読みかけの本が、机の上に置いてある。",
+          "reading": "{読|よ}みかけの{本|ほん}が、{机|つくえ}の{上|うえ}に{置|お}いてある。",
+          "translation": "There's a half-read book on the desk."
+        },
+        {
+          "sentence": "彼女は何か言いかけたが、そのまま黙ってしまった。",
+          "reading": "{彼女|かのじょ}は{何|なに}か{言|い}いかけたが、そのまま{黙|だま}ってしまった。",
+          "translation": "She started to say something, but then fell silent."
+        },
+        {
+          "sentence": "この花は枯れかけていたが、水をやったら元気になった。",
+          "reading": "この{花|はな}は{枯|か}れかけていたが、{水|みず}をやったら{元気|げんき}になった。",
+          "translation": "This flower was starting to wilt, but it perked up after I watered it."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-091",
+      "pattern": "〜合う",
+      "reading": "〜あう (au)",
+      "formula": "Verb-stem + 合う",
+      "meaning": "do to each other; do together",
+      "explanation": "Reciprocal or shared action. Many compounds are set words: 話し合う, 知り合う, 付き合う, 助け合う.",
+      "examples": [
+        {
+          "sentence": "困ったときは、お互いに助け合いましょう。",
+          "reading": "{困|こま}ったときは、お{互|たが}いに{助|たす}け{合|あ}いましょう。",
+          "translation": "Let's help each other out when things get tough."
+        },
+        {
+          "sentence": "旅行の計画について、家族で話し合った。",
+          "reading": "{旅行|りょこう}の{計画|けいかく}について、{家族|かぞく}で{話|はな}し{合|あ}った。",
+          "translation": "We talked over the travel plans as a family."
+        },
+        {
+          "sentence": "優勝が決まると、選手たちは抱き合って喜んだ。",
+          "reading": "{優勝|ゆうしょう}が{決|き}まると、{選手|せんしゅ}たちは{抱|だ}き{合|あ}って{喜|よろこ}んだ。",
+          "translation": "When their victory was confirmed, the players hugged each other in joy."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-092",
+      "pattern": "〜直す",
+      "reading": "〜なおす (naosu)",
+      "formula": "Verb-stem + 直す",
+      "meaning": "redo; do over again (to fix or improve)",
+      "explanation": "Doing something again in order to correct or improve it. Plain repetition (もう一度〜する) doesn't carry that sense of fixing.",
+      "examples": [
+        {
+          "sentence": "名前を間違えたので、書類を書き直した。",
+          "reading": "{名前|なまえ}を{間違|まちが}えたので、{書類|しょるい}を{書|か}き{直|なお}した。",
+          "translation": "I got the name wrong, so I rewrote the document."
+        },
+        {
+          "sentence": "すみません、電波が悪いので、あとでかけ直します。",
+          "reading": "すみません、{電波|でんぱ}が{悪|わる}いので、あとでかけ{直|なお}します。",
+          "translation": "Sorry, the signal's bad, so I'll call you back later."
+        },
+        {
+          "sentence": "一度はあきらめた夢だが、もう一度考え直してみることにした。",
+          "reading": "{一|いち}{度|ど}はあきらめた{夢|ゆめ}だが、もう{一度|いちど}{考|かんが}え{直|なお}してみることにした。",
+          "translation": "It's a dream I once gave up on, but I've decided to reconsider it."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-093",
+      "pattern": "〜づらい",
+      "reading": "zurai",
+      "formula": "Verb-stem + づらい",
+      "meaning": "hard to; difficult or uncomfortable to",
+      "explanation": "Stresses the doer's physical or psychological discomfort. 〜にくい (N4) is more objective, describing a thing's nature. Formal N2: 〜がたい.",
+      "examples": [
+        {
+          "sentence": "この靴は少し小さくて、歩きづらい。",
+          "reading": "この{靴|くつ}は{少|すこ}し{小|ちい}さくて、{歩|ある}きづらい。",
+          "translation": "These shoes are a bit small, so they're hard to walk in."
+        },
+        {
+          "sentence": "先輩にお金を貸してほしいとは、ちょっと言いづらい。",
+          "reading": "{先輩|せんぱい}にお{金|かね}を{貸|か}してほしいとは、ちょっと{言|い}いづらい。",
+          "translation": "It's a bit awkward to ask a senior colleague to lend me money."
+        },
+        {
+          "sentence": "字が小さくて読みづらいので、もう少し大きくしてもらえますか。",
+          "reading": "{字|じ}が{小|ちい}さくて{読|よ}みづらいので、もう{少|すこ}し{大|おお}きくしてもらえますか。",
+          "translation": "The text is too small to read comfortably. Could you make it a bit bigger?"
+        }
+      ],
+      "cloze": {
+        "prompt": "この靴は少し小さくて、歩き___。",
+        "answer": "づらい",
+        "hint": "Verb-stem + づらい"
+      }
+    },
+    {
+      "id": "jp-n3-g-094",
+      "pattern": "〜べきだ / 〜べきではない",
+      "reading": "beki da / beki de wa nai",
+      "formula": "Verb-dict + べきだ / Verb-dict + べきではない",
+      "meaning": "should; ought to / should not",
+      "explanation": "A strong opinion about what is right or one's duty; too blunt to use toward superiors. する → すべき or するべき. Compare 〜ほうがいい (advice) and 〜ものだ (social norm).",
+      "examples": [
+        {
+          "sentence": "自分が悪いと思ったら、すぐに謝るべきだ。",
+          "reading": "{自分|じぶん}が{悪|わる}いと{思|おも}ったら、すぐに{謝|あやま}るべきだ。",
+          "translation": "If you think you were in the wrong, you should apologize right away."
+        },
+        {
+          "sentence": "環境のために、私たちはもっとエネルギーを大切に使うべきだ。",
+          "reading": "{環境|かんきょう}のために、{私|わたし}たちはもっとエネルギーを{大切|たいせつ}に{使|つか}うべきだ。",
+          "translation": "For the sake of the environment, we should use energy more carefully."
+        },
+        {
+          "sentence": "病院の中では、大きな声で話すべきではない。",
+          "reading": "{病院|びょういん}の{中|なか}では、{大|おお}きな{声|こえ}で{話|はな}すべきではない。",
+          "translation": "You shouldn't talk loudly inside a hospital."
+        }
+      ],
+      "cloze": {
+        "prompt": "自分が悪いと思ったら、すぐに謝る___。",
+        "answer": "べきだ",
+        "hint": "Verb-dict + べきだ / Verb-dict + べきではない"
+      }
+    },
+    {
+      "id": "jp-n3-g-095",
+      "pattern": "〜ほど〜はない",
+      "reading": "hodo ... wa nai",
+      "formula": "Noun + ほど + i-Adj / na-Adj + な + Noun + はない",
+      "meaning": "nothing is as ... as; there's no ... like",
+      "explanation": "Says X is the most ... of all, usually from personal experience or feeling. Also 〜くらい〜はない.",
+      "examples": [
+        {
+          "sentence": "仕事の後に飲む冷たいビールほどおいしいものはない。",
+          "reading": "{仕事|しごと}の{後|あと}に{飲|の}む{冷|つめ}たいビールほどおいしいものはない。",
+          "translation": "Nothing tastes as good as an ice-cold beer after work."
+        },
+        {
+          "sentence": "この町で、あの店ほど安くておいしいラーメン屋はない。",
+          "reading": "この{町|まち}で、あの{店|みせ}ほど{安|やす}くておいしいラーメン{屋|や}はない。",
+          "translation": "There's no ramen shop in this town as cheap and tasty as that one."
+        },
+        {
+          "sentence": "健康ほど大切なものはないと、病気になって気づいた。",
+          "reading": "{健康|けんこう}ほど{大切|たいせつ}なものはないと、{病気|びょうき}になって{気|き}づいた。",
+          "translation": "When I got sick, I realized that nothing is as important as good health."
+        }
+      ]
+    },
+    {
+      "id": "jp-n3-g-096",
+      "pattern": "〜しかない",
+      "reading": "shika nai (no choice)",
+      "formula": "Verb-dict + しかない",
+      "meaning": "have no choice but to; can only",
+      "explanation": "No other option exists, so the speaker accepts this one. Differs from Noun + しか〜ない ('only'). Formal N2 equivalent: 〜ほかない.",
+      "examples": [
+        {
+          "sentence": "終電に乗り遅れたから、タクシーで帰るしかない。",
+          "reading": "{終電|しゅうでん}に{乗|の}り{遅|おく}れたから、タクシーで{帰|かえ}るしかない。",
+          "translation": "I missed the last train, so I have no choice but to take a taxi home."
+        },
+        {
+          "sentence": "誰も手伝ってくれないなら、一人でやるしかない。",
+          "reading": "{誰|だれ}も{手伝|てつだ}ってくれないなら、{一人|ひとり}でやるしかない。",
+          "translation": "If nobody will help me, I'll just have to do it myself."
+        },
+        {
+          "sentence": "ここまで来たら、もう最後まで頑張るしかないね。",
+          "reading": "ここまで{来|き}たら、もう{最後|さいご}まで{頑張|がんば}るしかないね。",
+          "translation": "Now that we've come this far, all we can do is give it our all to the end."
+        }
+      ],
+      "cloze": {
+        "prompt": "終電に乗り遅れたから、タクシーで帰る___。",
+        "answer": "しかない",
+        "hint": "Verb-dict + しかない"
+      }
+    },
+    {
+      "id": "jp-n3-g-097",
+      "pattern": "〜まで（even）",
+      "reading": "made (even)",
+      "formula": "Noun + まで / Noun + にまで",
+      "meaning": "even (an extreme case)",
+      "explanation": "Adds an extreme item on top of others, often with surprise or dismay. Compare 〜さえ, which picks out one extreme example on its own.",
+      "examples": [
+        {
+          "sentence": "最近は、小学生までスマホを持っている。",
+          "reading": "{最近|さいきん}は、{小学生|しょうがくせい}までスマホを{持|も}っている。",
+          "translation": "These days even elementary school kids have smartphones."
+        },
+        {
+          "sentence": "親友にまでうそをつかれて、とてもショックだった。",
+          "reading": "{親友|しんゆう}にまでうそをつかれて、とてもショックだった。",
+          "translation": "I was really shocked that even my best friend lied to me."
+        },
+        {
+          "sentence": "雨だけでなく、風まで強くなってきた。",
+          "reading": "{雨|あめ}だけでなく、{風|かぜ}まで{強|つよ}くなってきた。",
+          "translation": "It's not just the rain; now even the wind is getting stronger."
+        }
+      ],
+      "cloze": {
+        "prompt": "最近は、小学生___スマホを持っている。",
+        "answer": "まで",
+        "hint": "Noun + まで / Noun + にまで"
+      }
+    },
+    {
+      "id": "jp-n3-g-098",
+      "pattern": "〜ところだった",
+      "reading": "tokoro datta",
+      "formula": "Verb-dict + ところだった",
+      "meaning": "almost; nearly (but didn't)",
+      "explanation": "Something (usually bad) came very close to happening but didn't. Often with もう少しで, 危うく or a 〜たら clause. Compare 〜そうになった.",
+      "examples": [
+        {
+          "sentence": "考え事をしていて、もう少しで車にひかれるところだった。",
+          "reading": "{考|かんが}え{事|ごと}をしていて、もう{少|すこ}しで{車|くるま}にひかれるところだった。",
+          "translation": "I was lost in thought and nearly got hit by a car."
+        },
+        {
+          "sentence": "目覚ましが鳴らなくて、危うく飛行機に乗り遅れるところだった。",
+          "reading": "{目覚|めざ}ましが{鳴|な}らなくて、{危|あや}うく{飛行機|ひこうき}に{乗|の}り{遅|おく}れるところだった。",
+          "translation": "My alarm didn't go off, and I very nearly missed my flight."
+        },
+        {
+          "sentence": "君が教えてくれなかったら、大事な書類を出し忘れるところだったよ。",
+          "reading": "{君|きみ}が{教|おし}えてくれなかったら、{大事|だいじ}な{書類|しょるい}を{出|だ}し{忘|わす}れるところだったよ。",
+          "translation": "If you hadn't reminded me, I would have forgotten to hand in the important documents."
+        }
+      ],
+      "cloze": {
+        "prompt": "考え事をしていて、もう少しで車にひかれる___。",
+        "answer": "ところだった",
+        "hint": "Verb-dict + ところだった"
+      }
+    },
+    {
+      "id": "jp-n3-g-099",
+      "pattern": "〜からといって",
+      "reading": "kara to itte",
+      "formula": "Sentence + からといって",
+      "meaning": "just because (... doesn't mean); simply because",
+      "explanation": "Denies that a reason automatically leads to a conclusion. Usually followed by a negative such as 〜わけではない or 〜とは限らない. Casual: 〜からって.",
+      "examples": [
+        {
+          "sentence": "日本人だからといって、みんなが敬語を正しく使えるわけではない。",
+          "reading": "{日本人|にほんじん}だからといって、みんなが{敬語|けいご}を{正|ただ}しく{使|つか}えるわけではない。",
+          "translation": "Just because someone is Japanese doesn't mean they can use keigo correctly."
+        },
+        {
+          "sentence": "忙しいからといって、朝ご飯を食べないのは体によくない。",
+          "reading": "{忙|いそが}しいからといって、{朝|あさ}ご{飯|はん}を{食|た}べないのは{体|からだ}によくない。",
+          "translation": "Skipping breakfast just because you're busy isn't good for you."
+        },
+        {
+          "sentence": "一回負けたからといって、あきらめる必要はない。",
+          "reading": "{一回|いっかい}{負|ま}けたからといって、あきらめる{必要|ひつよう}はない。",
+          "translation": "There's no need to give up just because you lost once."
+        }
+      ],
+      "cloze": {
+        "prompt": "日本人だ___、みんなが敬語を正しく使えるわけではない。",
+        "answer": "からといって",
+        "hint": "Sentence + からといって"
+      }
+    },
+    {
+      "id": "jp-n3-g-100",
+      "pattern": "〜とおりに / 〜どおりに",
+      "reading": "toori ni / doori ni",
+      "formula": "Verb-dict / Verb-ta / Noun + の + とおりに / Noun + どおりに",
+      "meaning": "as; in the way that; exactly as",
+      "explanation": "Doing something exactly like a model, instruction or prediction. Directly after a noun it becomes どおり (予定どおり, 思いどおり). に is often dropped. そのとおりだ = 'exactly'.",
+      "examples": [
+        {
+          "sentence": "説明書に書いてあるとおりに組み立てたのに、うまく動かない。",
+          "reading": "{説明|せつめい}{書|しょ}に{書|か}いてあるとおりに{組|く}み{立|た}てたのに、うまく{動|うご}かない。",
+          "translation": "I put it together exactly as the manual says, but it doesn't work properly."
+        },
+        {
+          "sentence": "先生が言ったとおり、試験には去年と似た問題が出た。",
+          "reading": "{先生|せんせい}が{言|い}ったとおり、{試験|しけん}には{去年|きょねん}と{似|に}た{問題|もんだい}が{出|で}た。",
+          "translation": "Just as the teacher said, questions similar to last year's came up on the exam."
+        },
+        {
+          "sentence": "工事は予定どおりに進んでいる。",
+          "reading": "{工事|こうじ}は{予定|よてい}どおりに{進|すす}んでいる。",
+          "translation": "The construction is going according to schedule."
+        }
+      ],
+      "cloze": {
+        "prompt": "説明書に書いてある___組み立てたのに、うまく動かない。",
+        "answer": "とおりに",
+        "hint": "Verb-dict / Verb-ta / Noun + の + とおりに / Noun + どおりに"
+      }
+    },
+    {
+      "id": "jp-n3-g-101",
+      "pattern": "〜なんか / 〜なんて",
+      "reading": "nanka / nante",
+      "formula": "Noun + なんか / Noun + なんて / Sentence + なんて",
+      "meaning": "things like; the likes of (dismissive or humble); how ...! (surprise)",
+      "explanation": "Casual version of など with a dismissive, humble or surprised tone. なんか also softens suggestions (お茶なんかどう？). Sentence + なんて shows surprise or disbelief.",
+      "examples": [
+        {
+          "sentence": "私なんか、まだまだ初心者です。",
+          "reading": "{私|わたし}なんか、まだまだ{初心者|しょしんしゃ}です。",
+          "translation": "Someone like me is still just a beginner."
+        },
+        {
+          "sentence": "幽霊なんて、いるわけがないよ。",
+          "reading": "{幽霊|ゆうれい}なんて、いるわけがないよ。",
+          "translation": "Ghosts? There's no way they exist."
+        },
+        {
+          "sentence": "あの二人が結婚するなんて、びっくりした。",
+          "reading": "あの{二人|ふたり}が{結婚|けっこん}するなんて、びっくりした。",
+          "translation": "Those two are getting married? I was so surprised!"
+        }
+      ],
+      "cloze": {
+        "prompt": "私___、まだまだ初心者です。",
+        "answer": "なんか",
+        "hint": "Noun + なんか / Noun + なんて / Sentence + なんて"
+      }
+    }
+  ]
+}

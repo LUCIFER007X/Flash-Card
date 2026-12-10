@@ -1,0 +1,307 @@
+{
+  "levelId": "kr-t3",
+  "languageId": "kr",
+  "count": 12,
+  "entries": [
+    {
+      "id": "kr-t3-g-001",
+      "pattern": "-(으)ㄴ/는데",
+      "reading": "-(eu)n / -neunde",
+      "formula": "V + 는데 | A + (으)ㄴ데 | N + 인데 | Past: -았/었는데",
+      "meaning": "ปูบริบทเบื้องหลัง หรือขัดแย้งอ่อนๆ · Background context & soft contrast",
+      "explanation": "ไวยากรณ์หัวใจของภาษาเกาหลีระดับกลาง ใช้เกริ่นสถานการณ์ก่อนถาม/ขอร้อง/เสนอแนะ หรือแสดงความขัดแย้งแบบนุ่มนวลกว่า -지만",
+      "examples": [
+        {
+          "sentence": "밖이 좀 추운데 창문을 닫아도 될까요?",
+          "reading": "Bakki jom chuunde changmuneul dadado doelkkayo?",
+          "translation": "ข้างนอกค่อนข้างหนาว ขอปิดหน้าต่างได้ไหมคะ"
+        },
+        {
+          "sentence": "어제 그 식당에 갔는데 사람이 너무 많아서 그냥 나왔어요.",
+          "reading": "Eoje geu sikdange ganneunde sarami neomu manaseo geunyang nawasseoyo.",
+          "translation": "เมื่อวานไปร้านนั้นมาแต่คนเยอะเกินไปเลยเดินออกมาเฉยๆ"
+        }
+      ],
+      "cloze": {
+        "prompt": "한국어로 발표를 해야 하___ 좀 긴장돼요.",
+        "answer": "는데",
+        "hint": "คำกริยา 하다 + 는데 สำหรับเกริ่นบริบท"
+      }
+    },
+    {
+      "id": "kr-t3-g-002",
+      "pattern": "-(으)ㄴ/는 것 같다",
+      "reading": "-(eu)n / -neun geot gatda",
+      "formula": "V ปัจจุบัน: -는 것 같다 | V อดีต / A: -(으)ㄴ 것 같다 | อนาคต: -(으)ㄹ 것 같다",
+      "meaning": "ดูเหมือนว่า... / คิดว่าน่าจะ... · Supposition & softening opinions",
+      "explanation": "ใช้คาดเดาจากสิ่งที่เห็นหรือแสดงความคิดเห็นอย่างนุ่มนวลไม่ฟันธงเกินไป ควรจำการแบ่ง tense ให้แม่น: ปัจจุบัน (-는), อดีต/คุณศัพท์ (-(으)ㄴ), อนาคต (-(으)ㄹ)",
+      "examples": [
+        {
+          "sentence": "구름이 잔뜩 낀 걸 보니 곧 소나기가 올 것 같아요.",
+          "reading": "Gureumi jantteuk kkin geol boni got sonagiga ol geot gatayo.",
+          "translation": "ดูจากเมฆที่ครึ้มเต็มฟ้าแล้ว อีกเดี๋ยวฝนน่าจะตกลงมา"
+        },
+        {
+          "sentence": "이 방법은 초보자에게는 조금 복잡한 것 같아요.",
+          "reading": "I bangbeobeun chobojageneun jogeum bokjaphan geot gatayo.",
+          "translation": "ฉันคิดว่าวิธีนี้อาจจะซับซ้อนไปหน่อยสำหรับมือใหม่"
+        }
+      ],
+      "cloze": {
+        "prompt": "민수 씨가 벌써 집에 도착___ 것 같아요. (도착하다 - อดีต)",
+        "answer": "한",
+        "hint": "กริยาอดีต 도착하다 + ㄴ 것 같아요"
+      }
+    },
+    {
+      "id": "kr-t3-g-003",
+      "pattern": "-기 때문에",
+      "reading": "-gi ttaemune",
+      "formula": "V/A stem + 기 때문에 | N + 때문에",
+      "meaning": "เนื่องจาก... / เพราะว่า... · Explicit formal reason \"because\"",
+      "explanation": "บอกเหตุผลชัดเจนและเป็นทางการกว่า -아/어서 นิยมใช้ในงานเขียน การนำเสนอ และข้อสอบ TOPIK II หากเป็นคำนามใช้ N 때문에 โดยไม่ใส่ 기 และประโยคหลังไม่ใช้คำสั่ง/คำชวน",
+      "examples": [
+        {
+          "sentence": "대중교통이 편리하기 때문에 출퇴근이 편합니다.",
+          "reading": "Daejunggyotongi pyeollihagi ttaemune chultoegeuni pyeonhamnida.",
+          "translation": "เนื่องจากระบบขนส่งสาธารณะสะดวก การเดินทางไปกลับที่ทำงานจึงสบาย"
+        },
+        {
+          "sentence": "갑작스러운 폭설 때문에 항공편이 지연되었습니다.",
+          "reading": "Gapjakseureoun pokseol ttaemune hanggongpyeoni jiyeondoeeotseumnida.",
+          "translation": "เนื่องจากหิมะตกหนักกะทันหัน เที่ยวบินจึงล่าช้า"
+        }
+      ],
+      "cloze": {
+        "prompt": "건강을 유지하___ 때문에 매일 아침 스트레칭을 합니다.",
+        "answer": "기",
+        "hint": "โครงสร้าง V/A + ___ 때문에"
+      }
+    },
+    {
+      "id": "kr-t3-g-004",
+      "pattern": "-(으)ㄹ 뿐만 아니라",
+      "reading": "-(eu)l ppunman anira",
+      "formula": "V/A + (으)ㄹ 뿐만 아니라 | N + 뿐만 아니라",
+      "meaning": "ไม่เพียงแต่...แต่ยัง...อีกด้วย · \"Not only ... but also\"",
+      "explanation": "ใช้เพิ่มข้อมูลหรือคุณสมบัติที่ไปในทิศทางเดียวกัน (บวก+บวก หรือ ลบ+ลบ) ประโยคหลังมักมีคำช่วย 도 (ก็...ด้วย) เพื่อเสริมความหมาย",
+      "examples": [
+        {
+          "sentence": "그녀는 영어를 잘할 뿐만 아니라 일본어도 유창해요.",
+          "reading": "Geunyeoneun Yeongeoreul jalhal ppunman anira Ilboneodo yuchanghaeyo.",
+          "translation": "เธอไม่เพียงแต่เก่งภาษาอังกฤษ แต่ยังพูดภาษาญี่ปุ่นได้คล่องอีกด้วย"
+        },
+        {
+          "sentence": "이 도시는 경치가 아름다울 뿐만 아니라 음식도 훌륭합니다.",
+          "reading": "I dosineun gyeongchiga areumdaul ppunman anira eumsikdo hullyunghamnida.",
+          "translation": "เมืองนี้ไม่เพียงแต่มีทิวทัศน์งดงาม แต่อาหารก็ยอดเยี่ยมด้วย"
+        }
+      ],
+      "cloze": {
+        "prompt": "이 카페는 커피가 맛있___ 뿐만 아니라 분위기도 조용해요. (맛있다)",
+        "answer": "을",
+        "hint": "맛있다 มีตัวสะกด + 을 뿐만 아니라"
+      }
+    },
+    {
+      "id": "kr-t3-g-005",
+      "pattern": "-게 되다",
+      "reading": "-ge doeda",
+      "formula": "V stem + 게 되다",
+      "meaning": "ได้กลายมาเป็น... / เกิดเหตุให้ต้อง... · Come to / end up (external shift)",
+      "explanation": "เน้นการเปลี่ยนแปลงของสถานการณ์หรือความสามารถที่เกิดขึ้นจากปัจจัยภายนอกหรือตามกาลเวลา ไม่ใช่การบังคับตั้งใจทำเองโดยตรง (เช่น ได้มาทำงานที่เกาหลี, เริ่มชอบกินอาหารเผ็ด)",
+      "examples": [
+        {
+          "sentence": "우연히 친구 소개로 이 회사에서 일하게 되었어요.",
+          "reading": "Uyeonhi chingu sogaero i hoesaeseo ilhage doeeosseoyo.",
+          "translation": "บังเอิญเพื่อนแนะนำเลยได้มาทำงานที่บริษัทนี้"
+        },
+        {
+          "sentence": "매일 꾸준히 연습하니까 자연스럽게 발음이 좋아지게 됐어요.",
+          "reading": "Maeil kkujunhi yeonseuphanikka jayeonseureopge bareumi joajige dwaesseoyo.",
+          "translation": "พอฝึกสม่ำเสมอทุกวัน การออกเสียงก็ค่อยๆ ดีขึ้นเองโดยธรรมชาติ"
+        }
+      ],
+      "cloze": {
+        "prompt": "유학을 가면서 처음으로 혼자 살___ 되었어요.",
+        "answer": "게",
+        "hint": "โครงสร้าง V + ___ 되다"
+      }
+    },
+    {
+      "id": "kr-t3-g-006",
+      "pattern": "-(으)ㄴ 적이 있다/없다",
+      "reading": "-(eu)n jeogi itda / eopda",
+      "formula": "V (มีตัวสะกด) + 은 적이 있다/없다 | V (ไม่มีตัวสะกด/ㄹ) + ㄴ 적이 있다/없다",
+      "meaning": "เคย... / ไม่เคย... (ประสบการณ์ในอดีต) · Having or lacking past experience",
+      "explanation": "ใช้ถามหรือเล่าประสบการณ์ชีวิตที่เคยเกิดหรือไม่เคยเกิดขึ้นเลย ใช้เฉพาะกับคำกริยาเท่านั้น หากพูดว่าไม่เคยเลยมักใส่ 한 번도 ไว้ข้างหน้า",
+      "examples": [
+        {
+          "sentence": "한국에서 한옥에 묵어 본 적이 있어요?",
+          "reading": "Hangugeseo hanoge mugeo bon jeogi isseoyo?",
+          "translation": "คุณเคยลองพักบ้านฮันอกที่เกาหลีไหมคะ"
+        },
+        {
+          "sentence": "저는 아직 스키를 타 본 적이 한 번도 없어요.",
+          "reading": "Jeoneun ajik seukireul ta bon jeogi han beondo eopseoyo.",
+          "translation": "ฉันยังไม่เคยลองเล่นสกีเลยสักครั้ง"
+        }
+      ],
+      "cloze": {
+        "prompt": "이렇게 맑은 밤하늘을 ___ 적이 없어요. (보다)",
+        "answer": "본",
+        "hint": "보다 ไม่มีตัวสะกด + ㄴ 적이 없다"
+      }
+    },
+    {
+      "id": "kr-t3-g-007",
+      "pattern": "-기 전에 · -(으)ㄴ 후에",
+      "reading": "-gi jeone · -(eu)n hue",
+      "formula": "V + 기 전에 (ก่อน...) | V + (으)ㄴ 후에 (หลังจาก...) | N + 전에 / 후에",
+      "meaning": "ก่อนที่จะ... / หลังจากที่... · Temporal order \"before / after\"",
+      "explanation": "ช่วยเรียงลำดับเหตุการณ์อย่างชัดเจน ระวังความต่างของรูปเชื่อม: 전에 ใช้ -기 전에 (ไม่ผันตามตัวสะกด) ส่วน 후에 ใช้ -(으)ㄴ 후에 (รูปอดีตขยายนาม) และหลังคำนามใช้ตรงๆ เช่น 식사 후에",
+      "examples": [
+        {
+          "sentence": "잠들기 전에 휴대폰을 멀리 두고 책을 읽어요.",
+          "reading": "Jamdeulgi jeone hyudaeponerul meolli dugo chaegeul ilgeoyo.",
+          "translation": "ก่อนนอนฉันวางมือถือไว้ห่างๆ แล้วอ่านหนังสือ"
+        },
+        {
+          "sentence": "발표를 마친 후에 질의응답 시간을 가졌습니다.",
+          "reading": "Balpyoreul machin hue jiruieungdap siganeul gajyeotseumnida.",
+          "translation": "หลังจากจบการนำเสนอ ก็ได้มีช่วงถาม-ตอบ"
+        }
+      ],
+      "cloze": {
+        "prompt": "서류를 제출하___ 전에 오타가 없는지 확인하세요.",
+        "answer": "기",
+        "hint": "โครงสร้าง V + ___ 전에"
+      }
+    },
+    {
+      "id": "kr-t3-g-008",
+      "pattern": "-아/어지다",
+      "reading": "-a / -eojida",
+      "formula": "Adj stem + 아/어지다",
+      "meaning": "ค่อยๆ กลายเป็น...มากขึ้น · Gradual change of state \"become + Adj\"",
+      "explanation": "เปลี่ยนคำคุณศัพท์ให้กลายเป็นคำกริยาที่สื่อถึงการเปลี่ยนแปลงสภาพอย่างต่อเนื่อง เช่น 춥다 (หนาว) -> 추워지다 (เริ่มหนาวขึ้น), 건강하다 -> 건강해지다 (แข็งแรงขึ้น)",
+      "examples": [
+        {
+          "sentence": "가을이 되니 아침저녁으로 공기가 쌀쌀해졌어요.",
+          "reading": "Gaeuri doeni achimjeonyeogeuro gonggiga ssalssalhaejyeosseoyo.",
+          "translation": "พอเข้าฤดูใบไม้ร่วง อากาศช่วงเช้าและเย็นก็เย็นยะเยือกขึ้น"
+        },
+        {
+          "sentence": "지하철 노선이 늘어나서 이동이 훨씬 편해졌습니다.",
+          "reading": "Jihacheol noseoni neureonaseo idongi hwolssin pyeonhaejyeotseumnida.",
+          "translation": "เพราะสายรถไฟใต้ดินเพิ่มขึ้น การเดินทางจึงสะดวกขึ้นมาก"
+        }
+      ],
+      "cloze": {
+        "prompt": "꾸준히 운동했더니 체력이 많이 좋아___ . (좋아지다 - อดีตสุภาพ)",
+        "answer": "졌어요",
+        "hint": "ผัน 지다 เป็นอดีตสุภาพ (-졌어요)"
+      }
+    },
+    {
+      "id": "kr-t3-g-009",
+      "pattern": "-(으)ㄹ 줄 알다/모르다",
+      "reading": "-(eu)l jul alda / moreuda",
+      "formula": "V + (으)ㄹ 줄 알다/모르다 (ทำเป็น/ไม่เป็น) | Past: -(으)ㄹ 줄 알았다 (นึกว่า...)",
+      "meaning": "รู้วิธีทำ / ทำไม่เป็น (และรูปอดีตแปลว่า \"นึกว่า...\") · Knowing how to & mistaken assumption",
+      "explanation": "ในรูปปัจจุบันใช้บอกทักษะที่เรียนรู้มา (ขับรถเป็น ทำอาหารไม่เป็น) แต่เมื่อใช้รูปอดีต 알았다/몰랐다 จะเปลี่ยนความหมายเป็น \"นึกว่า...เสียอีก / ไม่นึกเลยว่า...\"",
+      "examples": [
+        {
+          "sentence": "어릴 때 배워서 피아노를 조금 칠 줄 알아요.",
+          "reading": "Eoril ttae baewoseo pianoreul jogeum chil jul arayo.",
+          "translation": "เพราะเรียนตอนเด็ก เลยพอเล่นเปียโนเป็นนิดหน่อย"
+        },
+        {
+          "sentence": "오늘 비가 이렇게 많이 올 줄 몰랐어요.",
+          "reading": "Oneul biga ireoke mani ol jul mollasseoyo.",
+          "translation": "ไม่นึกเลยว่าวันนี้ฝนจะตกหนักขนาดนี้"
+        }
+      ],
+      "cloze": {
+        "prompt": "저는 아직 김치를 담___ 줄 몰라요. (담그다)",
+        "answer": "글",
+        "hint": "담그다 ไม่มีตัวสะกด + ㄹ (담그 + ㄹ -> 담글)"
+      }
+    },
+    {
+      "id": "kr-t3-g-010",
+      "pattern": "-도록",
+      "reading": "-dorok",
+      "formula": "V stem + 도록",
+      "meaning": "เพื่อที่จะให้... / จนกระทั่งถึงระดับ... · Purpose \"so that\" or extent \"until\"",
+      "explanation": "ใช้บอกจุดประสงค์หรือเป้าหมายของการกระทำ (พูดช้าๆ เพื่อที่ทุกคนจะได้เข้าใจ) และใช้บอกขอบเขตหรือระดับความเข้มข้น (ทำงานจนดึกดื่น 밤늦도록)",
+      "examples": [
+        {
+          "sentence": "뒷자리에 앉은 사람도 잘 들을 수 있도록 크게 말해 주세요.",
+          "reading": "Dwitjarie anjeun saramdo jal deureul su itdorok keuge malhae juseyo.",
+          "translation": "กรุณาพูดเสียงดังเพื่อให้คนที่นั่งแถวหลังได้ยินชัดเจนด้วยครับ"
+        },
+        {
+          "sentence": "어젯밤에는 밤이 깊도록 친구와 이야기를 나눴어요.",
+          "reading": "Eojetbameneun bami gipdorok chinguwa iyagireul nanwosseoyo.",
+          "translation": "เมื่อคืนฉันคุยกับเพื่อนจนดึกดื่นเลย"
+        }
+      ],
+      "cloze": {
+        "prompt": "감기에 걸리지 않___ 따뜻하게 입고 나가세요.",
+        "answer": "도록",
+        "hint": "โครงสร้างเพื่อจุดประสงค์ V + ___ (\"เพื่อที่จะไม่...\")"
+      }
+    },
+    {
+      "id": "kr-t3-g-011",
+      "pattern": "-거나",
+      "reading": "-geona",
+      "formula": "V/A stem + 거나",
+      "meaning": "หรือ / ไม่ก็... (เลือกอย่างใดอย่างหนึ่ง) · Choice between actions or states \"or\"",
+      "explanation": "ใช้เชื่อมกริยาหรือคำคุณศัพท์เพื่อระบุทางเลือก (สำหรับคำนามใช้ -(이)나 แทน) สามารถใช้ซ้ำในสองกริยาเพื่อบอกว่า \"ไม่ว่าจะทำ A หรือ B\"",
+      "examples": [
+        {
+          "sentence": "주말에는 주로 영화를 보거나 카페에서 책을 읽어요.",
+          "reading": "Jumareneun juro yeonghwareul bogeona kapeeseo chaegeul ilgeoyo.",
+          "translation": "วันหยุดสุดสัปดาห์ส่วนใหญ่ฉันจะดูหนังหรือไม่ก็อ่านหนังสือที่คาเฟ่"
+        },
+        {
+          "sentence": "문제가 생기거나 도움이 필요하면 바로 연락해 주세요.",
+          "reading": "Munjega saenggigeona doumi piryohamyeon baro yeollakhae juseyo.",
+          "translation": "ถ้าเกิดปัญหาหรือต้องการความช่วยเหลือ ติดต่อมาทันทีเลยนะครับ"
+        }
+      ],
+      "cloze": {
+        "prompt": "스트레스를 받으면 음악을 듣___ 산책을 해요.",
+        "answer": "거나",
+        "hint": "คำเชื่อมทางเลือกระหว่างสองกริยา (\"หรือ\")"
+      }
+    },
+    {
+      "id": "kr-t3-g-012",
+      "pattern": "-아/어도 되다",
+      "reading": "-a / -eodo doeda",
+      "formula": "V/A stem + 아/어도 되다 | ห้ามทำ: -(으)면 안 되다",
+      "meaning": "ทำ...ก็ได้ / ขออนุญาตทำ... · Asking & granting permission \"may / it is okay to\"",
+      "explanation": "ใช้ขออนุญาตอย่างสุภาพ (-아/어도 될까요?) หรืออนุญาตให้ทำได้ (-아/어도 돼요) รูปปฏิเสธว่า \"ไม่จำเป็นต้องทำก็ได้\" คือ -지 않아도 되다 ส่วน \"ห้ามทำ\" คือ -(으)면 안 되다",
+      "examples": [
+        {
+          "sentence": "박물관 안에서 플래시 없이 사진을 찍어도 되나요?",
+          "reading": "Bangmulgwan aneseo peullaesi eopsi sajineul jjigeodo doenayo?",
+          "translation": "ในพิพิธภัณฑ์ถ่ายรูปโดยไม่เปิดแฟลชได้ไหมคะ"
+        },
+        {
+          "sentence": "오늘은 일찍 끝났으니 먼저 퇴근해도 돼요.",
+          "reading": "Oneureun iljjik kkeunnasseuni meonjeo toegeunhaedo dwaeyo.",
+          "translation": "วันนี้เสร็จงานเร็ว กลับบ้านก่อนได้เลยครับ"
+        }
+      ],
+      "cloze": {
+        "prompt": "잠시 여기에 짐을 두어___ 될까요?",
+        "answer": "도",
+        "hint": "โครงสร้างขออนุญาต -아/어___ 되다"
+      }
+    }
+  ]
+}

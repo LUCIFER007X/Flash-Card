@@ -9,12 +9,12 @@ export type ThemeName = 'kanso-light' | 'mono-dark';
 export type StudyDirection = 'word-first' | 'meaning-first';
 
 export interface Language {
-  id: string; // 'jp' | 'en' | 'kr' | custom id
-  code: string; // 'JP' | 'EN' | 'KR'
-  name: string; // 'Japanese' | 'English' | 'Korean'
-  nativeName: string; // '日本語' | 'English' | '한국어'
-  levelSystem: string; // 'JLPT N5–N1' | 'CEFR A1–C1' | 'TOPIK I–II (Lv.1–6)'
-  ttsLang: string; // 'ja-JP' | 'en-US' | 'ko-KR'
+  id: string; // 'jp' | 'en' | 'kr' | 'zh' | custom id
+  code: string; // 'JP' | 'EN' | 'KR' | 'ZH'
+  name: string; // 'Japanese' | 'English' | 'Korean' | 'Chinese'
+  nativeName: string; // '日本語' | 'English' | '한국어' | '中文'
+  levelSystem: string; // 'JLPT N5–N1' | 'CEFR A1–C1' | 'TOPIK I–II (Lv.1–6)' | 'HSK 3.0 (Lv.1–9)'
+  ttsLang: string; // 'ja-JP' | 'en-US' | 'ko-KR' | 'zh-CN'
   preferredVoiceURI?: string;
   order: number;
 }
@@ -67,6 +67,38 @@ export interface Card {
   updatedAt: number;
 }
 
+export interface GrammarExample {
+  sentence: string;
+  reading?: string;
+  translation: string;
+}
+
+export interface GrammarCloze {
+  prompt: string;
+  answer: string;
+  hint?: string;
+}
+
+export type GrammarStatus = 'new' | 'learning' | 'mastered';
+
+export interface GrammarPoint {
+  id: string;
+  languageId: string;
+  levelId: string;
+  pattern: string;
+  reading?: string;
+  formula: string;
+  meaning: string;
+  explanation: string;
+  examples: GrammarExample[];
+  cloze?: GrammarCloze;
+  status: GrammarStatus;
+  srs: CardSrsState;
+  order: number;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface ReviewLog {
   id: string;
   cardId: string;
@@ -87,6 +119,7 @@ export interface UserSettings {
   studyDirection: StudyDirection;
   lastBackupAt?: number;
   syncedCatalogLevels?: Record<string, number>;
+  syncedGrammarLevels?: Record<string, number>;
 }
 
 export interface UndoSnapshot {
@@ -149,6 +182,7 @@ export interface BackupData {
   cards: Card[];
   reviewLogs: ReviewLog[];
   settings: UserSettings;
+  grammarPoints?: GrammarPoint[];
 }
 
 export interface BackupPayload {

@@ -219,6 +219,10 @@ export function parseAndValidateBackupJson(
     }
   }
 
+  if (data.grammarPoints !== undefined && !Array.isArray(data.grammarPoints)) {
+    return { ok: false, error: 'ข้อมูลชุด "grammarPoints" เสียหายหรือไม่ใช่รายการ' };
+  }
+
   if (!isRecord(data.settings) || data.settings.id !== 'default') {
     return { ok: false, error: 'ข้อมูลการตั้งค่า (settings) ไม่ถูกต้อง' };
   }
