@@ -73,12 +73,12 @@ export async function mergeCatalogPackIntoLevel(
         database.cards.where('levelId').equals(pack.levelId).toArray(),
       ]);
 
-      const existingWordKeys = new Set<string>();
+      const existingCardByKey = new Map<string, Card>();
       const countsByPack: Record<string, number> = {};
       let maxCreatedAt = nowMs;
 
       for (const card of existingCards) {
-        existingWordKeys.add(normalizeWordKey(card.word));
+        existingCardByKey.set(normalizeWordKey(card.word), card);
         countsByPack[card.dayPackId] = (countsByPack[card.dayPackId] ?? 0) + 1;
         if (card.createdAt > maxCreatedAt) {
           maxCreatedAt = card.createdAt;
@@ -86,13 +86,29 @@ export async function mergeCatalogPackIntoLevel(
       }
 
       const toInsert: CatalogEntryTuple[] = [];
+      const toBackfillReading: Card[] = [];
       for (const entry of pack.entries) {
         const key = normalizeWordKey(entry[0]);
-        if (!key || !entry[3] || existingWordKeys.has(key)) {
+        if (!key || !entry[3]) {
           continue;
         }
-        existingWordKeys.add(key);
+        const existing = existingCardByKey.get(key);
+        if (existing) {
+          if (!existing.reading.trim() && entry[1].trim()) {
+            toBackfillReading.push({
+              ...existing,
+              reading: entry[1],
+              updatedAt: nowMs,
+            });
+          }
+          continue;
+        }
+        existingCardByKey.set(key, { id: '' } as Card);
         toInsert.push(entry);
+      }
+
+      if (toBackfillReading.length > 0) {
+        await database.cards.bulkPut(toBackfillReading);
       }
 
       let createdPacks = 0;

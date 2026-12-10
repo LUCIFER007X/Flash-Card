@@ -56,6 +56,7 @@ function GrammarDetailContent({
     stop: stopAudio,
   } = useAudioTts();
   const [speakingExampleIdx, setSpeakingExampleIdx] = useState<number | null>(null);
+  const [speakingPattern, setSpeakingPattern] = useState(false);
   const [updatingStatus, setUpdatingStatus] = useState<GrammarStatus | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -67,10 +68,23 @@ function GrammarDetailContent({
     };
   }, [stopAudio]);
 
+  const handleSpeakPattern = (rate: 1 | 0.7) => {
+    if (!audioSupported || !point.pattern.trim()) {
+      return;
+    }
+    setSpeakingExampleIdx(null);
+    setSpeakingPattern(true);
+    speak(point.pattern, language.ttsLang, {
+      rate,
+      voiceURI: language.preferredVoiceURI,
+    });
+  };
+
   const handleSpeakExample = (sentence: string, idx: number, rate: 1 | 0.7) => {
     if (!audioSupported || !sentence.trim()) {
       return;
     }
+    setSpeakingPattern(false);
     setSpeakingExampleIdx(idx);
     speak(sentence, language.ttsLang, {
       rate,
@@ -114,16 +128,58 @@ function GrammarDetailContent({
 
   return (
     <div className="flex min-w-0 flex-col gap-5 pb-2">
-      {/* Pattern Title & Reading */}
-      <div className="space-y-2">
-        <h3 className="display-word m-0 break-words text-2xl! font-semibold text-[var(--ink-primary)] sm:text-3xl!">
-          {point.pattern}
-        </h3>
-        {hasReading && (
-          <p className="m-0 break-words text-sm font-medium text-[var(--ink-secondary)]">
-            {point.reading}
-          </p>
-        )}
+      {/* Pattern Title & Reading + Audio */}
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0 flex-1 space-y-1.5">
+            <h3 className="display-word m-0 break-words text-2xl! font-semibold text-[var(--ink-primary)] sm:text-3xl!">
+              {point.pattern}
+            </h3>
+            {hasReading && (
+              <p className="m-0 break-words text-sm font-medium text-[var(--ink-secondary)]">
+                {point.reading}
+              </p>
+            )}
+          </div>
+          {audioSupported && (
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => handleSpeakPattern(1)}
+                aria-label="ฟังเสียงอ่านรูปแบบไวยากรณ์ 1.0x"
+                className={`tactile-press inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  isSpeaking && speakingPattern && activeRate === 1
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]'
+                }`}
+              >
+                {isSpeaking && speakingPattern && activeRate === 1 ? (
+                  <AudioEqualizer />
+                ) : (
+                  <IconVolume size={14} />
+                )}
+                <span className="tabular-nums">1.0x</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSpeakPattern(0.7)}
+                aria-label="ฟังเสียงอ่านรูปแบบไวยากรณ์แบบช้า 0.7x"
+                className={`tactile-press inline-flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
+                  isSpeaking && speakingPattern && activeRate === 0.7
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                {isSpeaking && speakingPattern && activeRate === 0.7 ? (
+                  <AudioEqualizer />
+                ) : (
+                  <IconVolumeSlow size={14} />
+                )}
+                <span className="tabular-nums">0.7x</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Formation Formula Box */}

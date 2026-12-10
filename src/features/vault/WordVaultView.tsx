@@ -11,6 +11,7 @@ import {
   IconSearch,
   IconTrash,
   IconUpload,
+  IconVolume,
   IconX,
 } from '@/components/Icons';
 import { isWeakCard } from '@/domain/srs';
@@ -22,6 +23,7 @@ import type {
   Level,
   RatingValue,
 } from '@/domain/types';
+import { useAudioTts } from '@/hooks/useAudioTts';
 import { deleteCard, updateCard } from '@/storage/repositories';
 
 export interface WordVaultViewProps {
@@ -339,6 +341,23 @@ export function WordVaultView({
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [speakingCardId, setSpeakingCardId] = useState<string | null>(null);
+
+  const { isSupported: audioSupported, isSpeaking, speak, stop: stopAudio } = useAudioTts();
+
+  const handleSpeakCard = (card: Card) => {
+    if (!audioSupported) return;
+    if (isSpeaking && speakingCardId === card.id) {
+      stopAudio();
+      setSpeakingCardId(null);
+      return;
+    }
+    setSpeakingCardId(card.id);
+    speak(card.word, language.ttsLang, {
+      rate: 1,
+      voiceURI: language.preferredVoiceURI,
+    });
+  };
 
   const searchInputRef = useRef<HTMLInputElement>(null);
 
@@ -903,6 +922,32 @@ export function WordVaultView({
                           </div>
                         ) : (
                           <div className="inline-flex items-center justify-end gap-1">
+                            {audioSupported && (
+                              <button
+                                type="button"
+                                onClick={() => handleSpeakCard(card)}
+                                aria-label={`ฟังเสียงคำศัพท์ ${card.word}`}
+                                title="ฟังเสียงออกเสียง"
+                                className={`tactile-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border transition-colors ${
+                                  isSpeaking && speakingCardId === card.id
+                                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                                    : 'border-transparent text-[var(--ink-secondary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
+                                }`}
+                              >
+                                {isSpeaking && speakingCardId === card.id ? (
+                                  <span
+                                    className="inline-flex h-3 items-end gap-[2px]"
+                                    aria-hidden="true"
+                                  >
+                                    <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
+                                    <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
+                                    <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
+                                  </span>
+                                ) : (
+                                  <IconVolume size={15} />
+                                )}
+                              </button>
+                            )}
                             <button
                               type="button"
                               onClick={() => {
@@ -1010,6 +1055,21 @@ export function WordVaultView({
                       </div>
                     ) : (
                       <div className="flex items-center gap-1.5">
+                        {audioSupported && (
+                          <button
+                            type="button"
+                            onClick={() => handleSpeakCard(card)}
+                            aria-label={`ฟังเสียงคำศัพท์ ${card.word}`}
+                            className={`tactile-press inline-flex cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
+                              isSpeaking && speakingCardId === card.id
+                                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                                : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
+                            }`}
+                          >
+                            <IconVolume size={13} />
+                            <span>{isSpeaking && speakingCardId === card.id ? 'หยุด' : 'ฟังเสียง'}</span>
+                          </button>
+                        )}
                         <button
                           type="button"
                           onClick={() => {

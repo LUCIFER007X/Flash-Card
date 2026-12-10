@@ -23,7 +23,7 @@ import type {
   ThemeName,
   UserSettings,
 } from '@/domain/types';
-import { useAudioTts } from '@/hooks/useAudioTts';
+import { CLOUD_VOICE_URI, useAudioTts } from '@/hooks/useAudioTts';
 
 export interface SettingsDrawerProps {
   open: boolean;
@@ -873,13 +873,13 @@ export function SettingsDrawer({
         {/* TAB 3: TTS Voice Picker */}
         {activeTab === 'audio' && (
           <div key="tab-audio" className="view-enter space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
                   เลือกเสียงอ่านแยกตามภาษา
                 </h3>
                 <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  ใช้ Web Speech API ของระบบปฏิบัติการ ฟรีและรองรับออฟไลน์
+                  รองรับการออกเสียงทุกภาษาอัตโนมัติ — ใช้เสียงในเครื่องเมื่อมี และสลับเป็นเสียงออนไลน์ (แคชออฟไลน์ในเครื่อง) ให้อัตโนมัติหากอุปกรณ์ไม่มีแพ็กเสียงภาษานั้น
                 </p>
               </div>
 
@@ -900,8 +900,8 @@ export function SettingsDrawer({
               <div className="flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] p-4 text-xs text-[var(--status-hard-fg)]">
                 <IconAlertCircle size={16} className="mt-0.5 shrink-0" />
                 <span>
-                  เบราว์เซอร์นี้ไม่รองรับ Web Speech API (TTS) — แนะนำเปิดบน Chrome, Edge
-                  หรือ Safari เพื่อใช้งานเสียงอ่านฟรี
+                  เบราว์เซอร์นี้ไม่รองรับการเล่นเสียง — แนะนำเปิดบน Chrome, Edge หรือ Safari
+                  เพื่อใช้งานเสียงอ่านฟรีทุกภาษา
                 </span>
               </div>
             ) : (
@@ -916,10 +916,12 @@ export function SettingsDrawer({
                       ? voices
                       : matchingVoices;
                   const isTestingThis = activeTestingLanguageId === language.id;
+                  const isCloudForced = language.preferredVoiceURI === CLOUD_VOICE_URI;
+                  const hasLocalVoice = matchingVoices.length > 0;
 
                   return (
                     <div key={language.id} className="space-y-2.5 p-3.5">
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex min-w-0 items-center gap-2">
                           <span className="inline-flex min-w-[2.25rem] shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--ink-primary)]">
                             {language.code}
@@ -933,9 +935,24 @@ export function SettingsDrawer({
                             </div>
                           </div>
                         </div>
-                        <span className="shrink-0 font-mono text-xs text-[var(--ink-hint)]">
-                          {language.ttsLang}
-                        </span>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <span
+                            className={`rounded-[var(--radius-sm)] border px-1.5 py-0.5 text-xs font-medium ${
+                              isCloudForced || !hasLocalVoice
+                                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                                : 'border-[var(--status-good-border)] bg-[var(--status-good-bg)] text-[var(--status-good-fg)]'
+                            }`}
+                          >
+                            {isCloudForced
+                              ? 'เสียงออนไลน์ (แคชออฟไลน์)'
+                              : hasLocalVoice
+                                ? 'เสียงในเครื่องพร้อมใช้'
+                                : 'ออนไลน์อัตโนมัติ'}
+                          </span>
+                          <span className="font-mono text-xs text-[var(--ink-hint)]">
+                            {language.ttsLang}
+                          </span>
+                        </div>
                       </div>
 
                       <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -951,12 +968,21 @@ export function SettingsDrawer({
                           }}
                           className="min-w-0 flex-1 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
                         >
-                          <option value="">ค่าเริ่มต้นของระบบ ({language.ttsLang})</option>
-                          {selectableVoices.map((voice) => (
-                            <option key={voice.voiceURI} value={voice.voiceURI}>
-                              {voice.name} ({voice.lang})
-                            </option>
-                          ))}
+                          <option value="">
+                            อัตโนมัติ — {hasLocalVoice ? 'เสียงในเครื่อง' : 'เสียงออนไลน์'} ({language.ttsLang})
+                          </option>
+                          <option value={CLOUD_VOICE_URI}>
+                            เสียงออนไลน์ทุกภาษา (Cloud TTS · แคชออฟไลน์)
+                          </option>
+                          {selectableVoices.length > 0 && (
+                            <optgroup label="เสียงในอุปกรณ์ (Web Speech API)">
+                              {selectableVoices.map((voice) => (
+                                <option key={voice.voiceURI} value={voice.voiceURI}>
+                                  {voice.name} ({voice.lang})
+                                </option>
+                              ))}
+                            </optgroup>
+                          )}
                         </select>
 
                         <button
