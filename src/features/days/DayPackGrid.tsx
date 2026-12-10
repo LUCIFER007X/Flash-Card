@@ -1,7 +1,8 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   IconLayers,
   IconPlus,
+  IconRefresh,
   IconTarget,
   IconUpload,
 } from '@/components/Icons';
@@ -56,6 +57,10 @@ function renderStatusBadge(stats: DayPackStats) {
   );
 }
 
+type PackFilter = 'all' | 'in-progress' | 'not-started' | 'mastered';
+
+const PACKS_PER_PAGE = 24;
+
 export function DayPackGrid({
   level,
   dayPacks,
@@ -65,6 +70,10 @@ export function DayPackGrid({
   onOpenQuickAdd,
   onOpenBulkImport,
 }: DayPackGridProps) {
+  const [statusFilter, setStatusFilter] = useState<PackFilter>('all');
+  const [daySearch, setDaySearch] = useState('');
+  const [page, setPage] = useState(1);
+
   const packStatsList = useMemo(() => {
     const cardsByPackId = new Map<string, Card[]>();
     for (const card of levelCards) {
@@ -87,14 +96,50 @@ export function DayPackGrid({
     let totalMastered = 0;
     let totalWeak = 0;
     let totalDue = 0;
+    let inProgressPacks = 0;
+    let notStartedPacks = 0;
+    let masteredPacks = 0;
     for (const item of packStatsList) {
       totalCards += item.totalCards;
       totalMastered += item.masteredCount;
       totalWeak += item.weakCount;
       totalDue += item.dueCount;
+      if (item.status === 'in-progress') inProgressPacks += 1;
+      else if (item.status === 'mastered') masteredPacks += 1;
+      else notStartedPacks += 1;
     }
-    return { totalCards, totalMastered, totalWeak, totalDue };
+    return {
+      totalCards,
+      totalMastered,
+      totalWeak,
+      totalDue,
+      inProgressPacks,
+      notStartedPacks,
+      masteredPacks,
+    };
   }, [packStatsList]);
+
+  const filteredPacks = useMemo(() => {
+    const q = daySearch.trim().toLowerCase();
+    return packStatsList.filter((item) => {
+      if (statusFilter !== 'all' && item.status !== statusFilter) {
+        return false;
+      }
+      if (!q) return true;
+      const dayText = `day ${item.dayPack.dayNumber}`;
+      const numText = String(item.dayPack.dayNumber);
+      const titleText = (item.dayPack.title ?? '').toLowerCase();
+      return dayText.includes(q) || numText === q || titleText.includes(q);
+    });
+  }, [packStatsList, statusFilter, daySearch]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredPacks.length / PACKS_PER_PAGE));
+  const safePage = Math.min(page, totalPages);
+  const pageStart = (safePage - 1) * PACKS_PER_PAGE;
+  const visiblePacks = useMemo(
+    () => filteredPacks.slice(pageStart, pageStart + PACKS_PER_PAGE),
+    [filteredPacks, pageStart],
+  );
 
   if (packStatsList.length === 0) {
     return (
@@ -175,9 +220,97 @@ export function DayPackGrid({
         </div>
       </div>
 
+      {/* Filter & Jump bar (scales cleanly for levels with 50–300 Day Packs) */}
+      {packStatsList.length > 6 && (
+        <div className="flex flex-col gap-2.5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="กรองชุดรายวันตามสถานะ">
+            {(
+              [
+                { id: 'all', label: 'ทั้งหมด', count: packStatsList.length },
+                { id: 'in-progress', label: 'กำลังฝึก', count: summary.inProgressPacks },
+                { id: 'not-started', label: 'ยังไม่เริ่ม', count: summary.notStartedPacks },
+                { id: 'mastered', label: 'แม่นครบ', count: summary.masteredPacks },
+              ] as const
+            ).map((pill) => {
+              const active = statusFilter === pill.id;
+              return (
+                <button
+                  key={pill.id}
+                  type="button"
+                  onClick={() => {
+                    setStatusFilter(pill.id);
+                    setPage(1);
+                  }}
+                  aria-pressed={active}
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors ${
+                    active
+                      ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                  }`}
+                >
+                  <span>{pill.label}</span>
+                  <span className="tabular-nums opacity-80">{pill.count}</span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <label htmlFor="daypack-jump-input" className="sr-only">
+              ค้นหาหมายเลข Day หรือชื่อหัวข้อ
+            </label>
+            <input
+              id="daypack-jump-input"
+              type="search"
+              value={daySearch}
+              onChange={(e) => {
+                setDaySearch(e.target.value);
+                setPage(1);
+              }}
+              placeholder="ไปที่ Day เช่น 15..."
+              className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)] sm:w-44"
+            />
+            {(statusFilter !== 'all' || daySearch.trim().length > 0) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setStatusFilter('all');
+                  setDaySearch('');
+                  setPage(1);
+                }}
+                aria-label="ล้างตัวกรองชุดรายวัน"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-1.5 text-xs text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+              >
+                <IconRefresh size={13} />
+                <span>ล้าง</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* 1px Hairline Grid of Day Packs */}
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {packStatsList.map((stats) => {
+      {visiblePacks.length === 0 ? (
+        <div className="flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center">
+          <p className="m-0 text-sm font-medium text-[var(--ink-primary)]">
+            ไม่พบชุดรายวันที่ตรงกับตัวกรอง
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setStatusFilter('all');
+              setDaySearch('');
+              setPage(1);
+            }}
+            className="tactile-press mt-1 inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]"
+          >
+            <IconRefresh size={13} />
+            <span>แสดงชุดรายวันทั้งหมด</span>
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+          {visiblePacks.map((stats) => {
           const { dayPack } = stats;
           const masteryPct =
             stats.totalCards > 0
@@ -296,7 +429,43 @@ export function DayPackGrid({
             </article>
           );
         })}
-      </div>
+        </div>
+      )}
+
+      {/* Pagination Bar */}
+      {totalPages > 1 && (
+        <nav
+          aria-label="เปลี่ยนหน้าชุดคำศัพท์รายวัน"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs"
+        >
+          <span className="tabular-nums text-[var(--ink-secondary)]">
+            แสดง Day {pageStart + 1}–{Math.min(pageStart + PACKS_PER_PAGE, filteredPacks.length)} จาก{' '}
+            {filteredPacks.length} ชุด
+          </span>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              disabled={safePage <= 1}
+              onClick={() => setPage((p) => Math.max(1, p - 1))}
+              className="tactile-press cursor-pointer rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              ก่อนหน้า
+            </button>
+            <span className="px-2 tabular-nums text-[var(--ink-secondary)]">
+              หน้า {safePage} / {totalPages}
+            </span>
+            <button
+              type="button"
+              disabled={safePage >= totalPages}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+              className="tactile-press cursor-pointer rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+            >
+              ถัดไป
+            </button>
+          </div>
+        </nav>
+      )}
     </div>
   );
 }

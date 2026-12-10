@@ -86,6 +86,7 @@ export interface UserSettings {
   autoPlayAudio: boolean; // default false
   studyDirection: StudyDirection;
   lastBackupAt?: number;
+  syncedCatalogLevels?: Record<string, number>;
 }
 
 export interface UndoSnapshot {

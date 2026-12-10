@@ -316,6 +316,8 @@ function EditCardForm({
   );
 }
 
+const VAULT_PAGE_SIZE = 50;
+
 export function WordVaultView({
   language,
   levels,
@@ -332,6 +334,7 @@ export function WordVaultView({
   const [scope, setScope] = useState<ScopeFilter>('level');
   const [dayPackFilter, setDayPackFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
+  const [page, setPage] = useState(1);
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -451,6 +454,14 @@ export function WordVaultView({
     });
   }, [scopedCards, latestRatingsByLevel, statusFilter, searchQuery]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredCards.length / VAULT_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const pageStart = (safePage - 1) * VAULT_PAGE_SIZE;
+  const visibleCards = useMemo(
+    () => filteredCards.slice(pageStart, pageStart + VAULT_PAGE_SIZE),
+    [filteredCards, pageStart],
+  );
+
   const hasActiveFilters =
     searchQuery.trim().length > 0 ||
     activeDayPackFilter !== 'all' ||
@@ -465,6 +476,7 @@ export function WordVaultView({
     setSearchQuery('');
     setDayPackFilter('all');
     setStatusFilter('all');
+    setPage(1);
     searchInputRef.current?.focus();
   }
 
@@ -504,7 +516,10 @@ export function WordVaultView({
               ref={searchInputRef}
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setPage(1);
+              }}
               placeholder={`ค้นหาคำศัพท์, คำอ่าน, ความหมาย หรือประโยคตัวอย่าง (${language.code})...`}
               aria-label="ค้นหาคำศัพท์ในคลัง"
               className="w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-2 pr-9 pl-9 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
@@ -572,7 +587,10 @@ export function WordVaultView({
             >
               <button
                 type="button"
-                onClick={() => setScope('level')}
+                onClick={() => {
+                  setScope('level');
+                  setPage(1);
+                }}
                 aria-pressed={scope === 'level'}
                 className="rounded-[4px] px-2.5 py-1.5 text-xs font-medium transition-colors"
                 style={
@@ -592,7 +610,10 @@ export function WordVaultView({
               </button>
               <button
                 type="button"
-                onClick={() => setScope('all')}
+                onClick={() => {
+                  setScope('all');
+                  setPage(1);
+                }}
                 aria-pressed={scope === 'all'}
                 className="rounded-[4px] px-2.5 py-1.5 text-xs font-medium transition-colors"
                 style={
@@ -619,7 +640,10 @@ export function WordVaultView({
             <select
               id="vault-daypack-filter"
               value={activeDayPackFilter}
-              onChange={(e) => setDayPackFilter(e.target.value)}
+              onChange={(e) => {
+                setDayPackFilter(e.target.value);
+                setPage(1);
+              }}
               className="max-w-full rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-xs text-[var(--ink-primary)]"
             >
               <option value="all">ทุก Day ({availableDayPacks.length} ชุด)</option>
@@ -648,7 +672,10 @@ export function WordVaultView({
                 <button
                   key={pill.id}
                   type="button"
-                  onClick={() => setStatusFilter(pill.id)}
+                  onClick={() => {
+                    setStatusFilter(pill.id);
+                    setPage(1);
+                  }}
                   aria-pressed={active}
                   className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors"
                   style={
@@ -795,7 +822,7 @@ export function WordVaultView({
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--border-hairline)]">
-                {filteredCards.map((card) => {
+                {visibleCards.map((card) => {
                   const pack = dayPackById.get(card.dayPackId);
                   const lv = levelById.get(card.levelId);
                   const lastRating = latestRatingsByLevel[card.levelId]?.[card.id];
@@ -907,7 +934,7 @@ export function WordVaultView({
 
           {/* Mobile Stacked Row List (< 768px, zero horizontal overflow at 390px) */}
           <ul className="divide-y divide-[var(--border-hairline)] md:hidden">
-            {filteredCards.map((card) => {
+            {visibleCards.map((card) => {
               const pack = dayPackById.get(card.dayPackId);
               const lv = levelById.get(card.levelId);
               const lastRating = latestRatingsByLevel[card.levelId]?.[card.id];
@@ -1009,6 +1036,40 @@ export function WordVaultView({
               );
             })}
           </ul>
+
+          {/* Pagination Footer */}
+          {totalPages > 1 && (
+            <nav
+              aria-label="เปลี่ยนหน้าคลังคำศัพท์"
+              className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2.5 text-xs"
+            >
+              <span className="tabular-nums text-[var(--ink-secondary)]">
+                แสดงลำดับ {pageStart + 1}–{Math.min(pageStart + VAULT_PAGE_SIZE, filteredCards.length)} จาก{' '}
+                {filteredCards.length} คำ
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  className="tactile-press cursor-pointer rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  ก่อนหน้า
+                </button>
+                <span className="px-2 tabular-nums text-[var(--ink-secondary)]">
+                  หน้า {safePage} / {totalPages}
+                </span>
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                  className="tactile-press cursor-pointer rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                >
+                  ถัดไป
+                </button>
+              </div>
+            </nav>
+          )}
         </div>
       )}
 

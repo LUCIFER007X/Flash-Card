@@ -41,6 +41,20 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2}'],
+        globIgnores: ['packs/**'],
+        runtimeCaching: [
+          {
+            urlPattern: /\/packs\/.*\.json$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'flashcard-catalog-packs-v2',
+              expiration: {
+                maxEntries: 32,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
+              },
+            },
+          },
+        ],
       },
     }),
   ],

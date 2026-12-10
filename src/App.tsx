@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
@@ -8,6 +8,7 @@ import {
   IconLayers,
   IconSettings,
 } from '@/components/Icons';
+import { ProgressBar } from '@/components/ProgressBar';
 import { isCardDue, isMasteredCard } from '@/domain/srs';
 import {
   DEFAULT_USER_SETTINGS,
@@ -33,6 +34,10 @@ import { BulkImportDrawer } from '@/features/vault/BulkImportDrawer';
 import { QuickAddDrawer } from '@/features/vault/QuickAddDrawer';
 import { WordVaultView } from '@/features/vault/WordVaultView';
 import { useTheme } from '@/hooks/useTheme';
+import {
+  syncAllCatalogPacks,
+  type CatalogSyncProgress,
+} from '@/storage/catalogSync';
 import { db } from '@/storage/db';
 import {
   addCustomLanguageAndLevels,
@@ -49,28 +54,32 @@ const SEVEN_DAYS_MS = 7 * 86_400_000;
 interface AppSnapshot {
   languages: Language[];
   levels: Level[];
-  dayPacks: DayPack[];
-  cards: Card[];
+  activeLanguageId: string;
+  languageDayPacks: DayPack[];
+  languageCards: Card[];
+  levelSummariesByLang: Record<string, LevelSummary[]>;
   latestRatingsByLevel: Record<string, Record<string, RatingValue>>;
   totalReviewLogs: number;
   settings: UserSettings;
   loadedAt: number;
 }
 
-async function loadAppSnapshot(): Promise<AppSnapshot> {
-  const [languages, levels, dayPacks, cards, reviewLogs, settings] = await Promise.all([
+async function loadAppSnapshot(preferredLanguageId?: string): Promise<AppSnapshot> {
+  const loadedAt = Date.now();
+  const [languages, levels, reviewLogs, settings] = await Promise.all([
     db.languages.orderBy('order').toArray(),
     db.levels.toArray(),
-    db.dayPacks.toArray(),
-    db.cards.toArray(),
     db.reviewLogs.toArray(),
     getSettings(db),
   ]);
 
   levels.sort((a, b) => a.order - b.order);
-  dayPacks.sort((a, b) => a.dayNumber - b.dayNumber);
-  cards.sort((a, b) => a.createdAt - b.createdAt);
   reviewLogs.sort((a, b) => a.reviewedAt - b.reviewedAt);
+
+  const activeLanguageId =
+    preferredLanguageId && languages.some((l) => l.id === preferredLanguageId)
+      ? preferredLanguageId
+      : (languages[0]?.id ?? 'jp');
 
   const latestRatingsByLevel: Record<string, Record<string, RatingValue>> = {};
   for (const log of reviewLogs) {
@@ -82,15 +91,65 @@ async function loadAppSnapshot(): Promise<AppSnapshot> {
     levelMap[log.cardId] = log.rating;
   }
 
+  // Compute lightweight per-level counts across all languages without retaining all 17k+ cards in React state
+  const countsByLevel = new Map<
+    string,
+    { totalCards: number; masteredCards: number; dueCards: number }
+  >();
+  const languageCards: Card[] = [];
+
+  await db.cards.each((card) => {
+    let stats = countsByLevel.get(card.levelId);
+    if (!stats) {
+      stats = { totalCards: 0, masteredCards: 0, dueCards: 0 };
+      countsByLevel.set(card.levelId, stats);
+    }
+    stats.totalCards += 1;
+    const lastRating = latestRatingsByLevel[card.levelId]?.[card.id];
+    if (isMasteredCard(card.srs, lastRating)) {
+      stats.masteredCards += 1;
+    }
+    if (isCardDue(card.srs, loadedAt)) {
+      stats.dueCards += 1;
+    }
+    if (card.languageId === activeLanguageId) {
+      languageCards.push(card);
+    }
+  });
+
+  languageCards.sort((a, b) => a.createdAt - b.createdAt);
+
+  const languageDayPacks = await db.dayPacks
+    .where('languageId')
+    .equals(activeLanguageId)
+    .toArray();
+  languageDayPacks.sort((a, b) => a.dayNumber - b.dayNumber);
+
+  const levelSummariesByLang: Record<string, LevelSummary[]> = {};
+  for (const lang of languages) {
+    const langLevels = levels.filter((lv) => lv.languageId === lang.id);
+    levelSummariesByLang[lang.id] = langLevels.map((level) => {
+      const stats = countsByLevel.get(level.id);
+      return {
+        level,
+        totalCards: stats?.totalCards ?? 0,
+        masteredCards: stats?.masteredCards ?? 0,
+        dueCards: stats?.dueCards ?? 0,
+      };
+    });
+  }
+
   return {
     languages,
     levels,
-    dayPacks,
-    cards,
+    activeLanguageId,
+    languageDayPacks,
+    languageCards,
+    levelSummariesByLang,
     latestRatingsByLevel,
     totalReviewLogs: reviewLogs.length,
     settings,
-    loadedAt: Date.now(),
+    loadedAt,
   };
 }
 
@@ -103,6 +162,10 @@ export function App() {
   const [selectedLevelId, setSelectedLevelId] = useState<string>('jp-n5');
   const [activeTab, setActiveTab] = useState<ActiveTab>('study');
   const [sessionSource, setSessionSource] = useState<StudySessionSource>({ type: 'daily' });
+  const [syncProgress, setSyncProgress] = useState<CatalogSyncProgress | null>(null);
+
+  const selectedLanguageIdRef = useRef<string>('jp');
+  const selectedLevelIdRef = useRef<string>('jp-n5');
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -115,24 +178,26 @@ export function App() {
 
   const { theme, setTheme } = useTheme('kanso-light');
 
-  const refreshData = useCallback(async () => {
-    const next = await loadAppSnapshot();
-    setSnapshot(next);
-    setTheme(next.settings.theme);
+  const refreshData = useCallback(
+    async (overrideLanguageId?: string) => {
+      const targetLangId = overrideLanguageId ?? selectedLanguageIdRef.current;
+      const next = await loadAppSnapshot(targetLangId);
+      setSnapshot(next);
+      setTheme(next.settings.theme);
 
-    setSelectedLanguageId((prevLangId) => {
-      const langExists = next.languages.some((l) => l.id === prevLangId);
-      const validLangId = langExists ? prevLangId : (next.languages[0]?.id ?? 'jp');
+      selectedLanguageIdRef.current = next.activeLanguageId;
+      setSelectedLanguageId(next.activeLanguageId);
       setSelectedLevelId((prevLevelId) => {
-        const langLevels = next.levels.filter((lv) => lv.languageId === validLangId);
-        if (langLevels.some((lv) => lv.id === prevLevelId)) {
-          return prevLevelId;
-        }
-        return langLevels[0]?.id ?? prevLevelId;
+        const langLevels = next.levels.filter((lv) => lv.languageId === next.activeLanguageId);
+        const valid = langLevels.some((lv) => lv.id === prevLevelId)
+          ? prevLevelId
+          : (langLevels[0]?.id ?? prevLevelId);
+        selectedLevelIdRef.current = valid;
+        return valid;
       });
-      return validLangId;
-    });
-  }, [setTheme]);
+    },
+    [setTheme],
+  );
 
   useEffect(() => {
     let active = true;
@@ -143,22 +208,55 @@ export function App() {
         if (!active) return;
         setSnapshot(initial);
         setTheme(initial.settings.theme);
+
+        let initialLevelId = 'jp-n5';
         if (initial.languages.length > 0) {
           const firstLang = initial.languages[0]!;
+          selectedLanguageIdRef.current = firstLang.id;
           setSelectedLanguageId(firstLang.id);
           const firstLevel = initial.levels.find((lv) => lv.languageId === firstLang.id);
           if (firstLevel) {
+            initialLevelId = firstLevel.id;
+            selectedLevelIdRef.current = firstLevel.id;
             setSelectedLevelId(firstLevel.id);
           }
         }
         setLoadError(null);
+        setLoading(false);
+
+        // Auto-sync complete open-source syllabus packs non-destructively in background
+        void syncAllCatalogPacks({
+          priorityLevelId: initialLevelId,
+          onProgress: (progress) => {
+            if (!active) return;
+            setSyncProgress(progress);
+          },
+          onLevelSynced: (syncedLevelId) => {
+            if (!active) return;
+            if (
+              syncedLevelId === selectedLevelIdRef.current ||
+              syncedLevelId.startsWith(`${selectedLanguageIdRef.current}-`)
+            ) {
+              void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
+                if (active) setSnapshot(updated);
+              });
+            }
+          },
+        }).then((finalProgress) => {
+          if (!active) return;
+          setSyncProgress(finalProgress);
+          if (finalProgress.addedCards > 0) {
+            void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
+              if (active) setSnapshot(updated);
+            });
+          }
+        });
       } catch (err) {
         if (!active) return;
         setLoadError(
           err instanceof Error ? err.message : 'ไม่สามารถโหลดฐานข้อมูลในเครื่องได้',
         );
-      } finally {
-        if (active) setLoading(false);
+        setLoading(false);
       }
     })();
 
@@ -170,8 +268,18 @@ export function App() {
   const settings = snapshot?.settings ?? DEFAULT_USER_SETTINGS;
   const languages = useMemo(() => snapshot?.languages ?? [], [snapshot]);
   const allLevels = useMemo(() => snapshot?.levels ?? [], [snapshot]);
-  const allDayPacks = useMemo(() => snapshot?.dayPacks ?? [], [snapshot]);
-  const allCards = useMemo(() => snapshot?.cards ?? [], [snapshot]);
+  const currentLanguageDayPacks = useMemo(
+    () => snapshot?.languageDayPacks ?? [],
+    [snapshot],
+  );
+  const currentLanguageCards = useMemo(
+    () => snapshot?.languageCards ?? [],
+    [snapshot],
+  );
+  const levelSummariesByLang = useMemo(
+    () => snapshot?.levelSummariesByLang ?? {},
+    [snapshot],
+  );
   const latestRatingsByLevel = useMemo(
     () => snapshot?.latestRatingsByLevel ?? {},
     [snapshot],
@@ -197,73 +305,20 @@ export function App() {
     [currentLanguageLevels, selectedLevelId],
   );
 
-  const levelSummariesByLang = useMemo(() => {
-    const nowMs = snapshot?.loadedAt ?? 0;
-    const cardsByLevel = new Map<string, Card[]>();
-    for (const card of allCards) {
-      let bucket = cardsByLevel.get(card.levelId);
-      if (!bucket) {
-        bucket = [];
-        cardsByLevel.set(card.levelId, bucket);
-      }
-      bucket.push(card);
-    }
-
-    const result: Record<string, LevelSummary[]> = {};
-    for (const lang of languages) {
-      const langLevels = allLevels.filter((lv) => lv.languageId === lang.id);
-      result[lang.id] = langLevels.map((level) => {
-        const cards = cardsByLevel.get(level.id) ?? [];
-        const ratingsMap = latestRatingsByLevel[level.id] ?? {};
-        let masteredCards = 0;
-        let dueCards = 0;
-        for (const card of cards) {
-          if (isMasteredCard(card.srs, ratingsMap[card.id])) {
-            masteredCards += 1;
-          }
-          if (isCardDue(card.srs, nowMs)) {
-            dueCards += 1;
-          }
-        }
-        return {
-          level,
-          totalCards: cards.length,
-          masteredCards,
-          dueCards,
-        };
-      });
-    }
-    return result;
-  }, [allCards, allLevels, languages, latestRatingsByLevel, snapshot?.loadedAt]);
-
   const currentLevelDayPacks = useMemo(
     () =>
       selectedLevel
-        ? allDayPacks.filter((dp) => dp.levelId === selectedLevel.id)
+        ? currentLanguageDayPacks.filter((dp) => dp.levelId === selectedLevel.id)
         : [],
-    [allDayPacks, selectedLevel],
+    [currentLanguageDayPacks, selectedLevel],
   );
 
   const currentLevelCards = useMemo(
     () =>
-      selectedLevel ? allCards.filter((c) => c.levelId === selectedLevel.id) : [],
-    [allCards, selectedLevel],
-  );
-
-  const currentLanguageCards = useMemo(
-    () =>
-      selectedLanguage
-        ? allCards.filter((c) => c.languageId === selectedLanguage.id)
+      selectedLevel
+        ? currentLanguageCards.filter((c) => c.levelId === selectedLevel.id)
         : [],
-    [allCards, selectedLanguage],
-  );
-
-  const currentLanguageDayPacks = useMemo(
-    () =>
-      selectedLanguage
-        ? allDayPacks.filter((dp) => dp.languageId === selectedLanguage.id)
-        : [],
-    [allDayPacks, selectedLanguage],
+    [currentLanguageCards, selectedLevel],
   );
 
   const dayPacksByLevel = useMemo(() => {
@@ -296,7 +351,7 @@ export function App() {
 
   const needsBackupReminder = useMemo(() => {
     if (!snapshot) return false;
-    if (snapshot.totalReviewLogs === 0 && snapshot.cards.length <= 220) {
+    if (snapshot.totalReviewLogs === 0) {
       return false;
     }
     if (!settings.lastBackupAt) return true;
@@ -305,21 +360,33 @@ export function App() {
 
   const handleSelectLanguage = useCallback(
     (languageId: string) => {
+      selectedLanguageIdRef.current = languageId;
       setSelectedLanguageId(languageId);
       const firstLevel = allLevels.find((lv) => lv.languageId === languageId);
       if (firstLevel) {
+        selectedLevelIdRef.current = firstLevel.id;
         setSelectedLevelId(firstLevel.id);
       }
       setSessionSource({ type: 'daily' });
+      void refreshData(languageId);
     },
-    [allLevels],
+    [allLevels, refreshData],
   );
 
-  const handleSelectLevel = useCallback((languageId: string, levelId: string) => {
-    setSelectedLanguageId(languageId);
-    setSelectedLevelId(levelId);
-    setSessionSource({ type: 'daily' });
-  }, []);
+  const handleSelectLevel = useCallback(
+    (languageId: string, levelId: string) => {
+      const changedLang = languageId !== selectedLanguageIdRef.current;
+      selectedLanguageIdRef.current = languageId;
+      selectedLevelIdRef.current = levelId;
+      setSelectedLanguageId(languageId);
+      setSelectedLevelId(levelId);
+      setSessionSource({ type: 'daily' });
+      if (changedLang) {
+        void refreshData(languageId);
+      }
+    },
+    [refreshData],
+  );
 
   const handleUpdateSettings = useCallback(
     async (patch: Partial<Omit<UserSettings, 'id'>>) => {
@@ -349,12 +416,14 @@ export function App() {
   const handleAddCustomLanguage = useCallback(
     async (language: Language, levels: Level[]) => {
       await addCustomLanguageAndLevels(language, levels, db);
-      await refreshData();
+      selectedLanguageIdRef.current = language.id;
       setSelectedLanguageId(language.id);
       if (levels[0]) {
+        selectedLevelIdRef.current = levels[0].id;
         setSelectedLevelId(levels[0].id);
       }
       setSessionSource({ type: 'daily' });
+      await refreshData(language.id);
     },
     [refreshData],
   );
@@ -489,6 +558,32 @@ export function App() {
             </nav>
           </div>
         </header>
+
+        {syncProgress?.status === 'syncing' && syncProgress.totalLevels > 0 && (
+          <div
+            role="status"
+            aria-live="polite"
+            className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-2 md:px-8"
+          >
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-xs text-[var(--ink-secondary)] tabular-nums">
+                กำลังซิงก์คลังคำศัพท์ครบทุกระดับลงเครื่อง · {syncProgress.completedLevels}/
+                {syncProgress.totalLevels} ระดับ
+                {syncProgress.addedCards > 0
+                  ? ` (+${syncProgress.addedCards.toLocaleString()} คำ)`
+                  : ''}
+              </span>
+              <div className="w-full sm:w-44">
+                <ProgressBar
+                  value={(syncProgress.completedLevels / syncProgress.totalLevels) * 100}
+                  size="hairline"
+                  tone="accent"
+                  label="ความคืบหน้าการซิงก์คลังคำศัพท์"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-5 md:px-8 md:py-7">
           {activeTab === 'study' && (
