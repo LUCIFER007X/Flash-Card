@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Design Tokens — Hybrid Kanso Paper (Light) & Mono Studio (Dark)
+   Reference: docs/DESIGN_SPEC.md
+   ========================================================================== */
+
+:root,
+[data-theme='kanso-light'] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #faf9f5;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f5f4ed;
+  --bg-card-front: #ffffff;
+  --bg-card-back: #f5f4ed;
+  --bg-sidebar: #f5f4ed;
+  --bg-hover: #efede3;
+  --bg-active: #e8e5d8;
+
+  /* Borders (1px hairline) */
+  --border-hairline: #dedcd1;
+  --border-strong: #c2c0b6;
+
+  /* Typography Ink (WCAG AA >= 4.5:1) */
+  --ink-primary: #141413;
+  --ink-secondary: #5e5d59;
+  --ink-hint: #66645e;
+
+  /* Accent & Primary Action */
+  --accent-primary: #2a5c46;
+  --accent-soft: #e7f0eb;
+  --accent-border: #a7c9b8;
+  --btn-primary-bg: #141413;
+  --btn-primary-fg: #faf9f5;
+  --btn-primary-hover: #2c2c2a;
+
+  /* Semantic SRS & Feedback (Contrast >= 4.5:1 on surfaces) */
+  --status-again-fg: #b42318;
+  --status-again-bg: #fef3f2;
+  --status-again-border: #f3b8b3;
+
+  --status-hard-fg: #9a4d09;
+  --status-hard-bg: #fff7ed;
+  --status-hard-border: #f5caa0;
+
+  --status-good-fg: #2a5c46;
+  --status-good-bg: #edf7f1;
+  --status-good-border: #a7c9b8;
+
+  --status-easy-fg: #1e4e8c;
+  --status-easy-bg: #eff6ff;
+  --status-easy-border: #b6d0f5;
+
+  /* Typography Scale & Font Families */
+  --font-sans:
+    'Inter', 'Noto Sans Thai', 'Noto Sans JP', 'Noto Sans KR',
+    'Hiragino Sans', 'Apple SD Gothic Neo', 'Segoe UI', system-ui,
+    -apple-system, sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  /* Layout Dimensions */
+  --sidebar-width: 248px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+[data-theme='mono-dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #0b0c0e;
+  --bg-surface: #0f1011;
+  --bg-surface-alt: #141516;
+  --bg-card-front: #141516;
+  --bg-card-back: #18191b;
+  --bg-sidebar: #0f1011;
+  --bg-hover: #1a1b1f;
+  --bg-active: #212329;
+
+  /* Borders (1px hairline) */
+  --border-hairline: #23252a;
+  --border-strong: #34343a;
+
+  /* Typography Ink (WCAG AA >= 5.1:1) */
+  --ink-primary: #f7f8f8;
+  --ink-secondary: #a0a6b0;
+  --ink-hint: #8b9098;
+
+  /* Accent & Primary Action (No decorative gradients) */
+  --accent-primary: #5e6ad2;
+  --accent-soft: rgba(94, 106, 210, 0.16);
+  --accent-border: rgba(94, 106, 210, 0.45);
+  --btn-primary-bg: #5e6ad2;
+  --btn-primary-fg: #f7f8f8;
+  --btn-primary-hover: #6c77df;
+
+  /* Semantic SRS & Feedback */
+  --status-again-fg: #f87171;
+  --status-again-bg: rgba(248, 113, 113, 0.12);
+  --status-again-border: rgba(248, 113, 113, 0.36);
+
+  --status-hard-fg: #fbbf24;
+  --status-hard-bg: rgba(251, 191, 36, 0.12);
+  --status-hard-border: rgba(251, 191, 36, 0.36);
+
+  --status-good-fg: #4ade80;
+  --status-good-bg: rgba(74, 222, 128, 0.12);
+  --status-good-border: rgba(74, 222, 128, 0.36);
+
+  --status-easy-fg: #818cf8;
+  --status-easy-bg: rgba(129, 140, 248, 0.14);
+  --status-easy-border: rgba(129, 140, 248, 0.4);
+}

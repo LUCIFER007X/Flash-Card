@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="th" data-theme="kanso-light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FAF9F5" />
+    <meta
+      name="description"
+      content="Personal Multi-Language Flashcard Web App — Local-First, Offline PWA with Day Packs & FSRS"
+    />
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <title>Flash-Card Studio</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('flashcard-theme');
+          var theme = saved === 'mono-dark' ? 'mono-dark' : 'kanso-light';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'mono-dark' ? '#0B0C0E' : '#FAF9F5');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

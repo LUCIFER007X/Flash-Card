@@ -1,0 +1,198 @@
+/* ==========================================================================
+   Motion & Chromium Anti-Blur Rules
+   Reference: docs/DESIGN_SPEC.md Section 3
+   ========================================================================== */
+
+/* 3D Card Flip (Zero Layout Shift via CSS Grid 1/1 stacking) */
+.card-scene {
+  perspective: 1400px;
+}
+
+.card-3d {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  transform-style: preserve-3d;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: none;
+}
+
+/* Never keep will-change: transform permanently; apply only during 260ms flip */
+.card-3d.is-flipping {
+  will-change: transform;
+}
+
+.card-3d.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face-front,
+.card-face-back {
+  grid-area: 1 / 1;
+  min-width: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Tactile Micro-Press: translateY(1px) instead of scale(0.98) to prevent subpixel text blur */
+.tactile-press {
+  transition:
+    transform 120ms ease,
+    background-color 140ms ease,
+    border-color 140ms ease;
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Deck Advance / Undo transitions (exit faster than enter, settle at transform: none) */
+@keyframes deck-exit-left {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+}
+
+@keyframes deck-enter-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes deck-enter-undo {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.deck-exit {
+  animation: deck-exit-left 130ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+.deck-enter {
+  animation: deck-enter-right 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.deck-enter-undo {
+  animation: deck-enter-undo 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Active Recall Typing Error Shake (280ms subtle horizontal shake) */
+@keyframes typing-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  90% {
+    transform: translateX(2px);
+  }
+}
+
+.animate-typing-shake {
+  animation: typing-shake 280ms ease-in-out;
+}
+
+/* Audio TTS Equalizer Bars */
+@keyframes eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bar 640ms ease-in-out infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: 280ms;
+}
+
+/* Reduced Motion: cross-fade 140ms, disable slide/shake/equalizer */
+@media (prefers-reduced-motion: reduce) {
+  .card-scene {
+    perspective: none;
+  }
+
+  .card-3d,
+  .card-3d.is-flipped,
+  .card-3d.is-flipping {
+    transform: none;
+    transform-style: flat;
+    will-change: auto;
+    transition: none;
+  }
+
+  .card-face-front,
+  .card-face-back {
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 140ms ease;
+  }
+
+  .card-3d .card-face-front {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .card-3d .card-face-back {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card-3d.is-flipped .card-face-front {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .card-3d.is-flipped .card-face-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .tactile-press:active:not(:disabled),
+  .deck-exit,
+  .deck-enter,
+  .deck-enter-undo,
+  .animate-typing-shake,
+  .eq-bar {
+    animation: none;
+    transform: none;
+  }
+}
