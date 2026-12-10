@@ -65,6 +65,7 @@ const SettingsDrawer = lazy(() =>
     default: m.SettingsDrawer,
   })),
 );
+import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 import { useTheme } from '@/hooks/useTheme';
 import {
   syncAllCatalogPacks,
@@ -84,6 +85,19 @@ import { seedDatabaseIfEmpty } from '@/storage/seed';
 type ActiveTab = 'study' | 'days' | 'grammar' | 'vault';
 
 const SEVEN_DAYS_MS = 7 * 86_400_000;
+
+const TAB_ORDER: Record<ActiveTab, number> = {
+  study: 0,
+  days: 1,
+  grammar: 2,
+  vault: 3,
+};
+
+type ViewTransitionClass =
+  | 'view-enter'
+  | 'view-slide-forward'
+  | 'view-slide-backward'
+  | 'view-level-enter';
 
 interface AppSnapshot {
   languages: Language[];
@@ -200,7 +214,22 @@ export function App() {
   const [selectedLanguageId, setSelectedLanguageId] = useState<string>('jp');
   const [selectedLevelId, setSelectedLevelId] = useState<string>('jp-n5');
   const [activeTab, setActiveTab] = useState<ActiveTab>('study');
+  const [viewTransitionClass, setViewTransitionClass] =
+    useState<ViewTransitionClass>('view-enter');
   const [sessionSource, setSessionSource] = useState<StudySessionSource>({ type: 'daily' });
+
+  const { setContainer: setMainNavContainer, indicatorStyle: mainNavIndicatorStyle } =
+    useSlidingIndicator<ActiveTab>(activeTab);
+
+  const handleSelectTab = useCallback(
+    (nextTab: ActiveTab) => {
+      if (nextTab === activeTab) return;
+      const forward = TAB_ORDER[nextTab] > TAB_ORDER[activeTab];
+      setViewTransitionClass(forward ? 'view-slide-forward' : 'view-slide-backward');
+      setActiveTab(nextTab);
+    },
+    [activeTab],
+  );
   const [syncProgress, setSyncProgress] = useState<CatalogSyncProgress | null>(null);
   const [grammarSyncProgress, setGrammarSyncProgress] =
     useState<GrammarSyncProgress | null>(null);
@@ -467,6 +496,7 @@ export function App() {
 
   const handleSelectLanguage = useCallback(
     (languageId: string) => {
+      setViewTransitionClass('view-level-enter');
       selectedLanguageIdRef.current = languageId;
       setSelectedLanguageId(languageId);
       const firstLevel = allLevels.find((lv) => lv.languageId === languageId);
@@ -482,6 +512,7 @@ export function App() {
 
   const handleSelectLevel = useCallback(
     (languageId: string, levelId: string) => {
+      setViewTransitionClass('view-level-enter');
       const changedLang = languageId !== selectedLanguageIdRef.current;
       selectedLanguageIdRef.current = languageId;
       selectedLevelIdRef.current = levelId;
@@ -536,6 +567,7 @@ export function App() {
   );
 
   const handleDrillDay = useCallback((dayPackId: string, mode: 'all' | 'weak') => {
+    setViewTransitionClass('view-slide-backward');
     setSessionSource({ type: 'day', dayPackId, drillMode: mode });
     setActiveTab('study');
   }, []);
@@ -612,7 +644,7 @@ export function App() {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5 md:px-8 md:py-4">
           <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
+            <div key={selectedLevel.id} className="view-header-enter min-w-0">
               <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--ink-hint)]">
                 <span className="font-mono font-semibold text-[var(--ink-secondary)]">
                   {selectedLanguage.code}
@@ -632,11 +664,17 @@ export function App() {
               </h1>
             </div>
 
-            {/* Primary View Switcher */}
+            {/* Primary View Switcher with GPU Sliding Pill Indicator */}
             <nav
+              ref={setMainNavContainer}
               aria-label="มุมมองหลัก"
-              className="no-scrollbar flex w-full max-w-full shrink-0 items-center justify-between overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1 [scrollbar-width:none] sm:inline-flex sm:w-auto sm:justify-start [&::-webkit-scrollbar]:hidden"
+              className="no-scrollbar relative flex w-full max-w-full shrink-0 items-center justify-between overflow-x-auto rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1 [scrollbar-width:none] sm:inline-flex sm:w-auto sm:justify-start [&::-webkit-scrollbar]:hidden"
             >
+              <span
+                aria-hidden="true"
+                className="tab-indicator"
+                style={mainNavIndicatorStyle}
+              />
               {(
                 [
                   { id: 'study', label: 'ทบทวน', mobileLabel: 'ทบทวน', Icon: IconBookOpen },
@@ -659,13 +697,14 @@ export function App() {
                 return (
                   <button
                     key={id}
+                    data-tab-key={id}
                     type="button"
-                    onClick={() => setActiveTab(id)}
+                    onClick={() => handleSelectTab(id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`tactile-press inline-flex cursor-pointer items-center justify-center gap-1 rounded-[var(--radius-sm)] px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:gap-1.5 sm:px-3 ${
+                    className={`tactile-press relative z-10 inline-flex cursor-pointer items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-transparent px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:gap-1.5 sm:px-3 ${
                       isActive
-                        ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-hairline)] shadow-[var(--surface-shadow)]'
-                        : 'border border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                        ? 'text-[var(--ink-primary)]'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     <Icon size={14} />
@@ -743,7 +782,7 @@ export function App() {
           )}
 
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-5 md:px-8 md:py-7">
-          <div key={`${activeTab}-${selectedLevel.id}`} className="view-enter">
+          <div key={`${activeTab}-${selectedLevel.id}`} className={viewTransitionClass}>
             {activeTab === 'study' && (
               <StudyWorkspace
                 language={selectedLanguage}
@@ -754,7 +793,7 @@ export function App() {
                 settings={settings}
                 sessionSource={sessionSource}
                 onClearDaySession={() => setSessionSource({ type: 'daily' })}
-                onSelectDayPacksView={() => setActiveTab('days')}
+                onSelectDayPacksView={() => handleSelectTab('days')}
                 onSelectNextLevel={
                   nextLevel
                     ? () => handleSelectLevel(selectedLanguage.id, nextLevel.id)

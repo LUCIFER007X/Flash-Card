@@ -61,11 +61,55 @@
   transform: translateY(1px);
 }
 
-/* View & Panel Entrance (Smooth orchestrated glide when switching tabs/levels) */
+/* View & Panel Entrance (Smooth directional glides when switching pages/tabs/levels) */
 @keyframes view-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes view-slide-forward {
+  from {
+    opacity: 0;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes view-slide-backward {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes view-level-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes view-header-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
   }
   to {
     opacity: 1;
@@ -74,7 +118,60 @@
 }
 
 .view-enter {
-  animation: view-enter var(--dur-short) var(--ease-out) both;
+  animation: view-enter 230ms var(--ease-out) both;
+}
+
+.view-slide-forward {
+  animation: view-slide-forward 240ms var(--ease-out) both;
+}
+
+.view-slide-backward {
+  animation: view-slide-backward 240ms var(--ease-out) both;
+}
+
+.view-level-enter {
+  animation: view-level-enter 260ms var(--ease-out) both;
+}
+
+.view-header-enter {
+  animation: view-header-enter 200ms var(--ease-out) both;
+}
+
+/* Subtle Staggered List/Grid Entrance (capped at 8 items = 144ms max delay) */
+.stagger-item {
+  animation: view-enter 220ms var(--ease-out) both;
+  animation-delay: calc(var(--stagger-index, 0) * 18ms);
+}
+
+/* Gentle Interactive Card Lift */
+.card-hover-lift {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-1.5px);
+  box-shadow: var(--surface-shadow);
+}
+
+/* Sliding Segmented Tab Pill Indicator */
+.tab-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 0;
+  pointer-events: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  box-shadow: var(--surface-shadow);
+  transition:
+    transform 240ms var(--ease-out),
+    width 240ms var(--ease-out),
+    opacity 160ms var(--ease-out);
 }
 
 /* Drawer Enter / Exit (Exponential ease-out enter, faster ease-in exit) */
@@ -340,7 +437,13 @@
 
   .tactile-press:hover:not(:disabled),
   .tactile-press:active:not(:disabled),
+  .card-hover-lift:hover,
   .view-enter,
+  .view-slide-forward,
+  .view-slide-backward,
+  .view-level-enter,
+  .view-header-enter,
+  .stagger-item,
   .drawer-panel-enter,
   .drawer-panel-exit,
   .deck-exit,
@@ -350,6 +453,10 @@
   .eq-bar {
     animation: none;
     transform: none;
+  }
+
+  .tab-indicator {
+    transition: none;
   }
 
   .accordion-grid {

@@ -27,6 +27,7 @@ import type {
   RatingValue,
 } from '@/domain/types';
 import { useAudioTts } from '@/hooks/useAudioTts';
+import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 import {
   addGrammarPoint,
   commitGrammarReview,
@@ -471,6 +472,10 @@ function GrammarWorkspaceInner({
   } = useAudioTts();
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('library');
+  const {
+    setContainer: setGrammarTabContainer,
+    indicatorStyle: grammarTabIndicatorStyle,
+  } = useSlidingIndicator<WorkspaceTab>(activeTab);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<LibraryStatusFilter>('all');
   const [page, setPage] = useState(1);
@@ -859,57 +864,49 @@ function GrammarWorkspaceInner({
             </div>
           </div>
 
-          {/* Mode Switcher */}
+          {/* Mode Switcher with Sliding Pill Indicator */}
           <div
+            ref={setGrammarTabContainer}
             role="group"
             aria-label="มุมมองไวยากรณ์"
-            className="inline-flex shrink-0 self-start rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-0.5 sm:self-auto"
+            className="relative inline-flex shrink-0 self-start rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1 sm:self-auto"
           >
+            <span
+              aria-hidden="true"
+              className="tab-indicator"
+              style={grammarTabIndicatorStyle}
+            />
             <button
+              data-tab-key="library"
               type="button"
               onClick={() => {
                 stopAudio();
                 setActiveTab('library');
               }}
               aria-pressed={activeTab === 'library'}
-              className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-medium transition-colors"
-              style={
+              className={`relative z-10 inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-medium transition-colors ${
                 activeTab === 'library'
-                  ? {
-                      backgroundColor: 'var(--bg-surface)',
-                      color: 'var(--ink-primary)',
-                      border: '1px solid var(--border-hairline)',
-                    }
-                  : {
-                      color: 'var(--ink-secondary)',
-                      border: '1px solid transparent',
-                    }
-              }
+                  ? 'text-[var(--ink-primary)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              }`}
             >
               <IconBookOpen size={14} />
               <span>คลังไวยากรณ์</span>
             </button>
 
             <button
+              data-tab-key="practice"
               type="button"
               onClick={() => {
                 stopAudio();
                 setActiveTab('practice');
               }}
               aria-pressed={activeTab === 'practice'}
-              className="inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-medium transition-colors"
-              style={
+              className={`relative z-10 inline-flex min-h-[30px] cursor-pointer items-center gap-1.5 rounded-[4px] px-3 py-1 text-xs font-medium transition-colors ${
                 activeTab === 'practice'
-                  ? {
-                      backgroundColor: 'var(--bg-surface)',
-                      color: 'var(--ink-primary)',
-                      border: '1px solid var(--border-hairline)',
-                    }
-                  : {
-                      color: 'var(--ink-secondary)',
-                      border: '1px solid transparent',
-                    }
-              }
+                  ? 'text-[var(--ink-primary)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              }`}
             >
               <IconTarget size={14} />
               <span>ฝึกไวยากรณ์</span>
@@ -927,7 +924,7 @@ function GrammarWorkspaceInner({
 
       {/* LIBRARY MODE */}
       {activeTab === 'library' ? (
-        <div className="flex min-w-0 flex-col gap-4">
+        <div key="grammar-library" className="view-slide-backward flex min-w-0 flex-col gap-4">
           {/* Search + Add + Status Filter Toolbar */}
           <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 sm:p-4">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
@@ -1217,7 +1214,7 @@ function GrammarWorkspaceInner({
         </div>
       ) : (
         /* PRACTICE MODE */
-        <div className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4">
+        <div key="grammar-practice" className="view-slide-forward mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4">
           {/* Practice Controls Toolbar */}
           <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3">
             <div className="flex flex-wrap items-center justify-between gap-2.5">

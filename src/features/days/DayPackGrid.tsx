@@ -309,8 +309,11 @@ export function DayPackGrid({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {visiblePacks.map((stats) => {
+        <div
+          key={`day-grid-${level.id}-${statusFilter}-${safePage}`}
+          className="view-enter grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {visiblePacks.map((stats, idx) => {
           const { dayPack } = stats;
           const masteryPct =
             stats.totalCards > 0
@@ -322,7 +325,8 @@ export function DayPackGrid({
           return (
             <article
               key={dayPack.id}
-              className="flex min-w-0 flex-col justify-between gap-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--border-strong)]"
+              style={{ '--stagger-index': Math.min(idx, 8) } as React.CSSProperties}
+              className="stagger-item card-hover-lift flex min-w-0 flex-col justify-between gap-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 hover:border-[var(--border-strong)]"
             >
               {/* Top header */}
               <div className="space-y-3">

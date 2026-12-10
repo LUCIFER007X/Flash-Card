@@ -27,6 +27,7 @@ import type {
 } from '@/domain/types';
 import { useAudioTts } from '@/hooks/useAudioTts';
 import { useKeyboardStudy } from '@/hooks/useKeyboardStudy';
+import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 import { commitReview, undoReview } from '@/storage/repositories';
 import { Flashcard3D } from './Flashcard3D';
 import { RatingBar } from './RatingBar';
@@ -164,6 +165,8 @@ function StudySessionInner({
   onReloadFreshQueue,
 }: StudySessionInnerProps) {
   const audio = useAudioTts();
+  const { setContainer: setModeContainer, indicatorStyle: modeIndicatorStyle } =
+    useSlidingIndicator<StudyMode>(studyMode);
 
   const liveQueue = useMemo(
     () =>
@@ -615,19 +618,26 @@ function StudySessionInner({
 
         {/* Mode, Direction, Reading controls */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2.5">
-          {/* Mode segmented switch */}
+          {/* Mode segmented switch with sliding pill */}
           <div
+            ref={setModeContainer}
             role="group"
             aria-label="โหมดการเรียน"
-            className="inline-flex rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-0.5"
+            className="relative inline-flex rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1"
           >
+            <span
+              aria-hidden="true"
+              className="tab-indicator"
+              style={modeIndicatorStyle}
+            />
             <button
+              data-tab-key="flip"
               type="button"
               onClick={() => handleSwitchMode('flip')}
               aria-pressed={studyMode === 'flip'}
-              className={`inline-flex min-h-[30px] items-center gap-1.5 rounded-[calc(var(--radius-sm)-2px)] px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`relative z-10 inline-flex min-h-[28px] cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius-sm)-2px)] px-2.5 py-1 text-xs font-medium transition-colors ${
                 studyMode === 'flip'
-                  ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+                  ? 'text-[var(--ink-primary)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -635,12 +645,13 @@ function StudySessionInner({
               <span>พลิกการ์ด</span>
             </button>
             <button
+              data-tab-key="type"
               type="button"
               onClick={() => handleSwitchMode('type')}
               aria-pressed={studyMode === 'type'}
-              className={`inline-flex min-h-[30px] items-center gap-1.5 rounded-[calc(var(--radius-sm)-2px)] px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`relative z-10 inline-flex min-h-[28px] cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius-sm)-2px)] px-2.5 py-1 text-xs font-medium transition-colors ${
                 studyMode === 'type'
-                  ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)]'
+                  ? 'text-[var(--ink-primary)]'
                   : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
               }`}
             >
@@ -827,23 +838,30 @@ function StudySessionInner({
           </div>
         </section>
       ) : isSessionComplete ? (
-        <SessionComplete
-          reviewedCount={reviewedCount}
-          ratingCounts={session.ratingCounts}
-          sourceLabel={sessionSourceLabel}
-          modeLabel={studyMode === 'flip' ? 'พลิกการ์ด' : 'ฝึกพิมพ์ตอบ'}
-          canUndo={canUndo}
-          remainingDailyCount={remainingDailyAfterComplete}
-          onUndoLast={() => void handleUndo()}
-          onRepeatSession={handleRepeatSession}
-          onContinueDailyQueue={
-            remainingDailyAfterComplete > 0 ? onReloadFreshQueue : undefined
-          }
-          onOpenDayPacks={onSelectDayPacksView}
-          onSelectNextLevel={onSelectNextLevel}
-        />
+        <div className="view-level-enter">
+          <SessionComplete
+            reviewedCount={reviewedCount}
+            ratingCounts={session.ratingCounts}
+            sourceLabel={sessionSourceLabel}
+            modeLabel={studyMode === 'flip' ? 'พลิกการ์ด' : 'ฝึกพิมพ์ตอบ'}
+            canUndo={canUndo}
+            remainingDailyCount={remainingDailyAfterComplete}
+            onUndoLast={() => void handleUndo()}
+            onRepeatSession={handleRepeatSession}
+            onContinueDailyQueue={
+              remainingDailyAfterComplete > 0 ? onReloadFreshQueue : undefined
+            }
+            onOpenDayPacks={onSelectDayPacksView}
+            onSelectNextLevel={onSelectNextLevel}
+          />
+        </div>
       ) : currentCard ? (
-        <div className="flex flex-col gap-4">
+        <div
+          key={`stage-${studyMode}`}
+          className={`flex flex-col gap-4 ${
+            studyMode === 'type' ? 'view-slide-forward' : 'view-slide-backward'
+          }`}
+        >
           {/* Animated card wrapper */}
           <div className={deckMotionClass}>
             {studyMode === 'flip' ? (

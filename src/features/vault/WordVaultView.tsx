@@ -817,7 +817,10 @@ export function WordVaultView({
           )}
         </div>
       ) : (
-        <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+        <div
+          key={`vault-list-${scope}-${statusFilter}-${safePage}`}
+          className="view-enter overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+        >
           {/* Desktop Hairline Table (>= 768px) */}
           <div className="hidden md:block">
             <table className="w-full border-collapse text-left">

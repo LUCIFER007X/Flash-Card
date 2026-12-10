@@ -24,6 +24,7 @@ import type {
   UserSettings,
 } from '@/domain/types';
 import { CLOUD_VOICE_URI, useAudioTts } from '@/hooks/useAudioTts';
+import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 
 export interface SettingsDrawerProps {
   open: boolean;
@@ -40,6 +41,13 @@ export interface SettingsDrawerProps {
 }
 
 type SettingsTab = 'appearance' | 'study' | 'audio' | 'data';
+
+const SETTINGS_TAB_ORDER: Record<SettingsTab, number> = {
+  appearance: 0,
+  study: 1,
+  audio: 2,
+  data: 3,
+};
 
 const MIN_NEW_PER_DAY = 1;
 const MAX_NEW_PER_DAY = 50;
@@ -224,6 +232,21 @@ export function SettingsDrawer({
   } = useAudioTts();
 
   const [activeTab, setActiveTab] = useState<SettingsTab>('appearance');
+  const [tabDirection, setTabDirection] = useState<'view-enter' | 'view-slide-forward' | 'view-slide-backward'>('view-enter');
+  const {
+    setContainer: setSettingsTabContainer,
+    indicatorStyle: settingsTabIndicatorStyle,
+  } = useSlidingIndicator<SettingsTab>(activeTab);
+
+  function handleSelectSettingsTab(nextTab: SettingsTab) {
+    if (nextTab === activeTab) return;
+    setTabDirection(
+      SETTINGS_TAB_ORDER[nextTab] > SETTINGS_TAB_ORDER[activeTab]
+        ? 'view-slide-forward'
+        : 'view-slide-backward',
+    );
+    setActiveTab(nextTab);
+  }
   const [showAllVoices, setShowAllVoices] = useState(false);
   const [testingLanguageId, setTestingLanguageId] = useState<string | null>(null);
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
@@ -410,12 +433,18 @@ export function SettingsDrawer({
       widthClassName="w-full max-w-[560px]"
     >
       <div className="flex flex-col gap-5 pb-4">
-        {/* Segmented Category Tabs (Raycast/Linear-inspired zero-scroll-fatigue nav) */}
+        {/* Segmented Category Tabs with GPU Sliding Pill Indicator */}
         <div
+          ref={setSettingsTabContainer}
           role="tablist"
           aria-label="หมวดการตั้งค่า"
-          className="grid grid-cols-4 gap-1 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1"
+          className="relative grid grid-cols-4 gap-1 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-1"
         >
+          <span
+            aria-hidden="true"
+            className="tab-indicator"
+            style={settingsTabIndicatorStyle}
+          />
           {(
             [
               {
@@ -438,14 +467,15 @@ export function SettingsDrawer({
             return (
               <button
                 key={id}
+                data-tab-key={id}
                 type="button"
                 role="tab"
                 aria-selected={active}
-                onClick={() => setActiveTab(id)}
-                className={`tactile-press flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-2 py-2 text-xs font-medium whitespace-nowrap ${
+                onClick={() => handleSelectSettingsTab(id)}
+                className={`tactile-press relative z-10 flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-transparent px-2 py-2 text-xs font-medium whitespace-nowrap transition-colors ${
                   active
-                    ? 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-[var(--surface-shadow)]'
-                    : 'border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+                    ? 'text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 <Icon size={14} className="hidden shrink-0 sm:inline-block" />
@@ -464,7 +494,7 @@ export function SettingsDrawer({
 
         {/* TAB 1: Appearance */}
         {activeTab === 'appearance' && (
-          <div key="tab-appearance" className="view-enter space-y-5">
+          <div key="tab-appearance" className={`${tabDirection} space-y-5`}>
             <section
               aria-labelledby={`${idPrefix}-appearance-heading`}
               className="space-y-3"
@@ -725,7 +755,7 @@ export function SettingsDrawer({
 
         {/* TAB 2: Study & Daily Caps */}
         {activeTab === 'study' && (
-          <div key="tab-study" className="view-enter space-y-4">
+          <div key="tab-study" className={`${tabDirection} space-y-4`}>
             <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] divide-y divide-[var(--border-hairline)]">
               <CapStepperRow
                 id={`${idPrefix}-words-per-day`}
@@ -872,7 +902,7 @@ export function SettingsDrawer({
 
         {/* TAB 3: TTS Voice Picker */}
         {activeTab === 'audio' && (
-          <div key="tab-audio" className="view-enter space-y-4">
+          <div key="tab-audio" className={`${tabDirection} space-y-4`}>
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 <h3 className="text-sm font-semibold text-[var(--ink-primary)]">
@@ -1019,7 +1049,7 @@ export function SettingsDrawer({
 
         {/* TAB 4: Languages & Backup */}
         {activeTab === 'data' && (
-          <div key="tab-data" className="view-enter space-y-4">
+          <div key="tab-data" className={`${tabDirection} space-y-4`}>
             {/* Backup Status Card */}
             <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
