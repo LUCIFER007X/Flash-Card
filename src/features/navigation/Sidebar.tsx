@@ -46,8 +46,8 @@ export function Sidebar({
     >
       <div className="flex items-center gap-2.5 px-4 pt-4 pb-3.5">
         <span
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]"
-          style={{ boxShadow: '0 2px 8px rgba(0, 122, 255, 0.28)' }}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]"
+          style={{ boxShadow: '0 2px 8px rgba(13, 148, 136, 0.24)' }}
         >
           <IconLayers size={16} />
         </span>
@@ -177,7 +177,7 @@ export function Sidebar({
                                   <span
                                     className={`tabular-nums shrink-0 text-xs leading-tight ${
                                       summary.dueCards > 0
-                                        ? 'font-medium text-[var(--ink-primary)]'
+                                        ? 'font-semibold text-[var(--action-orange)]'
                                         : 'text-[var(--ink-hint)]'
                                     }`}
                                   >

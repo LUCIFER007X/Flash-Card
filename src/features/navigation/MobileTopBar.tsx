@@ -35,14 +35,14 @@ export function MobileTopBar({
   const isDark = theme === 'mono-dark';
 
   return (
-    <header className="apple-glass sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-sidebar)] md:hidden">
-      <div className="flex h-12 items-center justify-between gap-2 px-3">
-        <div className="flex min-w-0 flex-1 items-center gap-1.5">
+    <header className="apple-glass sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-sidebar)] pt-[env(safe-area-inset-top)] md:hidden">
+      <div className="flex h-13 items-center justify-between gap-2 px-3">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
             type="button"
             onClick={onOpenMenu}
             aria-label="เปิดเมนูภาษาและระดับ"
-            className="tactile-press inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="tactile-press inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             <IconMenu size={18} />
           </button>
@@ -74,12 +74,12 @@ export function MobileTopBar({
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
-            className="tactile-press inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="tactile-press inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             {isDark ? <IconSun size={17} /> : <IconMoon size={17} />}
           </button>
@@ -88,7 +88,7 @@ export function MobileTopBar({
             type="button"
             onClick={onOpenSettings}
             aria-label="เปิดการตั้งค่า"
-            className="tactile-press inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            className="tactile-press inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             <IconSettings size={17} />
           </button>

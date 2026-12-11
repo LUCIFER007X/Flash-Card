@@ -122,8 +122,8 @@ export default defineConfig({
         short_name: 'Flash-Card',
         description:
           'Personal Multi-Language Flashcard Web App — Local-First, Offline PWA with Day Packs & FSRS',
-        theme_color: '#F2F2F7',
-        background_color: '#F2F2F7',
+        theme_color: '#F4F8F7',
+        background_color: '#F4F8F7',
         display: 'standalone',
         start_url: basePath,
         scope: basePath,

@@ -100,7 +100,7 @@ export function Drawer({
         aria-labelledby={titleId}
         aria-describedby={subtitle ? subtitleId : undefined}
         tabIndex={-1}
-        className={`relative z-10 flex h-full flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:rounded-l-[22px] ${
+        className={`relative z-10 flex h-full flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:rounded-l-[16px] ${
           isExiting ? 'drawer-panel-exit' : 'drawer-panel-enter'
         } ${widthClassName}`.trim()}
         style={{ boxShadow: '-16px 0 48px rgba(0, 0, 0, 0.22)' }}
@@ -128,13 +128,13 @@ export function Drawer({
             type="button"
             onClick={onClose}
             aria-label="ปิดหน้าต่าง"
-            className="tactile-press inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--bg-seg)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+            className="tactile-press inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--bg-seg)] text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
           >
             <IconX size={16} />
           </button>
         </header>
 
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           {children}
         </div>
       </div>

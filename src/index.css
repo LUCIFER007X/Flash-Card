@@ -3,6 +3,10 @@
 @import './styles/motion.css';
 
 @layer base {
+  html {
+    scroll-padding-top: 96px;
+  }
+
   html,
   body {
     margin: 0;

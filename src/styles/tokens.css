@@ -1,137 +1,140 @@
 /* ==========================================================================
-   Design Tokens — Apple HIG Light (โหมดสว่าง) & Apple HIG Dark (โหมดมืด)
-   Clean system-native neutrals, System Blue anchor, translucent glass, zero slop
+   Design Tokens — UI/UX Pro Max: Minimalism & Swiss Style
+   Focus Teal (#0D9488) + Action Orange (#EA580C) · Light & Dark (WCAG AA)
+   Reference: design-system/flash-card-studio/MASTER.md
    ========================================================================== */
 
 :root,
 [data-theme='kanso-light'] {
   color-scheme: light;
 
-  /* Apple System Grouped Surfaces */
-  --bg-canvas: #f2f2f7;
+  /* Swiss Minimal Surfaces */
+  --bg-canvas: #f4f8f7;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #f2f2f7;
+  --bg-surface-alt: #eaf2f0;
   --bg-card-front: #ffffff;
   --bg-card-back: #ffffff;
-  --bg-sidebar: rgba(246, 246, 248, 0.82);
-  --bg-glass: rgba(255, 255, 255, 0.74);
-  --bg-seg: rgba(118, 118, 128, 0.12);
-  --bg-hover: rgba(118, 118, 128, 0.10);
-  --bg-active: rgba(0, 122, 255, 0.12);
+  --bg-sidebar: rgba(248, 251, 250, 0.88);
+  --bg-glass: rgba(255, 255, 255, 0.82);
+  --bg-seg: #e3eeec;
+  --bg-hover: rgba(13, 148, 136, 0.07);
+  --bg-active: rgba(13, 148, 136, 0.12);
 
-  /* Hairline Separators & Soft Apple Ambient Elevation */
-  --border-hairline: rgba(60, 60, 67, 0.12);
-  --border-strong: rgba(60, 60, 67, 0.22);
-  --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.045);
-  --pill-shadow: 0 1px 3px rgba(0, 0, 0, 0.09), 0 1px 1px rgba(0, 0, 0, 0.04);
-  --surface-inset: inset 0 0.5px 0 rgba(255, 255, 255, 0.85);
+  /* Crisp Swiss Hairline Borders & Subtle Ambient Depth */
+  --border-hairline: #d4e2df;
+  --border-strong: #acc4bf;
+  --surface-shadow: 0 1px 2px rgba(15, 41, 38, 0.04), 0 8px 24px rgba(15, 41, 38, 0.04);
+  --pill-shadow: 0 1px 2px rgba(15, 41, 38, 0.08);
+  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
-  /* Typography Ink (WCAG AA >= 4.5:1) */
-  --ink-primary: #1c1c1e;
-  --ink-secondary: #58585c;
-  --ink-hint: #6e6e73;
+  /* Typography Ink (WCAG AA >= 4.7:1) */
+  --ink-primary: #0f2926;
+  --ink-secondary: #3f5b58;
+  --ink-hint: #55706d;
 
-  /* Apple System Blue Anchor */
-  --accent-primary: #007aff;
-  --accent-soft: rgba(0, 122, 255, 0.11);
-  --accent-border: rgba(0, 122, 255, 0.28);
-  --btn-primary-bg: #007aff;
+  /* Focus Teal Primary + Action Orange Secondary */
+  --accent-primary: #0d9488;
+  --accent-soft: rgba(13, 148, 136, 0.11);
+  --accent-border: rgba(13, 148, 136, 0.30);
+  --action-orange: #ea580c;
+  --btn-primary-bg: #0f2926;
   --btn-primary-fg: #ffffff;
-  --btn-primary-hover: #0066d6;
-  --ios-switch-on: #34c759;
+  --btn-primary-hover: #173c38;
+  --ios-switch-on: #0d9488;
 
-  /* Semantic Apple FSRS Colors (Contrast >= 4.5:1 on surfaces) */
-  --status-again-fg: #d70015;
-  --status-again-bg: rgba(255, 59, 48, 0.11);
-  --status-again-border: rgba(255, 59, 48, 0.24);
+  /* Semantic FSRS Colors (Contrast >= 4.5:1 on surfaces) */
+  --status-again-fg: #b91c1c;
+  --status-again-bg: #fef2f2;
+  --status-again-border: #fecaca;
 
-  --status-hard-fg: #b25000;
-  --status-hard-bg: rgba(255, 149, 0, 0.12);
-  --status-hard-border: rgba(255, 149, 0, 0.26);
+  --status-hard-fg: #c2410c;
+  --status-hard-bg: #fff7ed;
+  --status-hard-border: #fed7aa;
 
-  --status-good-fg: #1b7a34;
-  --status-good-bg: rgba(52, 199, 89, 0.12);
-  --status-good-border: rgba(52, 199, 89, 0.26);
+  --status-good-fg: #0f766e;
+  --status-good-bg: #f0fdfa;
+  --status-good-border: #99f6e4;
 
-  --status-easy-fg: #0066d6;
-  --status-easy-bg: rgba(0, 122, 255, 0.11);
-  --status-easy-border: rgba(0, 122, 255, 0.26);
+  --status-easy-fg: #1d4ed8;
+  --status-easy-bg: #eff6ff;
+  --status-easy-border: #bfdbfe;
 
-  /* Apple System Typography Stack */
+  /* Plus Jakarta Sans + Multilingual Fallbacks */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
-    'Sukhumvit Set', 'Noto Sans Thai', 'Noto Sans JP', 'Noto Sans KR',
-    'Noto Sans SC', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    'Plus Jakarta Sans', 'Noto Sans Thai', 'Noto Sans JP', 'Noto Sans KR',
+    'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui,
+    sans-serif;
   --font-mono:
-    'SF Mono', ui-monospace, SFMono-Regular, Menlo, 'JetBrains Mono',
+    'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
 
-  /* Apple Spring-like Exponential Motion Tokens */
+  /* Motion Language Tokens */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 130ms;
-  --dur-short: 240ms;
-  --dur-long: 340ms;
+  --dur-short: 220ms;
+  --dur-long: 320ms;
 
-  /* Apple Rounded Proportions */
-  --sidebar-width: 252px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  /* Swiss Geometric Proportions (4/8px rhythm) */
+  --sidebar-width: 256px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
 }
 
 [data-theme='mono-dark'] {
   color-scheme: dark;
 
-  /* Apple System Dark Grouped Surfaces */
-  --bg-canvas: #000000;
-  --bg-surface: #1c1c1e;
-  --bg-surface-alt: #2c2c2e;
-  --bg-card-front: #1c1c1e;
-  --bg-card-back: #1c1c1e;
-  --bg-sidebar: rgba(28, 28, 30, 0.78);
-  --bg-glass: rgba(28, 28, 30, 0.76);
-  --bg-seg: rgba(118, 118, 128, 0.24);
-  --bg-hover: rgba(255, 255, 255, 0.08);
-  --bg-active: rgba(10, 132, 255, 0.18);
+  /* Deep Obsidian-Teal Swiss Dark Surfaces */
+  --bg-canvas: #090e0e;
+  --bg-surface: #111818;
+  --bg-surface-alt: #162020;
+  --bg-card-front: #111818;
+  --bg-card-back: #141d1d;
+  --bg-sidebar: rgba(14, 21, 21, 0.86);
+  --bg-glass: rgba(17, 24, 24, 0.82);
+  --bg-seg: #1a2626;
+  --bg-hover: rgba(20, 184, 166, 0.10);
+  --bg-active: rgba(20, 184, 166, 0.16);
 
-  /* Dark Hairline Separators & Specular Top Edge */
-  --border-hairline: rgba(255, 255, 255, 0.10);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --surface-shadow: 0 2px 12px rgba(0, 0, 0, 0.45), 0 16px 40px rgba(0, 0, 0, 0.35);
+  /* Crisp Dark Hairlines & Specular Top Edge */
+  --border-hairline: #213030;
+  --border-strong: #324747;
+  --surface-shadow: 0 2px 10px rgba(0, 0, 0, 0.42), 0 14px 36px rgba(0, 0, 0, 0.28);
   --pill-shadow: 0 1px 4px rgba(0, 0, 0, 0.48);
-  --surface-inset: inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
 
-  /* Typography Ink (WCAG AA >= 5.2:1) */
-  --ink-primary: #f5f5f7;
-  --ink-secondary: #aeaeb2;
-  --ink-hint: #8e8e93;
+  /* Typography Ink (WCAG AA >= 4.7:1) */
+  --ink-primary: #ecf4f3;
+  --ink-secondary: #9cb3b0;
+  --ink-hint: #7d9693;
 
-  /* Apple System Blue Dark */
-  --accent-primary: #0a84ff;
-  --accent-soft: rgba(10, 132, 255, 0.18);
-  --accent-border: rgba(10, 132, 255, 0.36);
-  --btn-primary-bg: #0a84ff;
-  --btn-primary-fg: #ffffff;
-  --btn-primary-hover: #409cff;
-  --ios-switch-on: #30d158;
+  /* Bright Teal Primary + Warm Action Orange */
+  --accent-primary: #14b8a6;
+  --accent-soft: rgba(20, 184, 166, 0.16);
+  --accent-border: rgba(20, 184, 166, 0.36);
+  --action-orange: #fb923c;
+  --btn-primary-bg: #14b8a6;
+  --btn-primary-fg: #042f2e;
+  --btn-primary-hover: #2dd4bf;
+  --ios-switch-on: #14b8a6;
 
-  /* Semantic Apple Dark FSRS Colors */
-  --status-again-fg: #ff6961;
-  --status-again-bg: rgba(255, 69, 58, 0.16);
-  --status-again-border: rgba(255, 69, 58, 0.32);
+  /* Semantic Dark FSRS Colors */
+  --status-again-fg: #f87171;
+  --status-again-bg: rgba(248, 113, 113, 0.14);
+  --status-again-border: rgba(248, 113, 113, 0.32);
 
-  --status-hard-fg: #ffb340;
-  --status-hard-bg: rgba(255, 159, 10, 0.16);
-  --status-hard-border: rgba(255, 159, 10, 0.32);
+  --status-hard-fg: #fb923c;
+  --status-hard-bg: rgba(251, 146, 60, 0.14);
+  --status-hard-border: rgba(251, 146, 60, 0.32);
 
-  --status-good-fg: #32d74b;
-  --status-good-bg: rgba(48, 209, 88, 0.16);
-  --status-good-border: rgba(48, 209, 88, 0.32);
+  --status-good-fg: #2dd4bf;
+  --status-good-bg: rgba(45, 212, 191, 0.14);
+  --status-good-border: rgba(45, 212, 191, 0.34);
 
-  --status-easy-fg: #409cff;
-  --status-easy-bg: rgba(10, 132, 255, 0.16);
-  --status-easy-border: rgba(10, 132, 255, 0.32);
+  --status-easy-fg: #60a5fa;
+  --status-easy-bg: rgba(96, 165, 250, 0.14);
+  --status-easy-border: rgba(96, 165, 250, 0.32);
 }

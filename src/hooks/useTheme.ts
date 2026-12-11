@@ -10,8 +10,8 @@ export interface UseThemeResult {
 const THEME_STORAGE_KEY = 'flashcard-theme';
 
 const THEME_COLOR_MAP: Record<ThemeName, string> = {
-  'kanso-light': '#FAF9F5',
-  'mono-dark': '#0B0C0E',
+  'kanso-light': '#F4F8F7',
+  'mono-dark': '#090E0E',
 };
 
 function isValidTheme(value: string | null): value is ThemeName {
