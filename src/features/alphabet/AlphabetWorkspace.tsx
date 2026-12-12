@@ -20,6 +20,9 @@ export interface AlphabetWorkspaceProps {
 
 type AlphabetMode = 'chart' | 'quiz';
 
+const SECTION_ALL_ID = '__all__';
+const SECTION_CONSONANTS_ID = '__consonants_all__';
+
 const KIND_BADGE: Record<
   AlphabetEntryKind,
   { label: string; style: React.CSSProperties }
@@ -123,7 +126,7 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
   );
 
   const [mode, setMode] = useState<AlphabetMode>('chart');
-  const [selectedSectionId, setSelectedSectionId] = useState<string>('');
+  const [selectedSectionId, setSelectedSectionId] = useState<string>(SECTION_ALL_ID);
   const [selectedEntryId, setSelectedEntryId] = useState<string>('');
   const [speakingTarget, setSpeakingTarget] = useState<string | null>(null);
 
@@ -144,28 +147,72 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
   const { setContainer: setModeContainer, indicatorStyle: modeIndicatorStyle } =
     useSlidingIndicator<AlphabetMode>(mode);
 
+  const allEntries = useMemo(() => {
+    if (!system) return [];
+    return system.sections.flatMap((s) => s.entries);
+  }, [system]);
+
+  const combinedConsonants = useMemo(() => {
+    if (!system) return [];
+    const seen = new Set<string>();
+    const result: AlphabetEntry[] = [];
+    for (const section of system.sections) {
+      for (const entry of section.entries) {
+        if (
+          entry.kind === 'consonant' ||
+          entry.kind === 'syllable' ||
+          entry.kind === 'combo'
+        ) {
+          if (!seen.has(entry.id)) {
+            seen.add(entry.id);
+            result.push(entry);
+          }
+        }
+      }
+    }
+    return result;
+  }, [system]);
+
+  const isAllView = selectedSectionId === SECTION_ALL_ID;
+  const isCombinedConsonantsView = selectedSectionId === SECTION_CONSONANTS_ID;
+
   const activeSection = useMemo(() => {
     if (!system || system.sections.length === 0) return null;
+    if (selectedSectionId === SECTION_ALL_ID || selectedSectionId === SECTION_CONSONANTS_ID) {
+      return null;
+    }
     return (
       system.sections.find((s) => s.id === selectedSectionId) ??
       system.sections[0]!
     );
   }, [system, selectedSectionId]);
 
+  const visibleEntriesPool = useMemo(() => {
+    if (isAllView) return allEntries;
+    if (isCombinedConsonantsView) return combinedConsonants;
+    return activeSection?.entries ?? [];
+  }, [isAllView, isCombinedConsonantsView, allEntries, combinedConsonants, activeSection]);
+
   const activeEntry = useMemo(() => {
-    if (!activeSection || activeSection.entries.length === 0) return null;
+    if (visibleEntriesPool.length === 0) return null;
     return (
-      activeSection.entries.find((e) => e.id === selectedEntryId) ??
-      activeSection.entries[0]!
+      visibleEntriesPool.find((e) => e.id === selectedEntryId) ??
+      visibleEntriesPool[0]!
     );
-  }, [activeSection, selectedEntryId]);
+  }, [visibleEntriesPool, selectedEntryId]);
 
   const quizQuestion = useMemo(() => {
-    if (!activeSection) return null;
-    return buildQuizQuestion(activeSection.entries, quizSeed);
-  }, [activeSection, quizSeed]);
+    if (visibleEntriesPool.length < 2) return null;
+    return buildQuizQuestion(visibleEntriesPool, quizSeed);
+  }, [visibleEntriesPool, quizSeed]);
 
-  if (!system || !activeSection) {
+  const activeScopeTitle = isAllView
+    ? `รวมทั้งหมด (${allEntries.length} รายการ)`
+    : isCombinedConsonantsView
+      ? `พยัญชนะรวมทั้งหมด (${combinedConsonants.length} ตัว)`
+      : (activeSection?.title ?? '');
+
+  if (!system || system.sections.length === 0) {
     return (
       <section
         aria-label="ระบบตัวอักษร"
@@ -226,12 +273,68 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
     setQuizSeed((s) => s + 1);
   };
 
-  const gridColsClass =
-    activeSection.columns === 6
+  const getGridColsClass = (cols?: 4 | 5 | 6) =>
+    cols === 6
       ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-6'
-      : activeSection.columns === 4
+      : cols === 4
         ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
         : 'grid-cols-2 sm:grid-cols-3 md:grid-cols-5';
+
+  const renderEntryCard = (entry: AlphabetEntry, idx: number) => {
+    const isSelected = activeEntry?.id === entry.id;
+    const isPlayingThis = isSpeaking && speakingTarget === entry.id;
+    const isHighlightedKind =
+      entry.kind === 'vowel' || entry.kind === 'final' || entry.kind === 'tone';
+
+    return (
+      <button
+        key={entry.id}
+        type="button"
+        onClick={() => handleSelectEntry(entry)}
+        style={{ '--stagger-index': Math.min(idx, 8) } as React.CSSProperties}
+        className={`stagger-item card-hover-lift flex min-w-0 cursor-pointer flex-col items-start justify-between gap-2 rounded-[var(--radius-md)] border p-3.5 text-left ${
+          isSelected
+            ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)] ring-1 ring-[var(--accent-primary)]'
+            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
+        }`}
+      >
+        <div className="flex w-full items-start justify-between gap-2">
+          <div className="flex items-baseline gap-1.5">
+            <span className="text-2xl font-bold leading-tight text-[var(--ink-primary)]">
+              {entry.symbol}
+            </span>
+            {entry.secondarySymbol && (
+              <span className="text-sm font-medium text-[var(--ink-hint)]">
+                {entry.secondarySymbol}
+              </span>
+            )}
+          </div>
+
+          {isPlayingThis ? (
+            <span className="text-[var(--accent-primary)]">
+              <AudioEqualizer />
+            </span>
+          ) : isHighlightedKind ? (
+            <span
+              className="shrink-0 rounded-full border px-1.5 py-0.5 text-xs font-medium leading-none"
+              style={KIND_BADGE[entry.kind].style}
+            >
+              {KIND_BADGE[entry.kind].label}
+            </span>
+          ) : null}
+        </div>
+
+        <div className="w-full space-y-0.5">
+          <div className="truncate font-mono text-xs font-semibold text-[var(--accent-primary)]">
+            {entry.romanization}
+          </div>
+          <div className="truncate text-xs text-[var(--ink-secondary)]">
+            {entry.thaiHint}
+          </div>
+        </div>
+      </button>
+    );
+  };
 
   return (
     <section aria-label="ระบบตัวอักษร สระ และตัวสะกด" className="flex min-w-0 flex-col gap-4">
@@ -300,14 +403,46 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
           </div>
         </div>
 
-        {/* Category Section Pills */}
+        {/* Category Section Pills (All + Combined Consonants + Individual Sections) */}
         <div
           role="tablist"
           aria-label="หมวดตัวอักษร สระ และตัวสะกด"
           className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-[var(--border-hairline)] pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={isAllView}
+            onClick={() => handleSelectSection(SECTION_ALL_ID)}
+            className={`tactile-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+              isAllView
+                ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
+                : 'border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+            }`}
+          >
+            <span>รวมทั้งหมด</span>
+            <span className="tabular-nums opacity-80">{totalSymbols}</span>
+          </button>
+
+          {combinedConsonants.length > 0 && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isCombinedConsonantsView}
+              onClick={() => handleSelectSection(SECTION_CONSONANTS_ID)}
+              className={`tactile-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                isCombinedConsonantsView
+                  ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <span>พยัญชนะรวม</span>
+              <span className="tabular-nums opacity-80">{combinedConsonants.length}</span>
+            </button>
+          )}
+
           {system.sections.map((section) => {
-            const isActive = section.id === activeSection.id;
+            const isActive = !isAllView && !isCombinedConsonantsView && section.id === activeSection?.id;
             return (
               <button
                 key={section.id}
@@ -331,7 +466,7 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
 
       {/* CHART MODE */}
       {mode === 'chart' ? (
-        <div key={`chart-${activeSection.id}`} className="view-enter flex flex-col gap-4">
+        <div key={`chart-${selectedSectionId}`} className="view-enter flex flex-col gap-4">
           {/* Active Character Spotlight Detail Card */}
           {activeEntry && (
             <div className="surface-card flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
@@ -429,84 +564,67 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
             </div>
           )}
 
-          {/* Section Description */}
-          <div className="flex flex-wrap items-center justify-between gap-2 px-0.5">
-            <div>
-              <h3 className="m-0 text-sm font-semibold text-[var(--ink-primary)]">
-                {activeSection.title}
-              </h3>
-              <p className="m-0 mt-0.5 text-xs text-[var(--ink-secondary)]">
-                {activeSection.description}
-              </p>
+          {/* Interactive Character Grids (All-in-One Stacked, Combined Consonants, or Single Section) */}
+          {isAllView ? (
+            <div className="flex flex-col gap-6">
+              {system.sections.map((section) => (
+                <div key={section.id} className="flex flex-col gap-2.5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
+                    <div>
+                      <h3 className="m-0 text-sm font-semibold text-[var(--ink-primary)]">
+                        {section.title}
+                      </h3>
+                      <p className="m-0 mt-0.5 text-xs text-[var(--ink-secondary)]">
+                        {section.description}
+                      </p>
+                    </div>
+                    <span className="text-xs font-medium text-[var(--ink-hint)] tabular-nums">
+                      {section.entries.length} รายการ
+                    </span>
+                  </div>
+                  <div className={`grid gap-2.5 ${getGridColsClass(section.columns)}`}>
+                    {section.entries.map((entry, idx) => renderEntryCard(entry, idx))}
+                  </div>
+                </div>
+              ))}
             </div>
-          </div>
-
-          {/* Interactive Character Grid */}
-          <div className={`grid gap-2.5 ${gridColsClass}`}>
-            {activeSection.entries.map((entry, idx) => {
-              const isSelected = activeEntry?.id === entry.id;
-              const isPlayingThis = isSpeaking && speakingTarget === entry.id;
-              const isHighlightedKind =
-                entry.kind === 'vowel' || entry.kind === 'final' || entry.kind === 'tone';
-
-              return (
-                <button
-                  key={entry.id}
-                  type="button"
-                  onClick={() => handleSelectEntry(entry)}
-                  style={{ '--stagger-index': Math.min(idx, 8) } as React.CSSProperties}
-                  className={`stagger-item card-hover-lift flex min-w-0 cursor-pointer flex-col items-start justify-between gap-2 rounded-[var(--radius-md)] border p-3.5 text-left ${
-                    isSelected
-                      ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)] ring-1 ring-[var(--accent-primary)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
-                  }`}
-                >
-                  <div className="flex w-full items-start justify-between gap-2">
-                    <div className="flex items-baseline gap-1.5">
-                      <span className="text-2xl font-bold leading-tight text-[var(--ink-primary)]">
-                        {entry.symbol}
-                      </span>
-                      {entry.secondarySymbol && (
-                        <span className="text-sm font-medium text-[var(--ink-hint)]">
-                          {entry.secondarySymbol}
-                        </span>
-                      )}
-                    </div>
-
-                    {isPlayingThis ? (
-                      <span className="text-[var(--accent-primary)]">
-                        <AudioEqualizer />
-                      </span>
-                    ) : isHighlightedKind ? (
-                      <span
-                        className="shrink-0 rounded-full border px-1.5 py-0.5 text-xs font-medium leading-none"
-                        style={KIND_BADGE[entry.kind].style}
-                      >
-                        {KIND_BADGE[entry.kind].label}
-                      </span>
-                    ) : null}
-                  </div>
-
-                  <div className="w-full space-y-0.5">
-                    <div className="truncate font-mono text-xs font-semibold text-[var(--accent-primary)]">
-                      {entry.romanization}
-                    </div>
-                    <div className="truncate text-xs text-[var(--ink-secondary)]">
-                      {entry.thaiHint}
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+          ) : isCombinedConsonantsView ? (
+            <div className="flex flex-col gap-3">
+              <div className="px-0.5">
+                <h3 className="m-0 text-sm font-semibold text-[var(--ink-primary)]">
+                  พยัญชนะรวมทั้งหมด ({combinedConsonants.length} รายการ)
+                </h3>
+                <p className="m-0 mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  รวบรวมพยัญชนะและเสียงพยัญชนะทั้งหมดของภาษา {language.name} ไว้ในตารางเดียว กดที่ตัวอักษรเพื่อฟังเสียงจริง
+                </p>
+              </div>
+              <div className={`grid gap-2.5 ${getGridColsClass(5)}`}>
+                {combinedConsonants.map((entry, idx) => renderEntryCard(entry, idx))}
+              </div>
+            </div>
+          ) : activeSection ? (
+            <div className="flex flex-col gap-3">
+              <div className="px-0.5">
+                <h3 className="m-0 text-sm font-semibold text-[var(--ink-primary)]">
+                  {activeSection.title}
+                </h3>
+                <p className="m-0 mt-0.5 text-xs text-[var(--ink-secondary)]">
+                  {activeSection.description}
+                </p>
+              </div>
+              <div className={`grid gap-2.5 ${getGridColsClass(activeSection.columns)}`}>
+                {activeSection.entries.map((entry, idx) => renderEntryCard(entry, idx))}
+              </div>
+            </div>
+          ) : null}
         </div>
       ) : (
         /* QUICK QUIZ MODE */
-        <div key={`quiz-${activeSection.id}`} className="view-slide-forward mx-auto w-full max-w-2xl">
+        <div key={`quiz-${selectedSectionId}`} className="view-slide-forward mx-auto w-full max-w-2xl">
           {quizQuestion && (
             <div className="surface-card flex flex-col gap-5 rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 sm:p-7">
               <div className="flex items-center justify-between text-xs text-[var(--ink-secondary)]">
-                <span className="font-medium">{activeSection.title}</span>
+                <span className="font-medium">{activeScopeTitle}</span>
                 <span className="font-mono font-semibold tabular-nums text-[var(--ink-primary)]">
                   คะแนน: {quizCorrectCount} / {quizTotalCount}
                 </span>

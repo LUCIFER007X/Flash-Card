@@ -60,12 +60,24 @@ const KR_BATCHIM: readonly AlphabetEntry[] = [
   { id: 'kr-b-5', symbol: 'ㅁ', romanization: ' -m (แม่กม)', thaiHint: 'สะกด ม', kind: 'final', ttsText: '밤', note: 'ปิดริมฝีปากสนิท ออกเสียงแม่กม (-m)', example: { word: '밤 / 감', reading: 'bam / gam', meaning: 'กลางคืน / ลูกพลับ' } },
   { id: 'kr-b-6', symbol: 'ㅂ · ㅍ', romanization: '-p (แม่กบ)', thaiHint: 'สะกด บ/ป', kind: 'final', ttsText: '집', note: 'ทั้ง ㅂ และ ㅍ เมื่อเป็นตัวสะกดจะปิดริมฝีปากเป็นเสียงแม่กบ (-p)', example: { word: '집 / 앞', reading: 'jip / ap', meaning: 'บ้าน / ด้านหน้า' } },
   { id: 'kr-b-7', symbol: 'ㅇ', romanization: '-ng (แม่กง)', thaiHint: 'สะกด ง', kind: 'final', ttsText: '방', note: 'ㅇ ต้นคำเงียบ แต่เมื่ออยู่ล่างสุดเป็นตัวสะกดจะออกเสียง ง (แม่กง)', example: { word: '방 / 강', reading: 'bang / gang', meaning: 'ห้อง / แม่น้ำ' } },
+  // ตัวสะกดคู่ (Double Batchim / 겹받침 — 11 ตัว)
+  { id: 'kr-db-1', symbol: 'ㄳ', romanization: '-k (ออกเสียงหน้า ㄱ)', thaiHint: 'สะกด ก', kind: 'final', ttsText: '넋', note: 'ตัวสะกดคู่ 겹받침 ออกเสียงตัวหน้า ㄱ (แม่กก)', example: { word: '몫', reading: 'mok', meaning: 'ส่วนแบ่ง' } },
+  { id: 'kr-db-2', symbol: 'ㄵ', romanization: '-n (ออกเสียงหน้า ㄴ)', thaiHint: 'สะกด น', kind: 'final', ttsText: '앉다', note: 'ออกเสียงตัวหน้า ㄴ (แม่กน) หากตามด้วยสระ ㅈ จะเชื่อมเสียงไปพยางค์หลัง', example: { word: '앉다', reading: 'anta', meaning: 'นั่ง' } },
+  { id: 'kr-db-3', symbol: 'ㄶ', romanization: '-n (ออกเสียงหน้า ㄴ)', thaiHint: 'สะกด น', kind: 'final', ttsText: '많다', note: 'ออกเสียงตัวหน้า ㄴ และ ㅎ ทำให้พยัญชนะถัดไปพ่นลม', example: { word: '많다', reading: 'manta', meaning: 'มาก' } },
+  { id: 'kr-db-4', symbol: 'ㄺ', romanization: '-k (ออกเสียงหลัง ㄱ)', thaiHint: 'สะกด ก', kind: 'final', ttsText: '닭', note: 'ปกติออกเสียงตัวหลัง ㄱ (แม่กก) เช่น 닭 (tak), 읽다 (ikta)', example: { word: '읽다 / 닭', reading: 'ikta / tak', meaning: 'อ่าน / ไก่' } },
+  { id: 'kr-db-5', symbol: 'ㄻ', romanization: '-m (ออกเสียงหลัง ㅁ)', thaiHint: 'สะกด ม', kind: 'final', ttsText: '삶', note: 'ออกเสียงตัวหลัง ㅁ (แม่กม)', example: { word: '삶 / 젊다', reading: 'sam / jeomta', meaning: 'ชีวิต / หนุ่มสาว' } },
+  { id: 'kr-db-6', symbol: 'ㄼ', romanization: '-l (ออกเสียงหน้า ㄹ)', thaiHint: 'สะกด ล', kind: 'final', ttsText: '여덟', note: 'ส่วนใหญ่ออกเสียงตัวหน้า ㄹ (แม่กล) ยกเว้น 밟다 อ่าน บับตา', example: { word: '여덟 / 넓다', reading: 'yeodeol / neolta', meaning: 'แปด / กว้าง' } },
+  { id: 'kr-db-7', symbol: 'ㄽ', romanization: '-l (ออกเสียงหน้า ㄹ)', thaiHint: 'สะกด ล', kind: 'final', ttsText: '외곬', note: 'ออกเสียงตัวหน้า ㄹ (แม่กล)', example: { word: '외곬', reading: 'oegol', meaning: 'มุ่งมั่นทางเดียว' } },
+  { id: 'kr-db-8', symbol: 'ㄾ', romanization: '-l (ออกเสียงหน้า ㄹ)', thaiHint: 'สะกด ล', kind: 'final', ttsText: '핥다', note: 'ออกเสียงตัวหน้า ㄹ (แม่กล)', example: { word: '핥다', reading: 'halta', meaning: 'เลีย' } },
+  { id: 'kr-db-9', symbol: 'ㄿ', romanization: '-p (ออกเสียงหลัง ㅍ)', thaiHint: 'สะกด บ/ป', kind: 'final', ttsText: '읊다', note: 'ออกเสียงตัวหลัง ㅍ เป็นเสียงแม่กบ (-p)', example: { word: '읊다', reading: 'eupta', meaning: 'ท่องบทกวี' } },
+  { id: 'kr-db-10', symbol: 'ㅀ', romanization: '-l (ออกเสียงหน้า ㄹ)', thaiHint: 'สะกด ล', kind: 'final', ttsText: '싫다', note: 'ออกเสียงตัวหน้า ㄹ และ ㅎ ทำให้พยัญชนะถัดไปพ่นลม', example: { word: '싫다', reading: 'silta', meaning: 'ไม่ชอบ' } },
+  { id: 'kr-db-11', symbol: 'ㅄ', romanization: '-p (ออกเสียงหน้า ㅂ)', thaiHint: 'สะกด บ/ป', kind: 'final', ttsText: '없다', note: 'ออกเสียงตัวหน้า ㅂ (แม่กบ) เช่น 없다 (eopta), 값 (kap)', example: { word: '없다 / 값', reading: 'eopta / kap', meaning: 'ไม่มี / ราคา' } },
 ];
 
 export const KR_ALPHABET: LanguageAlphabetSystem = {
   languageId: 'kr',
   title: 'ระบบอักษรเกาหลี (ฮันกึล Hangul)',
-  subtitle: 'พยัญชนะ 19 ตัว (เดี่ยว 14 + ซ้อน 5), สระ 21 ตัว (เดี่ยว 10 + ผสม 11) และตัวสะกดพัทชิม 7 มาตรา',
+  subtitle: 'พยัญชนะ 19 ตัว (เดี่ยว 14 + ซ้อน 5), สระ 21 ตัว (เดี่ยว 10 + ผสม 11) และตัวสะกดพัทชิมครบ 7 มาตรา + ตัวสะกดคู่ 11 ตัว',
   sections: [
     {
       id: 'kr-consonants',
@@ -101,9 +113,9 @@ export const KR_ALPHABET: LanguageAlphabetSystem = {
     },
     {
       id: 'kr-batchim',
-      title: 'ตัวสะกด พัทชิม (Batchim · 7 มาตราเสียง)',
+      title: 'ตัวสะกด พัทชิม (7 มาตราเสียง + ตัวสะกดคู่ 11 ตัว)',
       shortTitle: 'ตัวสะกด (พัทชิม)',
-      description: 'ตัวสะกดภาษาเกาหลีทั้งหมดยุบลงเหลือเพียง 7 มาตราเสียงหลัก เทียบกับมาตราตัวสะกดไทยได้ทันที',
+      description: '7 มาตราเสียงหลัก + ตัวสะกดคู่ 겹받침 11 ตัว พร้อมกฎว่าตัวไหนออกเสียงตัวหน้าหรือตัวหลัง',
       columns: 4,
       entries: KR_BATCHIM,
     },
