@@ -10,6 +10,7 @@ import {
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
+  IconAlphabet,
   IconBookOpen,
   IconDatabase,
   IconDownload,
@@ -40,6 +41,11 @@ import {
 
 const DayPackGrid = lazy(() =>
   import('@/features/days/DayPackGrid').then((m) => ({ default: m.DayPackGrid })),
+);
+const AlphabetWorkspace = lazy(() =>
+  import('@/features/alphabet/AlphabetWorkspace').then((m) => ({
+    default: m.AlphabetWorkspace,
+  })),
 );
 const GrammarWorkspace = lazy(() =>
   import('@/features/grammar/GrammarWorkspace').then((m) => ({
@@ -82,15 +88,16 @@ import {
 } from '@/storage/repositories';
 import { seedDatabaseIfEmpty } from '@/storage/seed';
 
-type ActiveTab = 'study' | 'days' | 'grammar' | 'vault';
+type ActiveTab = 'study' | 'days' | 'alphabet' | 'grammar' | 'vault';
 
 const SEVEN_DAYS_MS = 7 * 86_400_000;
 
 const TAB_ORDER: Record<ActiveTab, number> = {
   study: 0,
   days: 1,
-  grammar: 2,
-  vault: 3,
+  alphabet: 2,
+  grammar: 3,
+  vault: 4,
 };
 
 type ViewTransitionClass =
@@ -680,15 +687,21 @@ export function App() {
                   { id: 'study', label: 'ทบทวน', mobileLabel: 'ทบทวน', Icon: IconBookOpen },
                   {
                     id: 'days',
-                    label: 'รายวัน (Day Packs)',
+                    label: 'รายวัน',
                     mobileLabel: 'รายวัน',
                     Icon: IconLayers,
+                  },
+                  {
+                    id: 'alphabet',
+                    label: 'ตัวอักษร',
+                    mobileLabel: 'อักษร',
+                    Icon: IconAlphabet,
                   },
                   { id: 'grammar', label: 'ไวยากรณ์', mobileLabel: 'ไวยากรณ์', Icon: IconSparkles },
                   {
                     id: 'vault',
                     label: 'คลังคำศัพท์',
-                    mobileLabel: 'คลังคำศัพท์',
+                    mobileLabel: 'คลังคำ',
                     Icon: IconDatabase,
                   },
                 ] as const
@@ -701,13 +714,13 @@ export function App() {
                     type="button"
                     onClick={() => handleSelectTab(id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`tactile-press relative z-10 inline-flex cursor-pointer items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-transparent px-2 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:gap-1.5 sm:px-3 ${
+                    className={`tactile-press relative z-10 inline-flex cursor-pointer items-center justify-center gap-1 rounded-[var(--radius-sm)] border border-transparent px-1.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors sm:gap-1.5 sm:px-3 ${
                       isActive
                         ? 'text-[var(--ink-primary)]'
                         : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    <Icon size={14} />
+                    <Icon size={14} className="hidden sm:inline-block" />
                     {mobileLabel !== label ? (
                       <>
                         <span className="sm:hidden">{mobileLabel}</span>
@@ -821,6 +834,18 @@ export function App() {
                   onOpenQuickAdd={openQuickAddDrawer}
                   onOpenBulkImport={openBulkImportDrawer}
                 />
+              </Suspense>
+            )}
+
+            {activeTab === 'alphabet' && (
+              <Suspense
+                fallback={
+                  <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center text-sm text-[var(--ink-secondary)]">
+                    กำลังโหลดตารางตัวอักษรและสระ...
+                  </div>
+                }
+              >
+                <AlphabetWorkspace language={selectedLanguage} />
               </Suspense>
             )}
 

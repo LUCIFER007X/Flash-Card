@@ -1,59 +1,58 @@
 /* ==========================================================================
-   Design Tokens — UI/UX Pro Max: Minimalism & Swiss Style
-   Focus Teal (#0D9488) + Action Orange (#EA580C) · Light & Dark (WCAG AA)
-   Reference: design-system/flash-card-studio/MASTER.md
+   Design Tokens — Warm Editorial Stone & Terracotta (Light & Dark)
+   WCAG AA >= 4.7:1 contrast, zero cold teal/generic blue/AI-slop purple
    ========================================================================== */
 
 :root,
 [data-theme='kanso-light'] {
   color-scheme: light;
 
-  /* Swiss Minimal Surfaces */
-  --bg-canvas: #f4f8f7;
+  /* Warm Alabaster Linen & Crisp Paper Surfaces */
+  --bg-canvas: #f7f4ee;
   --bg-surface: #ffffff;
-  --bg-surface-alt: #eaf2f0;
+  --bg-surface-alt: #efeae0;
   --bg-card-front: #ffffff;
   --bg-card-back: #ffffff;
-  --bg-sidebar: rgba(248, 251, 250, 0.88);
-  --bg-glass: rgba(255, 255, 255, 0.82);
-  --bg-seg: #e3eeec;
-  --bg-hover: rgba(13, 148, 136, 0.07);
-  --bg-active: rgba(13, 148, 136, 0.12);
+  --bg-sidebar: rgba(250, 247, 242, 0.90);
+  --bg-glass: rgba(255, 253, 250, 0.84);
+  --bg-seg: #e7e1d5;
+  --bg-hover: rgba(194, 65, 12, 0.06);
+  --bg-active: rgba(194, 65, 12, 0.11);
 
-  /* Crisp Swiss Hairline Borders & Subtle Ambient Depth */
-  --border-hairline: #d4e2df;
-  --border-strong: #acc4bf;
-  --surface-shadow: 0 1px 2px rgba(15, 41, 38, 0.04), 0 8px 24px rgba(15, 41, 38, 0.04);
-  --pill-shadow: 0 1px 2px rgba(15, 41, 38, 0.08);
-  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  /* Warm Stone Hairlines & Editorial Ambient Depth */
+  --border-hairline: #ddd5c7;
+  --border-strong: #c3b8a5;
+  --surface-shadow: 0 1px 2px rgba(29, 25, 22, 0.045), 0 8px 24px rgba(29, 25, 22, 0.04);
+  --pill-shadow: 0 1px 2px rgba(29, 25, 22, 0.08);
+  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.92);
 
-  /* Typography Ink (WCAG AA >= 4.7:1) */
-  --ink-primary: #0f2926;
-  --ink-secondary: #3f5b58;
-  --ink-hint: #55706d;
+  /* Warm Espresso Charcoal Ink (WCAG AA >= 4.9:1) */
+  --ink-primary: #1d1916;
+  --ink-secondary: #5a5248;
+  --ink-hint: #6e655a;
 
-  /* Focus Teal Primary + Action Orange Secondary */
-  --accent-primary: #0d9488;
-  --accent-soft: rgba(13, 148, 136, 0.11);
-  --accent-border: rgba(13, 148, 136, 0.30);
-  --action-orange: #ea580c;
-  --btn-primary-bg: #0f2926;
+  /* Terracotta Primary Accent + Warm Charcoal CTA */
+  --accent-primary: #b8421b;
+  --accent-soft: rgba(184, 66, 27, 0.10);
+  --accent-border: rgba(184, 66, 27, 0.28);
+  --action-orange: #c2410c;
+  --btn-primary-bg: #1d1916;
   --btn-primary-fg: #ffffff;
-  --btn-primary-hover: #173c38;
-  --ios-switch-on: #0d9488;
+  --btn-primary-hover: #332c27;
+  --ios-switch-on: #b8421b;
 
   /* Semantic FSRS Colors (Contrast >= 4.5:1 on surfaces) */
   --status-again-fg: #b91c1c;
   --status-again-bg: #fef2f2;
   --status-again-border: #fecaca;
 
-  --status-hard-fg: #c2410c;
-  --status-hard-bg: #fff7ed;
-  --status-hard-border: #fed7aa;
+  --status-hard-fg: #b45309;
+  --status-hard-bg: #fffbeb;
+  --status-hard-border: #fde68a;
 
-  --status-good-fg: #0f766e;
-  --status-good-bg: #f0fdfa;
-  --status-good-border: #99f6e4;
+  --status-good-fg: #266143;
+  --status-good-bg: #eef7f2;
+  --status-good-border: #b6d8c5;
 
   --status-easy-fg: #1d4ed8;
   --status-easy-bg: #eff6ff;
@@ -77,7 +76,7 @@
   --dur-short: 220ms;
   --dur-long: 320ms;
 
-  /* Swiss Geometric Proportions (4/8px rhythm) */
+  /* Clean Geometric Proportions (4/8px rhythm) */
   --sidebar-width: 256px;
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -87,52 +86,52 @@
 [data-theme='mono-dark'] {
   color-scheme: dark;
 
-  /* Deep Obsidian-Teal Swiss Dark Surfaces */
-  --bg-canvas: #090e0e;
-  --bg-surface: #111818;
-  --bg-surface-alt: #162020;
-  --bg-card-front: #111818;
-  --bg-card-back: #141d1d;
-  --bg-sidebar: rgba(14, 21, 21, 0.86);
-  --bg-glass: rgba(17, 24, 24, 0.82);
-  --bg-seg: #1a2626;
-  --bg-hover: rgba(20, 184, 166, 0.10);
-  --bg-active: rgba(20, 184, 166, 0.16);
+  /* Warm Charcoal Espresso Dark Surfaces */
+  --bg-canvas: #11100e;
+  --bg-surface: #1a1815;
+  --bg-surface-alt: #221f1b;
+  --bg-card-front: #1a1815;
+  --bg-card-back: #1f1c18;
+  --bg-sidebar: rgba(22, 20, 17, 0.90);
+  --bg-glass: rgba(26, 24, 21, 0.84);
+  --bg-seg: #26231e;
+  --bg-hover: rgba(232, 113, 67, 0.10);
+  --bg-active: rgba(232, 113, 67, 0.16);
 
-  /* Crisp Dark Hairlines & Specular Top Edge */
-  --border-hairline: #213030;
-  --border-strong: #324747;
-  --surface-shadow: 0 2px 10px rgba(0, 0, 0, 0.42), 0 14px 36px rgba(0, 0, 0, 0.28);
-  --pill-shadow: 0 1px 4px rgba(0, 0, 0, 0.48);
-  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  /* Warm Dark Stone Hairlines & Specular Top Edge */
+  --border-hairline: #2e2a24;
+  --border-strong: #423c34;
+  --surface-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.30);
+  --pill-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
+  --surface-inset: inset 0 1px 0 rgba(255, 248, 238, 0.06);
 
-  /* Typography Ink (WCAG AA >= 4.7:1) */
-  --ink-primary: #ecf4f3;
-  --ink-secondary: #9cb3b0;
-  --ink-hint: #7d9693;
+  /* Warm Cream Ink (WCAG AA >= 4.8:1) */
+  --ink-primary: #f4efe6;
+  --ink-secondary: #b4aa9c;
+  --ink-hint: #91877a;
 
-  /* Bright Teal Primary + Warm Action Orange */
-  --accent-primary: #14b8a6;
-  --accent-soft: rgba(20, 184, 166, 0.16);
-  --accent-border: rgba(20, 184, 166, 0.36);
-  --action-orange: #fb923c;
-  --btn-primary-bg: #14b8a6;
-  --btn-primary-fg: #042f2e;
-  --btn-primary-hover: #2dd4bf;
-  --ios-switch-on: #14b8a6;
+  /* Soft Terracotta Primary Accent */
+  --accent-primary: #e87143;
+  --accent-soft: rgba(232, 113, 67, 0.16);
+  --accent-border: rgba(232, 113, 67, 0.36);
+  --action-orange: #f59e0b;
+  --btn-primary-bg: #e87143;
+  --btn-primary-fg: #11100e;
+  --btn-primary-hover: #f0855b;
+  --ios-switch-on: #e87143;
 
   /* Semantic Dark FSRS Colors */
   --status-again-fg: #f87171;
   --status-again-bg: rgba(248, 113, 113, 0.14);
   --status-again-border: rgba(248, 113, 113, 0.32);
 
-  --status-hard-fg: #fb923c;
-  --status-hard-bg: rgba(251, 146, 60, 0.14);
-  --status-hard-border: rgba(251, 146, 60, 0.32);
+  --status-hard-fg: #fbbf24;
+  --status-hard-bg: rgba(251, 191, 36, 0.14);
+  --status-hard-border: rgba(251, 191, 36, 0.32);
 
-  --status-good-fg: #2dd4bf;
-  --status-good-bg: rgba(45, 212, 191, 0.14);
-  --status-good-border: rgba(45, 212, 191, 0.34);
+  --status-good-fg: #52c48c;
+  --status-good-bg: rgba(82, 196, 140, 0.14);
+  --status-good-border: rgba(82, 196, 140, 0.34);
 
   --status-easy-fg: #60a5fa;
   --status-easy-bg: rgba(96, 165, 250, 0.14);

@@ -347,3 +347,15 @@ export function IconSparkles(props: IconProps) {
     </SvgIcon>
   );
 }
+
+export function IconAlphabet(props: IconProps) {
+  return (
+    <SvgIcon {...props}>
+      <path d="M4 19L9 5l5 14" />
+      <path d="M6 14h6" />
+      <path d="M15 9h5" />
+      <path d="M17.5 7v12" />
+      <path d="M15 19h5" />
+    </SvgIcon>
+  );
+}

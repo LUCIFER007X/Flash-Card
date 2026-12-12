@@ -533,32 +533,32 @@ export function SettingsDrawer({
                     aria-hidden="true"
                     className="grid h-24 w-full grid-cols-[44px_1fr] overflow-hidden rounded-[var(--radius-sm)] border"
                     style={{
-                      backgroundColor: '#F4F8F7',
-                      borderColor: '#D4E2DF',
+                      backgroundColor: '#F7F4EE',
+                      borderColor: '#DDD5C7',
                     }}
                   >
                     <div
                       className="flex flex-col gap-1.5 border-r p-2"
                       style={{
-                        backgroundColor: '#F8FBFA',
-                        borderColor: '#D4E2DF',
+                        backgroundColor: '#FAF7F2',
+                        borderColor: '#DDD5C7',
                       }}
                     >
                       <span
                         className="h-2 w-5 rounded-full"
-                        style={{ backgroundColor: '#0F2926' }}
+                        style={{ backgroundColor: '#1D1916' }}
                       />
                       <span
                         className="mt-1 h-1.5 w-6 rounded-full"
-                        style={{ backgroundColor: '#0D9488' }}
+                        style={{ backgroundColor: '#B8421B' }}
                       />
                       <span
                         className="h-1.5 w-5 rounded-full"
-                        style={{ backgroundColor: '#ACC4BF' }}
+                        style={{ backgroundColor: '#C3B8A5' }}
                       />
                       <span
                         className="h-1.5 w-4 rounded-full"
-                        style={{ backgroundColor: '#D4E2DF' }}
+                        style={{ backgroundColor: '#DDD5C7' }}
                       />
                     </div>
                     <div className="flex flex-col justify-between p-2.5">
@@ -566,16 +566,16 @@ export function SettingsDrawer({
                         className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-[6px] border p-2"
                         style={{
                           backgroundColor: '#FFFFFF',
-                          borderColor: '#D4E2DF',
+                          borderColor: '#DDD5C7',
                         }}
                       >
                         <span
                           className="h-2.5 w-12 rounded-full"
-                          style={{ backgroundColor: '#0F2926' }}
+                          style={{ backgroundColor: '#1D1916' }}
                         />
                         <span
                           className="h-1.5 w-8 rounded-full"
-                          style={{ backgroundColor: '#55706D' }}
+                          style={{ backgroundColor: '#6E655A' }}
                         />
                       </div>
                       <div className="mt-2 grid grid-cols-4 gap-1">
@@ -585,11 +585,11 @@ export function SettingsDrawer({
                         />
                         <span
                           className="h-2 rounded-full"
-                          style={{ backgroundColor: '#FED7AA' }}
+                          style={{ backgroundColor: '#FDE68A' }}
                         />
                         <span
                           className="h-2 rounded-full"
-                          style={{ backgroundColor: '#0D9488' }}
+                          style={{ backgroundColor: '#B8421B' }}
                         />
                         <span
                           className="h-2 rounded-full"
@@ -639,49 +639,49 @@ export function SettingsDrawer({
                     aria-hidden="true"
                     className="grid h-24 w-full grid-cols-[44px_1fr] overflow-hidden rounded-[var(--radius-sm)] border"
                     style={{
-                      backgroundColor: '#090E0E',
-                      borderColor: '#213030',
+                      backgroundColor: '#11100E',
+                      borderColor: '#2E2A24',
                     }}
                   >
                     <div
                       className="flex flex-col gap-1.5 border-r p-2"
                       style={{
-                        backgroundColor: '#0E1515',
-                        borderColor: '#213030',
+                        backgroundColor: '#161411',
+                        borderColor: '#2E2A24',
                       }}
                     >
                       <span
                         className="h-2 w-5 rounded-full"
-                        style={{ backgroundColor: '#ECF4F3' }}
+                        style={{ backgroundColor: '#F4EFE6' }}
                       />
                       <span
                         className="mt-1 h-1.5 w-6 rounded-full"
-                        style={{ backgroundColor: '#14B8A6' }}
+                        style={{ backgroundColor: '#E87143' }}
                       />
                       <span
                         className="h-1.5 w-5 rounded-full"
-                        style={{ backgroundColor: '#324747' }}
+                        style={{ backgroundColor: '#423C34' }}
                       />
                       <span
                         className="h-1.5 w-4 rounded-full"
-                        style={{ backgroundColor: '#213030' }}
+                        style={{ backgroundColor: '#2E2A24' }}
                       />
                     </div>
                     <div className="flex flex-col justify-between p-2.5">
                       <div
                         className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-[6px] border p-2"
                         style={{
-                          backgroundColor: '#111818',
-                          borderColor: '#213030',
+                          backgroundColor: '#1A1815',
+                          borderColor: '#2E2A24',
                         }}
                       >
                         <span
                           className="h-2.5 w-12 rounded-full"
-                          style={{ backgroundColor: '#ECF4F3' }}
+                          style={{ backgroundColor: '#F4EFE6' }}
                         />
                         <span
                           className="h-1.5 w-8 rounded-full"
-                          style={{ backgroundColor: '#7D9693' }}
+                          style={{ backgroundColor: '#91877A' }}
                         />
                       </div>
                       <div className="mt-2 grid grid-cols-4 gap-1">
@@ -691,11 +691,11 @@ export function SettingsDrawer({
                         />
                         <span
                           className="h-2 rounded-full"
-                          style={{ backgroundColor: 'rgba(251,146,60,0.55)' }}
+                          style={{ backgroundColor: 'rgba(251,191,36,0.55)' }}
                         />
                         <span
                           className="h-2 rounded-full"
-                          style={{ backgroundColor: '#14B8A6' }}
+                          style={{ backgroundColor: '#E87143' }}
                         />
                         <span
                           className="h-2 rounded-full"
