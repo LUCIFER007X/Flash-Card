@@ -66,7 +66,9 @@ export function TypingRecallCard({
   const shakeTimerRef = useRef<number | null>(null);
 
   const isRevealed = status !== 'idle';
-  const expectedAnswer = studyDirection === 'word-first' ? card.word : card.meaning;
+  // word-first ("Word → Meaning"): show word, type meaning; meaning-first ("Meaning → Word"): show meaning, type word.
+  const isPromptWord = studyDirection === 'word-first';
+  const expectedAnswer = isPromptWord ? card.meaning : card.word;
   const recommendedRating: RatingValue = status === 'correct' ? 3 : 1;
 
   useEffect(() => {
@@ -116,7 +118,8 @@ export function TypingRecallCard({
     const result = checkTypedAnswer({
       input: typedValue,
       expected: expectedAnswer,
-      languageCode,
+      languageCode: isPromptWord ? 'TH' : languageCode,
+      acceptSegments: isPromptWord,
     });
 
     if (result.isCorrect) {
@@ -170,15 +173,13 @@ export function TypingRecallCard({
   const isNormalSpeaking = isSpeaking && activeRate === 1;
   const isSlowSpeaking = isSpeaking && activeRate === 0.7;
 
-  const inputLabel =
-    studyDirection === 'word-first'
-      ? `พิมพ์คำศัพท์ (${languageName})`
-      : 'พิมพ์ความหมายภาษาไทย';
+  const inputLabel = isPromptWord
+    ? 'พิมพ์ความหมาย'
+    : `พิมพ์คำศัพท์ (${languageName})`;
 
-  const inputPlaceholder =
-    studyDirection === 'word-first'
-      ? `พิมพ์คำศัพท์ ${languageName} แล้วกด Enter...`
-      : 'พิมพ์ความหมายภาษาไทย แล้วกด Enter...';
+  const inputPlaceholder = isPromptWord
+    ? 'พิมพ์ความหมาย (ไทยหรืออังกฤษ) แล้วกด Enter...'
+    : `พิมพ์คำศัพท์ ${languageName} แล้วกด Enter...`;
 
   return (
     <div
@@ -200,7 +201,7 @@ export function TypingRecallCard({
         </div>
 
         <div className="flex items-center gap-2">
-          {studyDirection === 'meaning-first' && hasReading && (
+          {isPromptWord && hasReading && (
             <button
               type="button"
               onClick={onToggleReading}
@@ -212,7 +213,7 @@ export function TypingRecallCard({
             </button>
           )}
           <span className="text-xs font-medium text-[var(--ink-hint)]">
-            {studyDirection === 'word-first' ? 'พิมพ์คำศัพท์' : 'พิมพ์ความหมาย'}
+            {isPromptWord ? 'พิมพ์ความหมาย' : 'พิมพ์คำศัพท์'}
           </span>
           {onToggleBookmark && (
             <button
@@ -239,7 +240,7 @@ export function TypingRecallCard({
 
       {/* Prompt area */}
       <div className="my-6 flex flex-col items-center gap-3 text-center">
-        {studyDirection === 'word-first' ? (
+        {!isPromptWord ? (
           <>
             <p className="m-0 text-xs font-medium text-[var(--ink-hint)]">
               ความหมายที่ต้องพิมพ์คำศัพท์ให้ตรง
@@ -344,7 +345,7 @@ export function TypingRecallCard({
         {!isRevealed && (
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex flex-wrap items-center gap-2">
-              {studyDirection === 'word-first' && (
+              {!isPromptWord && (
                 <button
                   type="button"
                   disabled={!audioSupported}
@@ -416,7 +417,7 @@ export function TypingRecallCard({
                       ? 'ยังไม่ตรง — ตรวจดูคำตอบที่ถูกต้องด้านล่าง'
                       : 'เปิดเฉลยคำตอบ'}
                 </p>
-                {status === 'wrong' && studyDirection === 'meaning-first' && (
+                {status === 'wrong' && isPromptWord && (
                   <p className="m-0 text-xs opacity-90">
                     หากความหมายใกล้เคียงหรือเป็นคำพ้อง สามารถกดประเมิน Good (3) ได้
                   </p>

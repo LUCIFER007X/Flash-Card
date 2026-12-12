@@ -12,6 +12,9 @@ export interface DrawerProps {
 }
 
 const EXIT_DURATION_MS = 185;
+// Ref-count body scroll lock so back-to-back drawer transitions never leave body stuck hidden.
+let openDrawerCount = 0;
+let savedBodyOverflow = '';
 
 export function Drawer({
   open,
@@ -52,8 +55,11 @@ export function Drawer({
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (openDrawerCount === 0) {
+      savedBodyOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+    }
+    openDrawerCount += 1;
 
     const focusTimer = window.setTimeout(() => {
       const focusTarget = closeButtonRef.current ?? panelRef.current;
@@ -72,7 +78,10 @@ export function Drawer({
     return () => {
       window.clearTimeout(focusTimer);
       window.removeEventListener('keydown', handleKeyDown);
-      document.body.style.overflow = previousOverflow;
+      openDrawerCount = Math.max(0, openDrawerCount - 1);
+      if (openDrawerCount === 0) {
+        document.body.style.overflow = savedBodyOverflow;
+      }
       previousActive?.focus();
     };
   }, [open]);

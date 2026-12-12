@@ -13,7 +13,7 @@ import {
 import type { Language } from '@/domain/types';
 import { useAudioTts } from '@/hooks/useAudioTts';
 import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
-import { getAlphabetSystemForLanguage } from './data';
+import { buildQuizQuestion, getAlphabetSystemForLanguage } from './data';
 import type { AlphabetEntry, AlphabetEntryKind } from './types';
 import { WritingPad } from './WritingPad';
 
@@ -79,38 +79,6 @@ const KIND_BADGE: Record<
     },
   },
 };
-
-interface QuizQuestion {
-  target: AlphabetEntry;
-  choices: AlphabetEntry[];
-}
-
-function buildQuizQuestion(
-  entries: readonly AlphabetEntry[],
-  seed: number,
-): QuizQuestion | null {
-  if (entries.length < 2) return null;
-  const targetIdx = Math.abs(seed * 7 + 3) % entries.length;
-  const target = entries[targetIdx]!;
-
-  const pool = entries.filter((e) => e.id !== target.id);
-  const picked: AlphabetEntry[] = [target];
-  const choiceCount = Math.min(4, entries.length);
-
-  for (let i = 0; i < pool.length && picked.length < choiceCount; i += 1) {
-    const idx = (seed * 13 + i * 5 + 1) % pool.length;
-    const candidate = pool[idx];
-    if (candidate && !picked.some((p) => p.id === candidate.id)) {
-      picked.push(candidate);
-    }
-  }
-
-  // Deterministic rotation so correct answer isn't always first
-  const rotateBy = seed % picked.length;
-  const choices = [...picked.slice(rotateBy), ...picked.slice(0, rotateBy)];
-
-  return { target, choices };
-}
 
 export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
   const system = useMemo(

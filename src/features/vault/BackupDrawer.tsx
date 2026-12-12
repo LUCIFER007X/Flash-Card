@@ -164,6 +164,17 @@ function BackupDrawerBody({
   async function handleConfirmRestore() {
     if (!validatedPayload) return;
 
+    if (
+      restoreMode === 'replace' &&
+      (validatedPayload.data.languages.length === 0 ||
+        validatedPayload.data.levels.length === 0)
+    ) {
+      setValidationError(
+        'ไฟล์สำรองนี้ไม่มีข้อมูลภาษาหรือระดับภาษา จึงไม่สามารถใช้โหมดแทนที่ทั้งหมดได้ (เลือกโหมดผสานข้อมูลแทน)',
+      );
+      return;
+    }
+
     setValidationError(null);
     setRestoreSuccess(null);
     setIsRestoring(true);

@@ -230,6 +230,8 @@ export function useAudioTts(): UseAudioTtsResult {
 
   useEffect(() => {
     return () => {
+      // Invalidate any in-flight async Cloud TTS fetch so it cannot play after unmount.
+      requestIdRef.current += 1;
       cleanupHtmlAudio();
       if (webSpeechSupported) {
         try {

@@ -593,6 +593,7 @@ export function WordVaultView({
                 type="button"
                 onClick={() => {
                   setSearchQuery('');
+                  setPage(1);
                   searchInputRef.current?.focus();
                 }}
                 aria-label="ล้างคำค้นหา"

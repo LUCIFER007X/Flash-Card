@@ -134,4 +134,31 @@ describe('domain/queue', () => {
         .isCorrect,
     ).toBe(true);
   });
+
+  it('matches bilingual meaning segments when acceptSegments is enabled', () => {
+    expect(
+      checkTypedAnswer({
+        input: 'น้ำ',
+        expected: 'น้ำ · water',
+        languageCode: 'TH',
+        acceptSegments: true,
+      }).isCorrect,
+    ).toBe(true);
+    expect(
+      checkTypedAnswer({
+        input: 'Water',
+        expected: 'น้ำ · water',
+        languageCode: 'TH',
+        acceptSegments: true,
+      }).isCorrect,
+    ).toBe(true);
+    expect(
+      checkTypedAnswer({
+        input: 'fire',
+        expected: 'น้ำ · water',
+        languageCode: 'TH',
+        acceptSegments: true,
+      }).isCorrect,
+    ).toBe(false);
+  });
 });

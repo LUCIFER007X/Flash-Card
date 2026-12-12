@@ -246,6 +246,7 @@ export function App() {
 
   const selectedLanguageIdRef = useRef<string>('jp');
   const selectedLevelIdRef = useRef<string>('jp-n5');
+  const snapshotReqIdRef = useRef(0);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -288,8 +289,12 @@ export function App() {
 
   const refreshData = useCallback(
     async (overrideLanguageId?: string) => {
+      const reqId = ++snapshotReqIdRef.current;
       const targetLangId = overrideLanguageId ?? selectedLanguageIdRef.current;
       const next = await loadAppSnapshot(targetLangId);
+      if (reqId !== snapshotReqIdRef.current) {
+        return;
+      }
       setSnapshot(next);
       setTheme(next.settings.theme);
 
@@ -332,6 +337,20 @@ export function App() {
         setLoadError(null);
         setLoading(false);
 
+        const reloadActiveSnapshot = () => {
+          const reqId = ++snapshotReqIdRef.current;
+          const langId = selectedLanguageIdRef.current;
+          void loadAppSnapshot(langId).then((updated) => {
+            if (
+              active &&
+              reqId === snapshotReqIdRef.current &&
+              updated.activeLanguageId === selectedLanguageIdRef.current
+            ) {
+              setSnapshot(updated);
+            }
+          });
+        };
+
         // Auto-sync complete open-source syllabus packs non-destructively in background
         void syncAllCatalogPacks({
           priorityLevelId: initialLevelId,
@@ -345,17 +364,13 @@ export function App() {
               syncedLevelId === selectedLevelIdRef.current ||
               syncedLevelId.startsWith(`${selectedLanguageIdRef.current}-`)
             ) {
-              void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
-                if (active) setSnapshot(updated);
-              });
+              reloadActiveSnapshot();
             }
           },
         }).then((finalProgress) => {
           if (!active) return;
           setSyncProgress(finalProgress);
-          void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
-            if (active) setSnapshot(updated);
-          });
+          reloadActiveSnapshot();
         });
 
         // Auto-sync grammar packs non-destructively in background
@@ -371,18 +386,14 @@ export function App() {
               syncedLevelId === selectedLevelIdRef.current ||
               syncedLevelId.startsWith(`${selectedLanguageIdRef.current}-`)
             ) {
-              void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
-                if (active) setSnapshot(updated);
-              });
+              reloadActiveSnapshot();
             }
           },
         }).then((finalProgress) => {
           if (!active) return;
           setGrammarSyncProgress(finalProgress);
           if (finalProgress.addedPoints > 0) {
-            void loadAppSnapshot(selectedLanguageIdRef.current).then((updated) => {
-              if (active) setSnapshot(updated);
-            });
+            reloadActiveSnapshot();
           }
         });
       } catch (err) {

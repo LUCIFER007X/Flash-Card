@@ -186,4 +186,22 @@ describe('storage/catalogSync', () => {
     expect(after.srs.reps).toBe(5);
     expect(after.srs.stability).toBe(12);
   });
+
+  it('ignores duplicate word entries within the same catalog pack without throwing', async () => {
+    await seedDatabaseIfEmpty(testDb);
+    const pack: CatalogLevelPack = {
+      levelId: 'jp-n5',
+      languageId: 'jp',
+      count: 2,
+      entries: [
+        ['花火', 'はなび', 'n.', 'fireworks', '', ''],
+        ['花火', 'はなび (hanabi)', 'n.', 'fireworks duplicate', '', ''],
+      ],
+    };
+
+    const result = await mergeCatalogPackIntoLevel(pack, 2, testDb);
+    expect(result.addedCards).toBe(1);
+    const matches = (await getCardsByLevel('jp-n5', testDb)).filter((c) => c.word === '花火');
+    expect(matches).toHaveLength(1);
+  });
 });

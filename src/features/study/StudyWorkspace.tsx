@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   IconAlertCircle,
   IconBookOpen,
@@ -218,6 +218,14 @@ function StudySessionInner({
   const [repeatNonce, setRepeatNonce] = useState(0);
 
   const motionTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (motionTimerRef.current !== null) {
+        window.clearTimeout(motionTimerRef.current);
+      }
+    };
+  }, []);
 
   const cardsById = useMemo(() => {
     const map = new Map<string, Card>();

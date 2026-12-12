@@ -82,6 +82,7 @@ export interface CheckTypedAnswerInput {
   input: string;
   expected: string;
   languageCode: string;
+  acceptSegments?: boolean;
 }
 
 export interface CheckTypedAnswerResult {
@@ -106,8 +107,20 @@ export function checkTypedAnswer(params: CheckTypedAnswerInput): CheckTypedAnswe
   const normalizedInput = isCaseInsensitive ? baseInput.toLowerCase() : baseInput;
   const normalizedExpected = isCaseInsensitive ? baseExpected.toLowerCase() : baseExpected;
 
+  const isExact =
+    normalizedExpected.length > 0 && normalizedInput === normalizedExpected;
+  // Bilingual meanings use " · " (e.g. "น้ำ · water"); accept any non-empty segment when enabled.
+  const isSegmentMatch =
+    !isExact &&
+    Boolean(params.acceptSegments) &&
+    normalizedInput.length > 0 &&
+    normalizedExpected.includes('·') &&
+    normalizedExpected
+      .split('·')
+      .some((segment) => segment.trim() === normalizedInput);
+
   return {
-    isCorrect: normalizedExpected.length > 0 && normalizedInput === normalizedExpected,
+    isCorrect: isExact || isSegmentMatch,
     normalizedInput,
     normalizedExpected,
   };

@@ -559,7 +559,7 @@ export function DayPackGrid({
           className="liquid-glass-card flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] px-4 py-2.5 text-xs"
         >
           <span className="tabular-nums text-[var(--ink-secondary)]">
-            แสดง Day {pageStart + 1}–{Math.min(pageStart + PACKS_PER_PAGE, filteredPacks.length)} จาก{' '}
+            แสดงชุดที่ {pageStart + 1}–{Math.min(pageStart + PACKS_PER_PAGE, filteredPacks.length)} จาก{' '}
             {filteredPacks.length} ชุด
           </span>
 

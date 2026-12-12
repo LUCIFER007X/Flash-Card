@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { AudioEqualizer } from '@/components/AudioEqualizer';
 import { Drawer } from '@/components/Drawer';
 import {
@@ -491,6 +491,14 @@ function GrammarWorkspaceInner({
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const motionTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (motionTimerRef.current !== null) {
+        window.clearTimeout(motionTimerRef.current);
+      }
+    };
+  }, []);
 
   const pointsById = useMemo(() => {
     const map = new Map<string, GrammarPoint>();

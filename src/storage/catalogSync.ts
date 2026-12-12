@@ -94,7 +94,7 @@ export async function mergeCatalogPackIntoLevel(
         }
         const existing = existingCardByKey.get(key);
         if (existing) {
-          if (!existing.reading.trim() && entry[1].trim()) {
+          if (existing.id && !existing.reading.trim() && entry[1].trim()) {
             toBackfillReading.push({
               ...existing,
               reading: entry[1],
