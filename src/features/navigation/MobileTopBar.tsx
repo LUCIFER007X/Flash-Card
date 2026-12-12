@@ -16,6 +16,7 @@ export interface MobileTopBarProps {
   onSelectLevel: (levelId: string) => void;
   onOpenMenu: () => void;
   onOpenSettings: () => void;
+  needsBackupReminder?: boolean;
   theme: ThemeName;
   onToggleTheme: () => void;
 }
@@ -29,13 +30,14 @@ export function MobileTopBar({
   onSelectLevel,
   onOpenMenu,
   onOpenSettings,
+  needsBackupReminder = false,
   theme,
   onToggleTheme,
 }: MobileTopBarProps) {
   const isDark = theme === 'mono-dark';
 
   return (
-    <header className="apple-glass sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-sidebar)] pt-[env(safe-area-inset-top)] md:hidden">
+    <header className="liquid-glass !border-x-0 !border-t-0 sticky top-0 z-30 pt-[env(safe-area-inset-top)] md:hidden">
       <div className="flex h-13 items-center justify-between gap-2 px-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <button
@@ -87,17 +89,32 @@ export function MobileTopBar({
           <button
             type="button"
             onClick={onOpenSettings}
-            aria-label="เปิดการตั้งค่า"
-            className="tactile-press inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+            aria-label={
+              needsBackupReminder
+                ? 'เปิดการตั้งค่า (แนะนำให้สำรองข้อมูล)'
+                : 'เปิดการตั้งค่า'
+            }
+            title={
+              needsBackupReminder
+                ? 'เปิดการตั้งค่า · แนะนำให้สำรองข้อมูลล่าสุด'
+                : 'เปิดการตั้งค่า'
+            }
+            className="tactile-press relative inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >
             <IconSettings size={17} />
+            {needsBackupReminder ? (
+              <span
+                aria-hidden="true"
+                className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[var(--action-orange)] ring-2 ring-[var(--bg-surface)]"
+              />
+            ) : null}
           </button>
         </div>
       </div>
 
       <nav
         aria-label="เลือกระดับภาษา"
-        className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] px-3 py-2"
+        className="border-t border-[var(--border-hairline)] px-3 py-2"
       >
         <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto overflow-y-hidden whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {levelSummaries.map((summary) => {

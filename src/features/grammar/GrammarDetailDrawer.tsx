@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
@@ -21,16 +22,6 @@ export interface GrammarDetailDrawerProps {
   onChangeStatus: (grammarId: string, nextStatus: GrammarStatus) => Promise<void> | void;
   onPracticePoint: (point: GrammarPoint) => void;
   onDeletePoint?: (grammarId: string) => Promise<void> | void;
-}
-
-function AudioEqualizer() {
-  return (
-    <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-    </span>
-  );
 }
 
 interface GrammarDetailContentProps {
@@ -188,7 +179,7 @@ function GrammarDetailContent({
           <span className="block text-xs font-medium text-[var(--ink-hint)]">
             โครงสร้างการเชื่อม (Formula)
           </span>
-          <div className="overflow-x-auto rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-3 py-2.5 font-mono text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
+          <div className="liquid-glass-card overflow-x-auto rounded-[var(--radius-sm)] px-3 py-2.5 font-mono text-xs leading-relaxed text-[var(--ink-primary)] sm:text-sm">
             {point.formula}
           </div>
         </div>

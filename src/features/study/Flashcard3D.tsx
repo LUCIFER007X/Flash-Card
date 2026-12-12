@@ -1,8 +1,12 @@
-import { useLayoutEffect, useRef, type MouseEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
 import {
+  IconCheck,
   IconEye,
   IconEyeOff,
+  IconNote,
   IconRotateCw,
+  IconStar,
   IconVolume,
   IconVolumeSlow,
 } from '@/components/Icons';
@@ -20,19 +24,8 @@ export interface Flashcard3DProps {
   onFlip: () => void;
   onToggleReading: () => void;
   onSpeak: (text: string, rate: 1 | 0.7) => void;
-}
-
-function AudioEqualizer() {
-  return (
-    <span
-      className="inline-flex h-3.5 items-end gap-[2px]"
-      aria-hidden="true"
-    >
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-    </span>
-  );
+  onToggleBookmark?: () => void;
+  onSaveNote?: (note: string) => Promise<void> | void;
 }
 
 export function Flashcard3D({
@@ -47,7 +40,15 @@ export function Flashcard3D({
   onFlip,
   onToggleReading,
   onSpeak,
+  onToggleBookmark,
+  onSaveNote,
 }: Flashcard3DProps) {
+  const [noteEditor, setNoteEditor] = useState<{
+    cardId: string;
+    draft: string;
+  } | null>(null);
+  const [isSavingNote, setIsSavingNote] = useState(false);
+
   const card3dRef = useRef<HTMLDivElement>(null);
   const prevStateRef = useRef<{ cardId: string; isFlipped: boolean }>({
     cardId: card.id,
@@ -104,6 +105,50 @@ export function Flashcard3D({
   const hasExample = card.example.trim().length > 0;
   const hasExampleTrans = card.exampleTrans.trim().length > 0;
   const hasPos = card.pos.trim().length > 0;
+  const hasNote = Boolean(card.note && card.note.trim().length > 0);
+  const isEditingNote = noteEditor?.cardId === card.id;
+  const noteDraft = isEditingNote ? noteEditor.draft : (card.note ?? '');
+
+  const handleOpenNoteEditor = () => {
+    setNoteEditor({ cardId: card.id, draft: card.note ?? '' });
+  };
+
+  const handleSaveNoteSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!onSaveNote || isSavingNote) {
+      return;
+    }
+    setIsSavingNote(true);
+    try {
+      await onSaveNote(noteDraft);
+      setNoteEditor(null);
+    } finally {
+      setIsSavingNote(false);
+    }
+  };
+
+  const renderBookmarkButton = (tabIndex: number) =>
+    onToggleBookmark ? (
+      <button
+        type="button"
+        tabIndex={tabIndex}
+        onClick={stopAndRun(onToggleBookmark)}
+        aria-pressed={Boolean(card.bookmarked)}
+        aria-label={card.bookmarked ? 'ยกเลิกปักหมุดคำนี้' : 'ปักหมุดคำนี้'}
+        title={
+          card.bookmarked
+            ? 'ปักหมุดแล้ว — คลิกเพื่อยกเลิก'
+            : 'ปักหมุดคำศัพท์นี้'
+        }
+        className={`tactile-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border transition-colors ${
+          card.bookmarked
+            ? 'border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] text-[var(--status-hard-fg)]'
+            : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-hint)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+        }`}
+      >
+        <IconStar size={15} filled={Boolean(card.bookmarked)} />
+      </button>
+    ) : null;
 
   const isNormalSpeaking = isSpeaking && activeRate === 1;
   const isSlowSpeaking = isSpeaking && activeRate === 0.7;
@@ -187,7 +232,7 @@ export function Flashcard3D({
         <div
           aria-hidden={isFlipped}
           onClick={handleSurfaceClick}
-          className="card-face-front surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-front)] p-5 sm:min-h-[360px] sm:p-7"
+          className="card-face-front liquid-glass-card surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] p-5 sm:min-h-[360px] sm:p-7"
         >
           {/* Top metadata row */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -202,11 +247,14 @@ export function Flashcard3D({
               )}
             </div>
 
-            <span className="text-xs font-medium text-[var(--ink-hint)]">
-              {studyDirection === 'word-first'
-                ? 'คำศัพท์ → ความหมาย'
-                : 'ความหมาย → คำศัพท์'}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-medium text-[var(--ink-hint)]">
+                {studyDirection === 'word-first'
+                  ? 'คำศัพท์ → ความหมาย'
+                  : 'ความหมาย → คำศัพท์'}
+              </span>
+              {renderBookmarkButton(frontTabIndex)}
+            </div>
           </div>
 
           {/* Main center content */}
@@ -260,7 +308,7 @@ export function Flashcard3D({
         <div
           aria-hidden={!isFlipped}
           onClick={handleSurfaceClick}
-          className="card-face-back surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-back)] p-5 sm:min-h-[360px] sm:p-7"
+          className="card-face-back liquid-glass-card surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] p-5 sm:min-h-[360px] sm:p-7"
         >
           {/* Top metadata row */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -275,39 +323,42 @@ export function Flashcard3D({
               )}
             </div>
 
-            {studyDirection === 'meaning-first' ? (
-              renderReadingToggle(backTabIndex)
-            ) : (
-              <div
-                className="flex items-center gap-2"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <span className="text-sm font-semibold text-[var(--ink-primary)]">
-                  {card.word}
-                </span>
-                {hasReading && showReading && (
-                  <span className="text-xs text-[var(--ink-secondary)]">
-                    {card.reading}
+            <div className="flex items-center gap-2">
+              {studyDirection === 'meaning-first' ? (
+                renderReadingToggle(backTabIndex)
+              ) : (
+                <div
+                  className="flex items-center gap-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <span className="text-sm font-semibold text-[var(--ink-primary)]">
+                    {card.word}
                   </span>
-                )}
-                {audioSupported && (
-                  <button
-                    type="button"
-                    tabIndex={backTabIndex}
-                    onClick={stopAndRun(() => onSpeak(card.word, 1))}
-                    aria-label="ฟังเสียงคำศัพท์อีกครั้ง"
-                    title="ฟังเสียงคำศัพท์ (คีย์ลัด R)"
-                    className={`tactile-press inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border ${
-                      isSpeaking
-                        ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
-                        : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
-                    }`}
-                  >
-                    {isSpeaking ? <AudioEqualizer /> : <IconVolume size={15} />}
-                  </button>
-                )}
-              </div>
-            )}
+                  {hasReading && showReading && (
+                    <span className="text-xs text-[var(--ink-secondary)]">
+                      {card.reading}
+                    </span>
+                  )}
+                  {audioSupported && (
+                    <button
+                      type="button"
+                      tabIndex={backTabIndex}
+                      onClick={stopAndRun(() => onSpeak(card.word, 1))}
+                      aria-label="ฟังเสียงคำศัพท์อีกครั้ง"
+                      title="ฟังเสียงคำศัพท์ (คีย์ลัด R)"
+                      className={`tactile-press inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-sm)] border ${
+                        isSpeaking
+                          ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                      }`}
+                    >
+                      {isSpeaking ? <AudioEqualizer /> : <IconVolume size={15} />}
+                    </button>
+                  )}
+                </div>
+              )}
+              {renderBookmarkButton(backTabIndex)}
+            </div>
           </div>
 
           {/* Center answer & example content */}
@@ -367,6 +418,91 @@ export function Flashcard3D({
                   <p className="measure-prose mt-1 mb-0 break-words text-sm leading-relaxed text-[var(--ink-secondary)]">
                     {card.exampleTrans}
                   </p>
+                )}
+              </div>
+            )}
+
+            {(onSaveNote || hasNote) && (
+              <div
+                className="border-t border-[var(--border-hairline)] pt-3.5"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {isEditingNote ? (
+                  <form
+                    onSubmit={(e) => void handleSaveNoteSubmit(e)}
+                    className="space-y-2"
+                  >
+                    <label
+                      htmlFor={`flip-note-${card.id}`}
+                      className="flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)]"
+                    >
+                      <IconNote size={14} />
+                      <span>โน้ตช่วยจำส่วนตัว</span>
+                    </label>
+                    <textarea
+                      id={`flip-note-${card.id}`}
+                      tabIndex={backTabIndex}
+                      rows={2}
+                      value={noteDraft}
+                      onChange={(e) =>
+                        setNoteEditor({ cardId: card.id, draft: e.target.value })
+                      }
+                      placeholder="เขียนคำช่วยจำ จุดสังเกต หรือบริบทเพิ่มเติม..."
+                      autoFocus
+                      className="w-full resize-none rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)] focus:border-[var(--accent-primary)] focus:outline-none"
+                    />
+                    <div className="flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        tabIndex={backTabIndex}
+                        onClick={() => setNoteEditor(null)}
+                        className="tactile-press inline-flex min-h-[30px] cursor-pointer items-center rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                      >
+                        ยกเลิก
+                      </button>
+                      <button
+                        type="submit"
+                        tabIndex={backTabIndex}
+                        disabled={isSavingNote}
+                        className="tactile-press inline-flex min-h-[30px] cursor-pointer items-center gap-1 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-3 py-1 text-xs font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] disabled:opacity-50"
+                      >
+                        <IconCheck size={13} />
+                        <span>{isSavingNote ? 'กำลังบันทึก...' : 'บันทึกโน้ต'}</span>
+                      </button>
+                    </div>
+                  </form>
+                ) : hasNote ? (
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0 space-y-1">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-hint)]">
+                        <IconNote size={13} />
+                        <span>โน้ตช่วยจำ</span>
+                      </span>
+                      <p className="m-0 whitespace-pre-wrap break-words text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        {card.note}
+                      </p>
+                    </div>
+                    {onSaveNote && (
+                      <button
+                        type="button"
+                        tabIndex={backTabIndex}
+                        onClick={handleOpenNoteEditor}
+                        className="tactile-press shrink-0 cursor-pointer rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+                      >
+                        แก้ไข
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    tabIndex={backTabIndex}
+                    onClick={handleOpenNoteEditor}
+                    className="tactile-press inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[var(--ink-hint)] hover:text-[var(--ink-primary)]"
+                  >
+                    <IconNote size={14} />
+                    <span>เพิ่มโน้ตช่วยจำ</span>
+                  </button>
                 )}
               </div>
             )}

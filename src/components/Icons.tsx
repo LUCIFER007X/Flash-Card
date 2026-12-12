@@ -359,3 +359,48 @@ export function IconAlphabet(props: IconProps) {
     </SvgIcon>
   );
 }
+
+export interface IconStarProps extends IconProps {
+  filled?: boolean;
+}
+
+export function IconStar({ filled = false, ...props }: IconStarProps) {
+  return (
+    <SvgIcon {...props}>
+      <polygon
+        points="12 2.75 14.9 8.62 21.38 9.56 16.69 14.13 17.8 20.58 12 17.54 6.2 20.58 7.31 14.13 2.62 9.56 9.1 8.62 12 2.75"
+        fill={filled ? 'currentColor' : 'none'}
+      />
+    </SvgIcon>
+  );
+}
+
+export function IconNote(props: IconProps) {
+  return (
+    <SvgIcon {...props}>
+      <path d="M15.5 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L15.5 3Z" />
+      <polyline points="15 3 15 8 20 8" />
+      <line x1="8" y1="12.5" x2="16" y2="12.5" />
+      <line x1="8" y1="16" x2="13" y2="16" />
+    </SvgIcon>
+  );
+}
+
+export function IconHeadphones(props: IconProps) {
+  return (
+    <SvgIcon {...props}>
+      <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
+      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3v5Z" />
+      <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3v5Z" />
+    </SvgIcon>
+  );
+}
+
+export function IconPen(props: IconProps) {
+  return (
+    <SvgIcon {...props}>
+      <path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z" />
+      <path d="m15 5 4 4" />
+    </SvgIcon>
+  );
+}

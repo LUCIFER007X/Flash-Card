@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
@@ -53,6 +54,86 @@ const MIN_NEW_PER_DAY = 1;
 const MAX_NEW_PER_DAY = 50;
 const MIN_REVIEWS_PER_DAY = 5;
 const MAX_REVIEWS_PER_DAY = 200;
+interface ThemeOptionMeta {
+  id: ThemeName;
+  label: string;
+  description: string;
+  previewBg: string;
+  sidebarBg: string;
+  cardBg: string;
+  borderColor: string;
+  inkPrimary: string;
+  inkMuted: string;
+  accent: string;
+  bars: readonly [string, string, string, string];
+  isDark?: boolean;
+}
+
+const THEME_OPTIONS: readonly ThemeOptionMeta[] = [
+  {
+    id: 'kanso-light',
+    label: 'โหมดสว่าง',
+    description: 'โปร่งใส สะอาดตาในที่สว่าง',
+    previewBg:
+      'radial-gradient(85% 75% at 15% 10%, #DCEBFA 0%, transparent 65%), radial-gradient(80% 70% at 88% 88%, #EDE7DC 0%, transparent 68%), #F5F7FB',
+    sidebarBg: 'rgba(255, 255, 255, 0.72)',
+    cardBg: 'rgba(255, 255, 255, 0.88)',
+    borderColor: 'rgba(28, 28, 30, 0.12)',
+    inkPrimary: '#1C1C1E',
+    inkMuted: '#5C616B',
+    accent: '#007AFF',
+    bars: ['#FCA5A5', '#FCD34D', '#007AFF', '#93C5FD'],
+  },
+  {
+    id: 'mono-dark',
+    label: 'โหมดมืด',
+    description: 'ลดแสงจ้า โฟกัสสูงยามค่ำคืน',
+    previewBg:
+      'radial-gradient(85% 75% at 15% 10%, #0F1D36 0%, transparent 65%), radial-gradient(80% 70% at 88% 88%, #122B3B 0%, transparent 68%), #05070D',
+    sidebarBg: 'rgba(18, 22, 32, 0.76)',
+    cardBg: 'rgba(22, 25, 33, 0.84)',
+    borderColor: 'rgba(255, 255, 255, 0.14)',
+    inkPrimary: '#F5F5F7',
+    inkMuted: '#8F97A8',
+    accent: '#0A84FF',
+    bars: [
+      'rgba(255, 105, 97, 0.65)',
+      'rgba(255, 214, 10, 0.65)',
+      '#0A84FF',
+      'rgba(100, 181, 255, 0.65)',
+    ],
+    isDark: true,
+  },
+  {
+    id: 'apple-warm',
+    label: 'โทนอุ่น',
+    description: 'งาช้างละมุน ถนอมสายตาเวลาอ่านนาน',
+    previewBg:
+      'radial-gradient(85% 75% at 15% 10%, #F2D6C5 0%, transparent 65%), radial-gradient(80% 70% at 88% 88%, #E8DFCE 0%, transparent 68%), #FAF4EB',
+    sidebarBg: 'rgba(255, 250, 243, 0.74)',
+    cardBg: 'rgba(255, 252, 247, 0.90)',
+    borderColor: 'rgba(58, 42, 30, 0.13)',
+    inkPrimary: '#1F1A17',
+    inkMuted: '#695D53',
+    accent: '#C24B22',
+    bars: ['#FCA5A5', '#FBBF24', '#C24B22', '#93C5FD'],
+  },
+  {
+    id: 'apple-emerald',
+    label: 'โทนเขียวสงบ',
+    description: 'เขียวหม่นผ่อนคลาย ช่วยจดจ่อ',
+    previewBg:
+      'radial-gradient(85% 75% at 15% 10%, #D3E8DF 0%, transparent 65%), radial-gradient(80% 70% at 88% 88%, #E6ECE8 0%, transparent 68%), #F1F7F4',
+    sidebarBg: 'rgba(248, 252, 250, 0.74)',
+    cardBg: 'rgba(255, 255, 255, 0.88)',
+    borderColor: 'rgba(15, 38, 34, 0.13)',
+    inkPrimary: '#0F2622',
+    inkMuted: '#4D6963',
+    accent: '#0F766E',
+    bars: ['#FCA5A5', '#FCD34D', '#0F766E', '#7DD3FC'],
+  },
+];
+
 const BACKUP_WARNING_DAYS = 7;
 
 const SAMPLE_PHRASES_BY_PREFIX: Record<string, string> = {
@@ -318,6 +399,12 @@ export function SettingsDrawer({
     void onUpdateSettings({ autoPlayAudio: !settings.autoPlayAudio });
   }
 
+  const shaderEnabled = settings.shaderEnabled ?? true;
+
+  function handleToggleShader() {
+    void onUpdateSettings({ shaderEnabled: !shaderEnabled });
+  }
+
   function handleTestVoice(language: Language) {
     if (!ttsSupported) return;
     if (activeTestingLanguageId === language.id) {
@@ -507,248 +594,158 @@ export function SettingsDrawer({
                   เลือกธีมหน้าจอ
                 </h3>
                 <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                  ออกแบบคู่สีพิเศษลดอาการล้าตาทั้งกลางวันและกลางคืน (Contrast ≥ 4.5:1)
+                  เลือกโทนสีที่สบายตาและเหมาะกับบรรยากาศการเรียนรู้ของคุณ
                 </p>
               </div>
 
               <div
                 role="radiogroup"
                 aria-labelledby={`${idPrefix}-appearance-heading`}
-                className="grid grid-cols-1 gap-3.5 sm:grid-cols-2"
+                className="grid grid-cols-1 gap-3 sm:grid-cols-2"
               >
-                {/* Light Theme Preview */}
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={settings.theme === 'kanso-light'}
-                  onClick={() => handleThemeChange('kanso-light')}
-                  className={`tactile-press group flex cursor-pointer flex-col gap-3 rounded-[var(--radius-md)] border p-3.5 text-left ${
-                    settings.theme === 'kanso-light'
-                      ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)] shadow-[var(--surface-shadow)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
-                  }`}
-                >
-                  {/* Mini Light UI Mockup */}
-                  <div
-                    aria-hidden="true"
-                    className="grid h-24 w-full grid-cols-[44px_1fr] overflow-hidden rounded-[var(--radius-sm)] border"
-                    style={{
-                      backgroundColor: '#F7F4EE',
-                      borderColor: '#DDD5C7',
-                    }}
-                  >
-                    <div
-                      className="flex flex-col gap-1.5 border-r p-2"
-                      style={{
-                        backgroundColor: '#FAF7F2',
-                        borderColor: '#DDD5C7',
-                      }}
-                    >
-                      <span
-                        className="h-2 w-5 rounded-full"
-                        style={{ backgroundColor: '#1D1916' }}
-                      />
-                      <span
-                        className="mt-1 h-1.5 w-6 rounded-full"
-                        style={{ backgroundColor: '#B8421B' }}
-                      />
-                      <span
-                        className="h-1.5 w-5 rounded-full"
-                        style={{ backgroundColor: '#C3B8A5' }}
-                      />
-                      <span
-                        className="h-1.5 w-4 rounded-full"
-                        style={{ backgroundColor: '#DDD5C7' }}
-                      />
-                    </div>
-                    <div className="flex flex-col justify-between p-2.5">
-                      <div
-                        className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-[6px] border p-2"
-                        style={{
-                          backgroundColor: '#FFFFFF',
-                          borderColor: '#DDD5C7',
-                        }}
-                      >
-                        <span
-                          className="h-2.5 w-12 rounded-full"
-                          style={{ backgroundColor: '#1D1916' }}
-                        />
-                        <span
-                          className="h-1.5 w-8 rounded-full"
-                          style={{ backgroundColor: '#6E655A' }}
-                        />
-                      </div>
-                      <div className="mt-2 grid grid-cols-4 gap-1">
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: '#FECACA' }}
-                        />
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: '#FDE68A' }}
-                        />
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: '#B8421B' }}
-                        />
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: '#BFDBFE' }}
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
-                        <IconSun size={14} className="text-[var(--ink-secondary)]" />
-                        <span>โหมดสว่าง</span>
-                      </div>
-                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                        สะอาดตา สบายสายตาในที่สว่าง
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                        settings.theme === 'kanso-light'
-                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
-                          : 'border-[var(--border-strong)] bg-transparent'
+                {THEME_OPTIONS.map((option) => {
+                  const selected = settings.theme === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => handleThemeChange(option.id)}
+                      className={`tactile-press group flex cursor-pointer flex-col gap-3 rounded-[var(--radius-md)] border p-3 text-left transition-colors ${
+                        selected
+                          ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)] shadow-[var(--surface-shadow)]'
+                          : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
                       }`}
                     >
-                      {settings.theme === 'kanso-light' && <IconCheck size={12} />}
-                    </span>
-                  </div>
-                </button>
-
-                {/* Dark Theme Preview */}
-                <button
-                  type="button"
-                  role="radio"
-                  aria-checked={settings.theme === 'mono-dark'}
-                  onClick={() => handleThemeChange('mono-dark')}
-                  className={`tactile-press group flex cursor-pointer flex-col gap-3 rounded-[var(--radius-md)] border p-3.5 text-left ${
-                    settings.theme === 'mono-dark'
-                      ? 'border-[var(--accent-primary)] bg-[var(--bg-surface)] shadow-[var(--surface-shadow)]'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)]'
-                  }`}
-                >
-                  {/* Mini Dark UI Mockup */}
-                  <div
-                    aria-hidden="true"
-                    className="grid h-24 w-full grid-cols-[44px_1fr] overflow-hidden rounded-[var(--radius-sm)] border"
-                    style={{
-                      backgroundColor: '#11100E',
-                      borderColor: '#2E2A24',
-                    }}
-                  >
-                    <div
-                      className="flex flex-col gap-1.5 border-r p-2"
-                      style={{
-                        backgroundColor: '#161411',
-                        borderColor: '#2E2A24',
-                      }}
-                    >
-                      <span
-                        className="h-2 w-5 rounded-full"
-                        style={{ backgroundColor: '#F4EFE6' }}
-                      />
-                      <span
-                        className="mt-1 h-1.5 w-6 rounded-full"
-                        style={{ backgroundColor: '#E87143' }}
-                      />
-                      <span
-                        className="h-1.5 w-5 rounded-full"
-                        style={{ backgroundColor: '#423C34' }}
-                      />
-                      <span
-                        className="h-1.5 w-4 rounded-full"
-                        style={{ backgroundColor: '#2E2A24' }}
-                      />
-                    </div>
-                    <div className="flex flex-col justify-between p-2.5">
+                      {/* Mini Theme Preview */}
                       <div
-                        className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-[6px] border p-2"
+                        aria-hidden="true"
+                        className="grid h-20 w-full grid-cols-[40px_1fr] overflow-hidden rounded-[var(--radius-sm)] border"
                         style={{
-                          backgroundColor: '#1A1815',
-                          borderColor: '#2E2A24',
+                          background: option.previewBg,
+                          borderColor: option.borderColor,
                         }}
                       >
-                        <span
-                          className="h-2.5 w-12 rounded-full"
-                          style={{ backgroundColor: '#F4EFE6' }}
-                        />
-                        <span
-                          className="h-1.5 w-8 rounded-full"
-                          style={{ backgroundColor: '#91877A' }}
-                        />
+                        <div
+                          className="flex flex-col gap-1.5 border-r p-2"
+                          style={{
+                            backgroundColor: option.sidebarBg,
+                            borderColor: option.borderColor,
+                          }}
+                        >
+                          <span
+                            className="h-2 w-4 rounded-full"
+                            style={{ backgroundColor: option.inkPrimary }}
+                          />
+                          <span
+                            className="mt-0.5 h-1.5 w-5 rounded-full"
+                            style={{ backgroundColor: option.accent }}
+                          />
+                          <span
+                            className="h-1.5 w-4 rounded-full opacity-45"
+                            style={{ backgroundColor: option.inkMuted }}
+                          />
+                          <span
+                            className="h-1.5 w-3.5 rounded-full opacity-30"
+                            style={{ backgroundColor: option.inkMuted }}
+                          />
+                        </div>
+                        <div className="flex flex-col justify-between p-2">
+                          <div
+                            className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-[7px] border p-1.5"
+                            style={{
+                              backgroundColor: option.cardBg,
+                              borderColor: option.borderColor,
+                            }}
+                          >
+                            <span
+                              className="h-2 w-11 rounded-full"
+                              style={{ backgroundColor: option.inkPrimary }}
+                            />
+                            <span
+                              className="h-1.5 w-7 rounded-full"
+                              style={{ backgroundColor: option.inkMuted }}
+                            />
+                          </div>
+                          <div className="mt-1.5 grid grid-cols-4 gap-1">
+                            {option.bars.map((barColor, idx) => (
+                              <span
+                                key={idx}
+                                className="h-1.5 rounded-full"
+                                style={{ backgroundColor: barColor }}
+                              />
+                            ))}
+                          </div>
+                        </div>
                       </div>
-                      <div className="mt-2 grid grid-cols-4 gap-1">
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: 'rgba(248,113,113,0.55)' }}
-                        />
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: 'rgba(251,191,36,0.55)' }}
-                        />
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: '#E87143' }}
-                        />
-                        <span
-                          className="h-2 rounded-full"
-                          style={{ backgroundColor: 'rgba(96,165,250,0.55)' }}
-                        />
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
-                        <IconMoon size={14} className="text-[var(--ink-secondary)]" />
-                        <span>โหมดมืด</span>
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
+                            {option.isDark ? (
+                              <IconMoon size={14} className="shrink-0 text-[var(--ink-secondary)]" />
+                            ) : (
+                              <IconSun size={14} className="shrink-0 text-[var(--ink-secondary)]" />
+                            )}
+                            <span className="truncate">{option.label}</span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                            {option.description}
+                          </p>
+                        </div>
+                        <span
+                          aria-hidden="true"
+                          className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
+                            selected
+                              ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
+                              : 'border-[var(--border-strong)] bg-transparent'
+                          }`}
+                        >
+                          {selected && <IconCheck size={12} />}
+                        </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
-                        ลดแสงจ้า โฟกัสสูงในที่แสงน้อย
-                      </p>
-                    </div>
-                    <span
-                      aria-hidden="true"
-                      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                        settings.theme === 'mono-dark'
-                          ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-white'
-                          : 'border-[var(--border-strong)] bg-transparent'
-                      }`}
-                    >
-                      {settings.theme === 'mono-dark' && <IconCheck size={12} />}
-                    </span>
-                  </div>
-                </button>
+                    </button>
+                  );
+                })}
               </div>
             </section>
 
-            {/* Typography & Accessibility Specs Card */}
-            <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4">
-              <div className="text-xs font-semibold text-[var(--ink-primary)]">
-                มาตรฐานการอ่านและการเคลื่อนไหว
+            {/* Ambient WebGL2 Shader Toggle */}
+            <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+              <div className="flex items-center justify-between gap-4 p-4">
+                <div className="min-w-0">
+                  <span
+                    id={`${idPrefix}-shader-label`}
+                    className="block text-sm font-medium text-[var(--ink-primary)]"
+                  >
+                    พื้นหลัง Shader เคลื่อนไหว
+                  </span>
+                  <p className="mt-0.5 text-xs text-[var(--ink-secondary)]">
+                    แสดงเฉดสีเคลื่อนไหวนุ่มนวลด้านหลังหน้าจอ (ปิดเพื่อใช้พื้นหลังนิ่งและประหยัดพลังงาน)
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={shaderEnabled}
+                  aria-labelledby={`${idPrefix}-shader-label`}
+                  onClick={handleToggleShader}
+                  className={`relative inline-flex h-[26px] w-[44px] shrink-0 cursor-pointer items-center rounded-full p-[2px] transition-colors duration-200 ${
+                    shaderEnabled
+                      ? 'bg-[var(--ios-switch-on)]'
+                      : 'bg-[var(--bg-seg)]'
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`inline-block h-[22px] w-[22px] rounded-full bg-white shadow-sm transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      shaderEnabled ? 'translate-x-[18px]' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
               </div>
-              <dl className="mt-2.5 grid grid-cols-2 gap-3 text-xs">
-                <div>
-                  <dt className="text-[var(--ink-hint)]">ความคมชัด (WCAG AA)</dt>
-                  <dd className="mt-0.5 font-medium text-[var(--ink-primary)] tabular-nums">
-                    Contrast ≥ 4.5:1 ทั้ง 2 ธีม
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--ink-hint)]">Anti-Blur 3D Motion</dt>
-                  <dd className="mt-0.5 font-medium text-[var(--ink-primary)]">
-                    รองรับ Reduced Motion อัตโนมัติ
-                  </dd>
-                </div>
-              </dl>
             </div>
           </div>
         )}
@@ -1025,14 +1022,7 @@ export function SettingsDrawer({
                           }`}
                         >
                           {isTestingThis ? (
-                            <span
-                              className="inline-flex h-3 items-end gap-[2px]"
-                              aria-hidden="true"
-                            >
-                              <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
-                              <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
-                              <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
-                            </span>
+                            <AudioEqualizer size="sm" />
                           ) : (
                             <IconVolume size={14} />
                           )}

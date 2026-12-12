@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
 import {
   IconAlphabet,
   IconBookOpen,
   IconCheck,
+  IconPen,
   IconRefresh,
   IconTarget,
   IconVolume,
@@ -13,6 +15,7 @@ import { useAudioTts } from '@/hooks/useAudioTts';
 import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 import { getAlphabetSystemForLanguage } from './data';
 import type { AlphabetEntry, AlphabetEntryKind } from './types';
+import { WritingPad } from './WritingPad';
 
 export interface AlphabetWorkspaceProps {
   language: Language;
@@ -77,16 +80,6 @@ const KIND_BADGE: Record<
   },
 };
 
-function AudioEqualizer() {
-  return (
-    <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-    </span>
-  );
-}
-
 interface QuizQuestion {
   target: AlphabetEntry;
   choices: AlphabetEntry[];
@@ -129,6 +122,7 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
   const [selectedSectionId, setSelectedSectionId] = useState<string>(SECTION_ALL_ID);
   const [selectedEntryId, setSelectedEntryId] = useState<string>('');
   const [speakingTarget, setSpeakingTarget] = useState<string | null>(null);
+  const [writingOpen, setWritingOpen] = useState(false);
 
   // Quiz state
   const [quizSeed, setQuizSeed] = useState(1);
@@ -467,100 +461,136 @@ export function AlphabetWorkspace({ language }: AlphabetWorkspaceProps) {
       {/* CHART MODE */}
       {mode === 'chart' ? (
         <div key={`chart-${selectedSectionId}`} className="view-enter flex flex-col gap-4">
-          {/* Active Character Spotlight Detail Card */}
+          {/* Active Character Spotlight Detail Card + WritingPad Accordion */}
           {activeEntry && (
-            <div className="surface-card flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-              <div className="flex items-start gap-4">
-                <div className="flex h-16 min-w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-center">
-                  <span className="text-2xl font-bold leading-none text-[var(--accent-primary)] sm:text-3xl">
-                    {activeEntry.symbol}
-                  </span>
-                  {activeEntry.secondarySymbol && (
-                    <span className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
-                      {activeEntry.secondarySymbol}
+            <div className="flex flex-col">
+              <div className="surface-card flex flex-col gap-4 rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+                <div className="flex items-start gap-4">
+                  <div className="flex h-16 min-w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-[var(--radius-md)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 text-center">
+                    <span className="text-2xl font-bold leading-none text-[var(--accent-primary)] sm:text-3xl">
+                      {activeEntry.symbol}
                     </span>
-                  )}
-                </div>
-
-                <div className="min-w-0 space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-base font-bold text-[var(--ink-primary)]">
-                      {activeEntry.romanization}
-                    </span>
-                    <span
-                      className="rounded-full border px-2 py-0.5 text-xs font-medium"
-                      style={KIND_BADGE[activeEntry.kind].style}
-                    >
-                      {KIND_BADGE[activeEntry.kind].label}
-                    </span>
-                  </div>
-                  <p className="m-0 text-sm font-medium text-[var(--ink-secondary)]">
-                    เสียงเทียบไทย: <span className="text-[var(--ink-primary)]">{activeEntry.thaiHint}</span>
-                  </p>
-                  {activeEntry.note && (
-                    <p className="measure-prose m-0 text-xs text-[var(--ink-hint)]">
-                      {activeEntry.note}
-                    </p>
-                  )}
-                  {activeEntry.example && (
-                    <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-                      <span className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 py-0.5 font-semibold text-[var(--ink-primary)]">
-                        {activeEntry.example.word}
+                    {activeEntry.secondarySymbol && (
+                      <span className="mt-1 text-xs font-medium text-[var(--ink-secondary)]">
+                        {activeEntry.secondarySymbol}
                       </span>
-                      <span className="text-[var(--ink-secondary)]">
-                        {activeEntry.example.reading} — {activeEntry.example.meaning}
+                    )}
+                  </div>
+
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-base font-bold text-[var(--ink-primary)]">
+                        {activeEntry.romanization}
+                      </span>
+                      <span
+                        className="rounded-full border px-2 py-0.5 text-xs font-medium"
+                        style={KIND_BADGE[activeEntry.kind].style}
+                      >
+                        {KIND_BADGE[activeEntry.kind].label}
                       </span>
                     </div>
+                    <p className="m-0 text-sm font-medium text-[var(--ink-secondary)]">
+                      เสียงเทียบไทย: <span className="text-[var(--ink-primary)]">{activeEntry.thaiHint}</span>
+                    </p>
+                    {activeEntry.note && (
+                      <p className="measure-prose m-0 text-xs text-[var(--ink-hint)]">
+                        {activeEntry.note}
+                      </p>
+                    )}
+                    {activeEntry.example && (
+                      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                        <span className="rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 py-0.5 font-semibold text-[var(--ink-primary)]">
+                          {activeEntry.example.word}
+                        </span>
+                        <span className="text-[var(--ink-secondary)]">
+                          {activeEntry.example.reading} — {activeEntry.example.meaning}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Audio & Writing Pad Controls */}
+                <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  {audioSupported && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleSpeakText(
+                            `detail-${activeEntry.id}`,
+                            activeEntry.ttsText,
+                            1,
+                          )
+                        }
+                        className={`tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
+                          isSpeaking &&
+                          speakingTarget === `detail-${activeEntry.id}` &&
+                          activeRate === 1
+                            ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
+                            : 'border-transparent bg-[var(--accent-soft)] text-[var(--accent-primary)] hover:opacity-90'
+                        }`}
+                      >
+                        {isSpeaking &&
+                        speakingTarget === `detail-${activeEntry.id}` &&
+                        activeRate === 1 ? (
+                          <AudioEqualizer />
+                        ) : (
+                          <IconVolume size={15} />
+                        )}
+                        <span>ฟังเสียง 1.0x</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleSpeakText(
+                            `detail-slow-${activeEntry.id}`,
+                            activeEntry.example?.word.split('/')[0]?.trim() || activeEntry.ttsText,
+                            0.7,
+                          )
+                        }
+                        className="tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-transparent bg-[var(--bg-seg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
+                      >
+                        <IconVolumeSlow size={15} />
+                        <span>ช้า 0.7x</span>
+                      </button>
+                    </>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={() => setWritingOpen((prev) => !prev)}
+                    aria-pressed={writingOpen}
+                    aria-expanded={writingOpen}
+                    className={`tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                      writingOpen
+                        ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
+                        : 'border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]'
+                    }`}
+                  >
+                    <IconPen size={15} />
+                    <span>ฝึกเขียน</span>
+                  </button>
                 </div>
               </div>
 
-              {/* Audio Controls */}
-              {audioSupported && (
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleSpeakText(
-                        `detail-${activeEntry.id}`,
-                        activeEntry.ttsText,
-                        1,
-                      )
-                    }
-                    className={`tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
-                      isSpeaking &&
-                      speakingTarget === `detail-${activeEntry.id}` &&
-                      activeRate === 1
-                        ? 'border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]'
-                        : 'border-transparent bg-[var(--accent-soft)] text-[var(--accent-primary)] hover:opacity-90'
-                    }`}
-                  >
-                    {isSpeaking &&
-                    speakingTarget === `detail-${activeEntry.id}` &&
-                    activeRate === 1 ? (
-                      <AudioEqualizer />
-                    ) : (
-                      <IconVolume size={15} />
-                    )}
-                    <span>ฟังเสียง 1.0x</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleSpeakText(
-                        `detail-slow-${activeEntry.id}`,
-                        activeEntry.example?.word.split('/')[0]?.trim() || activeEntry.ttsText,
-                        0.7,
-                      )
-                    }
-                    className="tactile-press inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-transparent bg-[var(--bg-seg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
-                  >
-                    <IconVolumeSlow size={15} />
-                    <span>ช้า 0.7x</span>
-                  </button>
+              <div
+                data-open={writingOpen ? 'true' : 'false'}
+                aria-hidden={!writingOpen}
+                inert={!writingOpen}
+                className={`accordion-grid ${writingOpen ? '' : 'pointer-events-none'}`}
+              >
+                <div className="accordion-inner">
+                  <div className="pt-3">
+                    <WritingPad
+                      symbol={activeEntry.symbol}
+                      romanization={activeEntry.romanization}
+                      thaiHint={activeEntry.thaiHint}
+                    />
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
           )}
 

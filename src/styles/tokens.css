@@ -1,70 +1,88 @@
 /* ==========================================================================
-   Design Tokens — Warm Editorial Stone & Terracotta (Light & Dark)
-   WCAG AA >= 4.7:1 contrast, zero cold teal/generic blue/AI-slop purple
+   Design Tokens — Apple Liquid Glass (4 Curated Themes)
+   Air Glass · Midnight Glass · Sunset Linen · Sequoia Mist
+   WCAG AA >= 4.5:1 text contrast on every translucent glass surface
    ========================================================================== */
 
 :root,
 [data-theme='kanso-light'] {
   color-scheme: light;
 
-  /* Warm Alabaster Linen & Crisp Paper Surfaces */
-  --bg-canvas: #f7f4ee;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #efeae0;
-  --bg-card-front: #ffffff;
-  --bg-card-back: #ffffff;
-  --bg-sidebar: rgba(250, 247, 242, 0.90);
-  --bg-glass: rgba(255, 253, 250, 0.84);
-  --bg-seg: #e7e1d5;
-  --bg-hover: rgba(194, 65, 12, 0.06);
-  --bg-active: rgba(194, 65, 12, 0.11);
+  /* Air Glass — Luminous Pearl White, Sky Mist & Silver-Sand */
+  --bg-canvas: #f5f7fb;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-alt: rgba(242, 245, 251, 0.72);
+  --bg-card-front: rgba(255, 255, 255, 0.90);
+  --bg-card-back: rgba(255, 255, 255, 0.92);
+  --bg-sidebar: rgba(255, 255, 255, 0.68);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-seg: rgba(120, 134, 158, 0.14);
+  --bg-hover: rgba(0, 122, 255, 0.07);
+  --bg-active: rgba(0, 122, 255, 0.13);
 
-  /* Warm Stone Hairlines & Editorial Ambient Depth */
-  --border-hairline: #ddd5c7;
-  --border-strong: #c3b8a5;
-  --surface-shadow: 0 1px 2px rgba(29, 25, 22, 0.045), 0 8px 24px rgba(29, 25, 22, 0.04);
-  --pill-shadow: 0 1px 2px rgba(29, 25, 22, 0.08);
-  --surface-inset: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  /* Authentic Apple Liquid Glass Material Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(255, 255, 255, 0.74);
+  --glass-specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+  --glass-shadow:
+    0 2px 8px rgba(15, 23, 42, 0.045),
+    0 12px 32px rgba(15, 23, 42, 0.07);
 
-  /* Warm Espresso Charcoal Ink (WCAG AA >= 4.9:1) */
-  --ink-primary: #1d1916;
-  --ink-secondary: #5a5248;
-  --ink-hint: #6e655a;
+  /* Crisp Hairlines & Ambient Depth */
+  --border-hairline: rgba(28, 28, 30, 0.10);
+  --border-strong: rgba(28, 28, 30, 0.21);
+  --surface-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.045),
+    0 10px 28px rgba(15, 23, 42, 0.06);
+  --pill-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --surface-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.03);
 
-  /* Terracotta Primary Accent + Warm Charcoal CTA */
-  --accent-primary: #b8421b;
-  --accent-soft: rgba(184, 66, 27, 0.10);
-  --accent-border: rgba(184, 66, 27, 0.28);
-  --action-orange: #c2410c;
-  --btn-primary-bg: #1d1916;
+  /* Apple Crisp Ink (WCAG AA >= 5.2:1 on translucent glass) */
+  --ink-primary: #1c1c1e;
+  --ink-secondary: #484c54;
+  --ink-hint: #5c616b;
+
+  /* Apple System Blue Accent + High-Contrast Primary CTA */
+  --accent-primary: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.11);
+  --accent-border: rgba(0, 122, 255, 0.30);
+  --action-orange: #c94e1a;
+  --btn-primary-bg: #1c1c1e;
   --btn-primary-fg: #ffffff;
-  --btn-primary-hover: #332c27;
-  --ios-switch-on: #b8421b;
+  --btn-primary-hover: #2e3035;
+  --ios-switch-on: #34c759;
 
-  /* Semantic FSRS Colors (Contrast >= 4.5:1 on surfaces) */
+  /* Semantic FSRS Colors (Contrast >= 4.5:1) */
   --status-again-fg: #b91c1c;
-  --status-again-bg: #fef2f2;
-  --status-again-border: #fecaca;
+  --status-again-bg: rgba(254, 242, 242, 0.88);
+  --status-again-border: rgba(239, 68, 68, 0.28);
 
-  --status-hard-fg: #b45309;
-  --status-hard-bg: #fffbeb;
-  --status-hard-border: #fde68a;
+  --status-hard-fg: #a14b06;
+  --status-hard-bg: rgba(255, 251, 235, 0.88);
+  --status-hard-border: rgba(245, 158, 11, 0.32);
 
-  --status-good-fg: #266143;
-  --status-good-bg: #eef7f2;
-  --status-good-border: #b6d8c5;
+  --status-good-fg: #1b6540;
+  --status-good-bg: rgba(236, 250, 242, 0.88);
+  --status-good-border: rgba(34, 150, 94, 0.30);
 
-  --status-easy-fg: #1d4ed8;
-  --status-easy-bg: #eff6ff;
-  --status-easy-border: #bfdbfe;
+  --status-easy-fg: #0058c4;
+  --status-easy-bg: rgba(236, 245, 255, 0.88);
+  --status-easy-border: rgba(0, 122, 255, 0.30);
 
-  /* Plus Jakarta Sans + Multilingual Fallbacks */
+  /* SF Pro + Plus Jakarta Sans + Multilingual Fallbacks */
   --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
     'Plus Jakarta Sans', 'Noto Sans Thai', 'Noto Sans JP', 'Noto Sans KR',
-    'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui,
-    sans-serif;
+    'Noto Sans SC', 'Segoe UI', system-ui, sans-serif;
   --font-mono:
-    'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo,
+    'SF Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
     Consolas, monospace;
 
   /* Motion Language Tokens */
@@ -76,64 +94,225 @@
   --dur-short: 220ms;
   --dur-long: 320ms;
 
-  /* Clean Geometric Proportions (4/8px rhythm) */
+  /* Apple Continuous Proportions */
   --sidebar-width: 256px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
 }
 
 [data-theme='mono-dark'] {
   color-scheme: dark;
 
-  /* Warm Charcoal Espresso Dark Surfaces */
-  --bg-canvas: #11100e;
-  --bg-surface: #1a1815;
-  --bg-surface-alt: #221f1b;
-  --bg-card-front: #1a1815;
-  --bg-card-back: #1f1c18;
-  --bg-sidebar: rgba(22, 20, 17, 0.90);
-  --bg-glass: rgba(26, 24, 21, 0.84);
-  --bg-seg: #26231e;
-  --bg-hover: rgba(232, 113, 67, 0.10);
-  --bg-active: rgba(232, 113, 67, 0.16);
+  /* Midnight Glass — Deep Midnight, Sapphire Slate & Muted Ice-Cyan */
+  --bg-canvas: #05070d;
+  --bg-surface: rgba(22, 25, 33, 0.76);
+  --bg-surface-alt: rgba(28, 33, 45, 0.72);
+  --bg-card-front: rgba(22, 25, 33, 0.88);
+  --bg-card-back: rgba(26, 30, 40, 0.90);
+  --bg-sidebar: rgba(14, 18, 26, 0.72);
+  --bg-glass: rgba(22, 25, 33, 0.68);
+  --bg-seg: rgba(255, 255, 255, 0.08);
+  --bg-hover: rgba(10, 132, 255, 0.13);
+  --bg-active: rgba(10, 132, 255, 0.21);
 
-  /* Warm Dark Stone Hairlines & Specular Top Edge */
-  --border-hairline: #2e2a24;
-  --border-strong: #423c34;
-  --surface-shadow: 0 2px 10px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.30);
-  --pill-shadow: 0 1px 4px rgba(0, 0, 0, 0.50);
-  --surface-inset: inset 0 1px 0 rgba(255, 248, 238, 0.06);
+  /* Smoked Liquid Glass Material Tokens */
+  --glass-bg: rgba(22, 25, 33, 0.68);
+  --glass-bg-strong: rgba(22, 25, 33, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.38);
+  --glass-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.45),
+    0 18px 42px rgba(0, 0, 0, 0.36);
 
-  /* Warm Cream Ink (WCAG AA >= 4.8:1) */
-  --ink-primary: #f4efe6;
-  --ink-secondary: #b4aa9c;
-  --ink-hint: #91877a;
+  /* Smoked Glass Hairlines & Top Edge Highlight */
+  --border-hairline: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --surface-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.44),
+    0 16px 38px rgba(0, 0, 0, 0.34);
+  --pill-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --surface-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.13),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.32);
 
-  /* Soft Terracotta Primary Accent */
-  --accent-primary: #e87143;
-  --accent-soft: rgba(232, 113, 67, 0.16);
-  --accent-border: rgba(232, 113, 67, 0.36);
-  --action-orange: #f59e0b;
-  --btn-primary-bg: #e87143;
-  --btn-primary-fg: #11100e;
-  --btn-primary-hover: #f0855b;
-  --ios-switch-on: #e87143;
+  /* Crisp Lunar White Ink (WCAG AA >= 5.5:1) */
+  --ink-primary: #f5f5f7;
+  --ink-secondary: #b4bac7;
+  --ink-hint: #8f97a8;
+
+  /* Apple System Blue Dark Accent */
+  --accent-primary: #0a84ff;
+  --accent-soft: rgba(10, 132, 255, 0.18);
+  --accent-border: rgba(10, 132, 255, 0.40);
+  --action-orange: #ff9f0a;
+  --btn-primary-bg: #0070e0;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #0a84ff;
+  --ios-switch-on: #30d158;
 
   /* Semantic Dark FSRS Colors */
-  --status-again-fg: #f87171;
-  --status-again-bg: rgba(248, 113, 113, 0.14);
-  --status-again-border: rgba(248, 113, 113, 0.32);
+  --status-again-fg: #ff6961;
+  --status-again-bg: rgba(255, 105, 97, 0.15);
+  --status-again-border: rgba(255, 105, 97, 0.34);
 
-  --status-hard-fg: #fbbf24;
-  --status-hard-bg: rgba(251, 191, 36, 0.14);
-  --status-hard-border: rgba(251, 191, 36, 0.32);
+  --status-hard-fg: #ffd60a;
+  --status-hard-bg: rgba(255, 214, 10, 0.14);
+  --status-hard-border: rgba(255, 214, 10, 0.32);
 
-  --status-good-fg: #52c48c;
-  --status-good-bg: rgba(82, 196, 140, 0.14);
-  --status-good-border: rgba(82, 196, 140, 0.34);
+  --status-good-fg: #4cd98b;
+  --status-good-bg: rgba(76, 217, 139, 0.15);
+  --status-good-border: rgba(76, 217, 139, 0.34);
 
-  --status-easy-fg: #60a5fa;
-  --status-easy-bg: rgba(96, 165, 250, 0.14);
-  --status-easy-border: rgba(96, 165, 250, 0.32);
+  --status-easy-fg: #64b5ff;
+  --status-easy-bg: rgba(100, 181, 255, 0.15);
+  --status-easy-border: rgba(100, 181, 255, 0.34);
+}
+
+[data-theme='apple-warm'] {
+  color-scheme: light;
+
+  /* Sunset Linen — Warm Ivory, Soft Terracotta Glow & Amber Linen */
+  --bg-canvas: #faf4eb;
+  --bg-surface: rgba(255, 252, 247, 0.80);
+  --bg-surface-alt: rgba(244, 236, 224, 0.74);
+  --bg-card-front: rgba(255, 252, 247, 0.91);
+  --bg-card-back: rgba(255, 252, 247, 0.93);
+  --bg-sidebar: rgba(255, 250, 243, 0.70);
+  --bg-glass: rgba(255, 252, 247, 0.74);
+  --bg-seg: rgba(136, 114, 92, 0.15);
+  --bg-hover: rgba(194, 75, 34, 0.07);
+  --bg-active: rgba(194, 75, 34, 0.13);
+
+  /* Warm Translucent Liquid Glass Material Tokens */
+  --glass-bg: rgba(255, 252, 247, 0.74);
+  --glass-bg-strong: rgba(255, 252, 247, 0.90);
+  --glass-border: rgba(255, 252, 247, 0.76);
+  --glass-specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(58, 38, 22, 0.05);
+  --glass-shadow:
+    0 2px 8px rgba(45, 28, 16, 0.05),
+    0 12px 32px rgba(45, 28, 16, 0.075);
+
+  /* Warm Stone Hairlines */
+  --border-hairline: rgba(58, 42, 30, 0.11);
+  --border-strong: rgba(58, 42, 30, 0.22);
+  --surface-shadow:
+    0 2px 6px rgba(45, 28, 16, 0.05),
+    0 10px 28px rgba(45, 28, 16, 0.065);
+  --pill-shadow:
+    0 1px 3px rgba(45, 28, 16, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --surface-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -1px 0 rgba(45, 28, 16, 0.04);
+
+  /* Warm Espresso Ink (WCAG AA >= 5.2:1) */
+  --ink-primary: #1f1a17;
+  --ink-secondary: #564b42;
+  --ink-hint: #695d53;
+
+  /* Warm Terracotta Accent */
+  --accent-primary: #c24b22;
+  --accent-soft: rgba(194, 75, 34, 0.11);
+  --accent-border: rgba(194, 75, 34, 0.30);
+  --action-orange: #c24b22;
+  --btn-primary-bg: #1f1a17;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #352d28;
+  --ios-switch-on: #c24b22;
+
+  /* Semantic Warm FSRS Colors */
+  --status-again-fg: #b91c1c;
+  --status-again-bg: rgba(254, 242, 242, 0.88);
+  --status-again-border: rgba(220, 38, 38, 0.28);
+
+  --status-hard-fg: #9a4706;
+  --status-hard-bg: rgba(255, 248, 230, 0.90);
+  --status-hard-border: rgba(217, 119, 6, 0.32);
+
+  --status-good-fg: #215e3e;
+  --status-good-bg: rgba(236, 249, 241, 0.88);
+  --status-good-border: rgba(34, 139, 86, 0.30);
+
+  --status-easy-fg: #1d4ed8;
+  --status-easy-bg: rgba(238, 245, 255, 0.88);
+  --status-easy-border: rgba(59, 130, 246, 0.30);
+}
+
+[data-theme='apple-emerald'] {
+  color-scheme: light;
+
+  /* Sequoia Mist — Soft Mist, Calm Sage & Pale Warm Stone */
+  --bg-canvas: #f1f7f4;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-alt: rgba(235, 245, 240, 0.74);
+  --bg-card-front: rgba(255, 255, 255, 0.90);
+  --bg-card-back: rgba(255, 255, 255, 0.92);
+  --bg-sidebar: rgba(248, 252, 250, 0.70);
+  --bg-glass: rgba(255, 255, 255, 0.74);
+  --bg-seg: rgba(66, 108, 98, 0.14);
+  --bg-hover: rgba(15, 118, 110, 0.07);
+  --bg-active: rgba(15, 118, 110, 0.13);
+
+  /* Misty Translucent Liquid Glass Material Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.74);
+  --glass-bg-strong: rgba(255, 255, 255, 0.89);
+  --glass-border: rgba(255, 255, 255, 0.76);
+  --glass-specular:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 38, 34, 0.05);
+  --glass-shadow:
+    0 2px 8px rgba(15, 38, 34, 0.05),
+    0 12px 32px rgba(15, 38, 34, 0.07);
+
+  /* Sequoia Stone Hairlines */
+  --border-hairline: rgba(15, 38, 34, 0.11);
+  --border-strong: rgba(15, 38, 34, 0.22);
+  --surface-shadow:
+    0 2px 6px rgba(15, 38, 34, 0.05),
+    0 10px 28px rgba(15, 38, 34, 0.065);
+  --pill-shadow:
+    0 1px 3px rgba(15, 38, 34, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --surface-inset:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(15, 38, 34, 0.04);
+
+  /* Deep Pine Ink (WCAG AA >= 5.5:1) */
+  --ink-primary: #0f2622;
+  --ink-secondary: #3a5650;
+  --ink-hint: #4d6963;
+
+  /* Sequoia Emerald Accent */
+  --accent-primary: #0f766e;
+  --accent-soft: rgba(15, 118, 110, 0.11);
+  --accent-border: rgba(15, 118, 110, 0.30);
+  --action-orange: #c25918;
+  --btn-primary-bg: #0f2622;
+  --btn-primary-fg: #ffffff;
+  --btn-primary-hover: #1b3d37;
+  --ios-switch-on: #0f766e;
+
+  /* Semantic Emerald FSRS Colors */
+  --status-again-fg: #b91c1c;
+  --status-again-bg: rgba(254, 242, 242, 0.88);
+  --status-again-border: rgba(220, 38, 38, 0.28);
+
+  --status-hard-fg: #9a4706;
+  --status-hard-bg: rgba(255, 250, 235, 0.88);
+  --status-hard-border: rgba(217, 119, 6, 0.30);
+
+  --status-good-fg: #0f6b5a;
+  --status-good-bg: rgba(232, 248, 244, 0.90);
+  --status-good-border: rgba(15, 118, 110, 0.30);
+
+  --status-easy-fg: #0e5a8a;
+  --status-easy-bg: rgba(236, 246, 253, 0.90);
+  --status-easy-border: rgba(14, 116, 174, 0.30);
 }

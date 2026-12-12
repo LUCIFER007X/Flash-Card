@@ -7,13 +7,13 @@ import {
   useRef,
   useState,
 } from 'react';
+import { AmbientShaderCanvas } from '@/components/AmbientShaderCanvas';
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
   IconAlphabet,
   IconBookOpen,
   IconDatabase,
-  IconDownload,
   IconLayers,
   IconSettings,
   IconSparkles,
@@ -28,6 +28,7 @@ import {
   type Language,
   type Level,
   type RatingValue,
+  type ReviewLog,
   type ThemeName,
   type UserSettings,
 } from '@/domain/types';
@@ -115,6 +116,7 @@ interface AppSnapshot {
   languageGrammarPoints: GrammarPoint[];
   levelSummariesByLang: Record<string, LevelSummary[]>;
   latestRatingsByLevel: Record<string, Record<string, RatingValue>>;
+  reviewLogs: ReviewLog[];
   totalReviewLogs: number;
   settings: UserSettings;
   loadedAt: number;
@@ -207,6 +209,7 @@ async function loadAppSnapshot(preferredLanguageId?: string): Promise<AppSnapsho
     languageGrammarPoints,
     levelSummariesByLang,
     latestRatingsByLevel,
+    reviewLogs,
     totalReviewLogs: reviewLogs.length,
     settings,
     loadedAt,
@@ -419,6 +422,7 @@ export function App() {
     () => snapshot?.latestRatingsByLevel ?? {},
     [snapshot],
   );
+  const reviewLogs = useMemo(() => snapshot?.reviewLogs ?? [], [snapshot]);
 
   const selectedLanguage = useMemo(
     () => languages.find((l) => l.id === selectedLanguageId) ?? languages[0],
@@ -546,7 +550,7 @@ export function App() {
 
   const handleToggleTheme = useCallback(() => {
     const nextTheme: ThemeName =
-      theme === 'kanso-light' ? 'mono-dark' : 'kanso-light';
+      theme === 'mono-dark' ? 'kanso-light' : 'mono-dark';
     void handleUpdateSettings({ theme: nextTheme });
   }, [handleUpdateSettings, theme]);
 
@@ -617,66 +621,95 @@ export function App() {
   const currentLevelRatings = latestRatingsByLevel[selectedLevel.id] ?? {};
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] md:flex-row">
-      {/* Desktop Mono Studio Sidebar */}
-      <Sidebar
-        languages={languages}
-        selectedLanguageId={selectedLanguage.id}
-        levelSummariesByLang={levelSummariesByLang}
-        selectedLevelId={selectedLevel.id}
-        onSelectLanguage={handleSelectLanguage}
-        onSelectLevel={handleSelectLevel}
-        onOpenBackup={openBackupDrawer}
-        onOpenSettings={openSettingsDrawer}
-        needsBackupReminder={needsBackupReminder}
+    <div className="relative min-h-screen text-[var(--ink-primary)]">
+      <AmbientShaderCanvas
         theme={theme}
-        onToggleTheme={handleToggleTheme}
+        enabled={settings.shaderEnabled ?? true}
       />
 
-      {/* Mobile Compact Top Bar + Horizontal Level Strip */}
-      <MobileTopBar
-        languages={languages}
-        selectedLanguageId={selectedLanguage.id}
-        levelSummaries={currentLangSummaries}
-        selectedLevelId={selectedLevel.id}
-        onSelectLanguage={handleSelectLanguage}
-        onSelectLevel={(levelId) => handleSelectLevel(selectedLanguage.id, levelId)}
-        onOpenMenu={() => setMobileMenuOpen(true)}
-        onOpenSettings={openSettingsDrawer}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-      />
+      <div className="relative z-10 flex min-h-screen flex-col md:flex-row">
+        {/* Desktop Mono Studio Sidebar */}
+        <Sidebar
+          languages={languages}
+          selectedLanguageId={selectedLanguage.id}
+          levelSummariesByLang={levelSummariesByLang}
+          selectedLevelId={selectedLevel.id}
+          onSelectLanguage={handleSelectLanguage}
+          onSelectLevel={handleSelectLevel}
+          onOpenSettings={openSettingsDrawer}
+          needsBackupReminder={needsBackupReminder}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+        />
 
-      {/* Main Content Canvas */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="px-4 pt-5 pb-3 md:px-8 md:pt-7 md:pb-4">
-          <div className="mx-auto flex w-full max-w-5xl flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between">
-            <div key={selectedLevel.id} className="view-header-enter min-w-0">
-              <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--ink-hint)]">
-                <span className="font-mono font-semibold text-[var(--ink-secondary)]">
-                  {selectedLanguage.code}
-                </span>
-                <span>·</span>
-                <span>{selectedLanguage.name}</span>
-                <span>·</span>
-                <span className="text-[var(--ink-secondary)]">
-                  {selectedLanguage.nativeName}
-                </span>
-              </div>
-              <h1 className="mt-0.5 truncate text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-[26px]">
-                {selectedLevel.label}
-                <span className="ml-2.5 text-sm font-normal text-[var(--ink-secondary)]">
-                  {selectedLevel.subtitle}
-                </span>
-              </h1>
-            </div>
+        {/* Mobile Compact Top Bar + Horizontal Level Strip */}
+        <MobileTopBar
+          languages={languages}
+          selectedLanguageId={selectedLanguage.id}
+          levelSummaries={currentLangSummaries}
+          selectedLevelId={selectedLevel.id}
+          onSelectLanguage={handleSelectLanguage}
+          onSelectLevel={(levelId) => handleSelectLevel(selectedLanguage.id, levelId)}
+          onOpenMenu={() => setMobileMenuOpen(true)}
+          onOpenSettings={openSettingsDrawer}
+          needsBackupReminder={needsBackupReminder}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+        />
 
-            {/* Apple Segmented Control with GPU Sliding Pill Indicator */}
-            <nav
-              ref={setMainNavContainer}
-              aria-label="มุมมองหลัก"
-              className="no-scrollbar relative flex w-full max-w-full shrink-0 items-center justify-between overflow-x-auto rounded-[12px] bg-[var(--bg-seg)] p-[3px] [scrollbar-width:none] sm:inline-flex sm:w-auto sm:justify-start [&::-webkit-scrollbar]:hidden"
-            >
+        {/* Main Content Canvas */}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <header className="px-4 pt-5 pb-3 md:px-8 md:pt-7 md:pb-4">
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between">
+              {activeTab === 'alphabet' ? (
+                <div
+                  key={`alphabet-${selectedLanguage.id}`}
+                  className="view-header-enter min-w-0"
+                >
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--ink-hint)]">
+                    <span className="font-mono font-semibold text-[var(--ink-secondary)]">
+                      {selectedLanguage.code}
+                    </span>
+                    <span>·</span>
+                    <span className="text-[var(--ink-secondary)]">
+                      {selectedLanguage.nativeName}
+                    </span>
+                  </div>
+                  <h1 className="mt-0.5 truncate text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-[26px]">
+                    {selectedLanguage.name}
+                    <span className="ml-2.5 text-sm font-normal text-[var(--ink-secondary)]">
+                      ระบบตัวอักษร สระ และตัวสะกดพื้นฐาน
+                    </span>
+                  </h1>
+                </div>
+              ) : (
+                <div key={selectedLevel.id} className="view-header-enter min-w-0">
+                  <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[var(--ink-hint)]">
+                    <span className="font-mono font-semibold text-[var(--ink-secondary)]">
+                      {selectedLanguage.code}
+                    </span>
+                    <span>·</span>
+                    <span>{selectedLanguage.name}</span>
+                    <span>·</span>
+                    <span className="text-[var(--ink-secondary)]">
+                      {selectedLanguage.nativeName}
+                    </span>
+                  </div>
+                  <h1 className="mt-0.5 truncate text-2xl font-bold tracking-tight text-[var(--ink-primary)] sm:text-[26px]">
+                    {selectedLevel.label}
+                    <span className="ml-2.5 text-sm font-normal text-[var(--ink-secondary)]">
+                      {selectedLevel.subtitle}
+                    </span>
+                  </h1>
+                </div>
+              )}
+
+              {/* Apple Segmented Control with GPU Sliding Pill Indicator */}
+              <nav
+                ref={setMainNavContainer}
+                aria-label="มุมมองหลัก"
+                className="liquid-glass-pill no-scrollbar relative flex w-full max-w-full shrink-0 items-center justify-between overflow-x-auto rounded-[14px] p-[3px] [scrollbar-width:none] sm:inline-flex sm:w-auto sm:justify-start [&::-webkit-scrollbar]:hidden"
+              >
               <span
                 aria-hidden="true"
                 className="tab-indicator"
@@ -803,6 +836,7 @@ export function App() {
                 dayPacks={currentLevelDayPacks}
                 levelCards={currentLevelCards}
                 latestRatings={currentLevelRatings}
+                reviewLogs={reviewLogs}
                 settings={settings}
                 sessionSource={sessionSource}
                 onClearDaySession={() => setSessionSource({ type: 'daily' })}
@@ -826,6 +860,7 @@ export function App() {
                 }
               >
                 <DayPackGrid
+                  language={selectedLanguage}
                   level={selectedLevel}
                   dayPacks={currentLevelDayPacks}
                   levelCards={currentLevelCards}
@@ -833,6 +868,7 @@ export function App() {
                   onDrillDay={handleDrillDay}
                   onOpenQuickAdd={openQuickAddDrawer}
                   onOpenBulkImport={openBulkImportDrawer}
+                  onDataMutated={refreshData}
                 />
               </Suspense>
             )}
@@ -883,7 +919,6 @@ export function App() {
                   latestRatingsByLevel={latestRatingsByLevel}
                   onOpenQuickAdd={openQuickAddDrawer}
                   onOpenBulkImport={openBulkImportDrawer}
-                  onOpenBackup={openBackupDrawer}
                   onDataMutated={refreshData}
                 />
               </Suspense>
@@ -897,7 +932,7 @@ export function App() {
         open={mobileMenuOpen}
         onClose={() => setMobileMenuOpen(false)}
         title="ภาษาและระดับทั้งหมด"
-        subtitle="เลือกภาษา ระดับ หรือจัดการข้อมูลสำรอง"
+        subtitle="เลือกภาษา ระดับ หรือเปิดการตั้งค่า"
         widthClassName="max-w-sm"
       >
         <div className="space-y-4">
@@ -952,29 +987,25 @@ export function App() {
               type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
-                openBackupDrawer();
+                openSettingsDrawer();
               }}
+              aria-label={
+                needsBackupReminder
+                  ? 'ตั้งค่าแอป เสียงอ่าน และธีม (แนะนำให้สำรองข้อมูล)'
+                  : 'ตั้งค่าแอป เสียงอ่าน และธีม'
+              }
               className="tactile-press flex cursor-pointer items-center justify-between rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-medium text-[var(--ink-primary)]"
             >
               <span className="inline-flex items-center gap-2">
-                <IconDownload size={16} />
-                <span>สำรอง / กู้คืนข้อมูล (.json / .tsv)</span>
+                <IconSettings size={16} />
+                <span>ตั้งค่าแอป เสียงอ่าน และธีม</span>
               </span>
               {needsBackupReminder && (
-                <span className="h-2 w-2 rounded-full bg-[var(--status-hard-fg)]" />
+                <span
+                  aria-hidden="true"
+                  className="h-2 w-2 shrink-0 rounded-full bg-[var(--action-orange)]"
+                />
               )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openSettingsDrawer();
-              }}
-              className="tactile-press flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2.5 text-sm font-medium text-[var(--ink-primary)]"
-            >
-              <IconSettings size={16} />
-              <span>ตั้งค่าแอป เสียงอ่าน และธีม</span>
             </button>
           </div>
         </div>
@@ -1037,6 +1068,7 @@ export function App() {
           />
         )}
       </Suspense>
+      </div>
     </div>
   );
 }

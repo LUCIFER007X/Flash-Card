@@ -6,6 +6,7 @@ import {
   IconChevronRight,
   IconEye,
   IconEyeOff,
+  IconHeadphones,
   IconKeyboard,
   IconLayers,
   IconRotateCw,
@@ -13,7 +14,9 @@ import {
   IconTarget,
 } from '@/components/Icons';
 import { ProgressBar } from '@/components/ProgressBar';
+import { StudyStatsBar } from '@/components/StudyStatsBar';
 import { buildDailyRoutineQueue, buildDrillDayQueue } from '@/domain/queue';
+import { computeStudyStats } from '@/domain/stats';
 import type {
   Card,
   DailyRoutineQueue,
@@ -21,6 +24,7 @@ import type {
   Language,
   Level,
   RatingValue,
+  ReviewLog,
   StudyMode,
   UndoSnapshot,
   UserSettings,
@@ -28,8 +32,14 @@ import type {
 import { useAudioTts } from '@/hooks/useAudioTts';
 import { useKeyboardStudy } from '@/hooks/useKeyboardStudy';
 import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
-import { commitReview, undoReview } from '@/storage/repositories';
+import {
+  commitReview,
+  toggleCardBookmark,
+  undoReview,
+  updateCardNote,
+} from '@/storage/repositories';
 import { Flashcard3D } from './Flashcard3D';
+import { ListeningRecallCard } from './ListeningRecallCard';
 import { RatingBar } from './RatingBar';
 import { SessionComplete } from './SessionComplete';
 import { TypingRecallCard } from './TypingRecallCard';
@@ -44,6 +54,7 @@ export interface StudyWorkspaceProps {
   dayPacks: DayPack[];
   levelCards: Card[];
   latestRatings: Record<string, RatingValue>;
+  reviewLogs?: ReviewLog[];
   settings: UserSettings;
   sessionSource: StudySessionSource;
   onClearDaySession: () => void;
@@ -78,6 +89,12 @@ const EMPTY_RATING_COUNTS: Record<RatingValue, number> = {
   2: 0,
   3: 0,
   4: 0,
+};
+
+const STUDY_MODE_ORDER: Record<StudyMode, number> = {
+  flip: 0,
+  type: 1,
+  listen: 2,
 };
 
 function prefersReducedMotion(): boolean {
@@ -149,6 +166,7 @@ function StudySessionInner({
   dayPacks,
   levelCards,
   latestRatings,
+  reviewLogs,
   settings,
   sessionSource,
   onClearDaySession,
@@ -167,6 +185,11 @@ function StudySessionInner({
   const audio = useAudioTts();
   const { setContainer: setModeContainer, indicatorStyle: modeIndicatorStyle } =
     useSlidingIndicator<StudyMode>(studyMode);
+
+  const stats = useMemo(
+    () => computeStudyStats(reviewLogs ?? []),
+    [reviewLogs],
+  );
 
   const liveQueue = useMemo(
     () =>
@@ -187,6 +210,8 @@ function StudySessionInner({
   const [typingRevealed, setTypingRevealed] = useState(false);
   const [typingRecommendedRating, setTypingRecommendedRating] =
     useState<RatingValue | null>(null);
+  const [listenRevealed, setListenRevealed] = useState(false);
+  const [modeSlideDir, setModeSlideDir] = useState<'forward' | 'backward'>('forward');
   const [deckMotion, setDeckMotion] = useState<DeckMotion>('idle');
   const [isCommitting, setIsCommitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -325,14 +350,55 @@ function StudySessionInner({
     [settings.autoPlayAudio, audio.isSupported, currentCard, speakText],
   );
 
+  const handleToggleBookmark = useCallback(async () => {
+    if (!currentCard) {
+      return;
+    }
+    try {
+      await toggleCardBookmark(currentCard.id);
+      await onDataMutated();
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? `ปักหมุดไม่สำเร็จ: ${err.message}`
+          : 'ไม่สามารถเปลี่ยนสถานะปักหมุดได้',
+      );
+    }
+  }, [currentCard, onDataMutated]);
+
+  const handleSaveNote = useCallback(
+    async (note: string) => {
+      if (!currentCard) {
+        return;
+      }
+      try {
+        await updateCardNote(currentCard.id, note);
+        await onDataMutated();
+      } catch (err) {
+        setErrorMessage(
+          err instanceof Error
+            ? `บันทึกโน้ตไม่สำเร็จ: ${err.message}`
+            : 'ไม่สามารถบันทึกโน้ตช่วยจำได้',
+        );
+      }
+    },
+    [currentCard, onDataMutated],
+  );
+
   const handleSwitchMode = (nextMode: StudyMode) => {
     if (nextMode === studyMode) {
       return;
     }
     audio.stop();
+    setModeSlideDir(
+      STUDY_MODE_ORDER[nextMode] >= STUDY_MODE_ORDER[studyMode]
+        ? 'forward'
+        : 'backward',
+    );
     setIsFlipped(false);
     setTypingRevealed(false);
     setTypingRecommendedRating(null);
+    setListenRevealed(false);
     onChangeStudyMode(nextMode);
   };
 
@@ -343,6 +409,7 @@ function StudySessionInner({
     setIsFlipped(false);
     setTypingRevealed(false);
     setTypingRecommendedRating(null);
+    setListenRevealed(false);
     void onUpdateSettings({ studyDirection: nextDirection });
   };
 
@@ -414,6 +481,7 @@ function StudySessionInner({
         setIsFlipped(false);
         setTypingRevealed(false);
         setTypingRecommendedRating(null);
+        setListenRevealed(false);
 
         if (!prefersReducedMotion()) {
           setDeckMotion('enter');
@@ -483,6 +551,7 @@ function StudySessionInner({
       setIsFlipped(false);
       setTypingRevealed(false);
       setTypingRecommendedRating(null);
+      setListenRevealed(false);
 
       if (!prefersReducedMotion()) {
         setDeckMotion('undo');
@@ -509,6 +578,7 @@ function StudySessionInner({
     setIsFlipped(false);
     setTypingRevealed(false);
     setTypingRecommendedRating(null);
+    setListenRevealed(false);
     setDeckMotion('idle');
     setRepeatNonce((n) => n + 1);
     setSession((prev) => ({
@@ -521,16 +591,26 @@ function StudySessionInner({
     }));
   };
 
-  const isAnswerVisible = studyMode === 'flip' ? isFlipped : typingRevealed;
+  const isAnswerVisible =
+    studyMode === 'flip'
+      ? isFlipped
+      : studyMode === 'type'
+        ? typingRevealed
+        : listenRevealed;
 
   useKeyboardStudy({
     enabled: (Boolean(currentCard) || (isSessionComplete && canUndo)) && !isCommitting,
     isFlipped: Boolean(currentCard) && isAnswerVisible,
-    mode: studyMode,
+    mode: studyMode === 'listen' ? 'flip' : studyMode,
     canUndo,
     onFlip: () => {
-      if (currentCard && studyMode === 'flip') {
+      if (!currentCard) {
+        return;
+      }
+      if (studyMode === 'flip') {
         handleFlip();
+      } else if (studyMode === 'listen' && !listenRevealed) {
+        setListenRevealed(true);
       }
     },
     onRate: (rating) => {
@@ -567,6 +647,9 @@ function StudySessionInner({
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5">
+      {/* Calm Liquid Glass Study Stats Bar */}
+      <StudyStatsBar stats={stats} />
+
       {/* Quiet Studio Control Strip (borderless so the flashcard stays the focal hero) */}
       <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -658,23 +741,39 @@ function StudySessionInner({
               <IconKeyboard size={14} />
               <span>ฝึกพิมพ์ตอบ</span>
             </button>
+            <button
+              data-tab-key="listen"
+              type="button"
+              onClick={() => handleSwitchMode('listen')}
+              aria-pressed={studyMode === 'listen'}
+              className={`relative z-10 inline-flex min-h-[28px] cursor-pointer items-center gap-1.5 rounded-[calc(var(--radius-sm)-2px)] px-2.5 py-1 text-xs font-medium transition-colors ${
+                studyMode === 'listen'
+                  ? 'text-[var(--ink-primary)]'
+                  : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]'
+              }`}
+            >
+              <IconHeadphones size={14} />
+              <span>ฝึกฟัง</span>
+            </button>
           </div>
 
           {/* Direction + Reading toggles */}
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleToggleDirection}
-              title="สลับทิศทางการทบทวน"
-              className="tactile-press inline-flex min-h-[32px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
-            >
-              <IconSwap size={14} />
-              <span>
-                {settings.studyDirection === 'word-first'
-                  ? 'Word → Meaning'
-                  : 'Meaning → Word'}
-              </span>
-            </button>
+            {studyMode !== 'listen' && (
+              <button
+                type="button"
+                onClick={handleToggleDirection}
+                title="สลับทิศทางการทบทวน"
+                className="tactile-press inline-flex min-h-[32px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+              >
+                <IconSwap size={14} />
+                <span>
+                  {settings.studyDirection === 'word-first'
+                    ? 'Word → Meaning'
+                    : 'Meaning → Word'}
+                </span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -749,7 +848,7 @@ function StudySessionInner({
       {isEmptyQueue ? (
         <section
           aria-label="ไม่มีการ์ดในคิว"
-          className="flex flex-col items-center gap-4 rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-10 text-center sm:py-12"
+          className="liquid-glass-card flex flex-col items-center gap-4 rounded-[var(--radius-lg)] px-6 py-10 text-center sm:py-12"
         >
           <span
             className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border"
@@ -843,7 +942,13 @@ function StudySessionInner({
             reviewedCount={reviewedCount}
             ratingCounts={session.ratingCounts}
             sourceLabel={sessionSourceLabel}
-            modeLabel={studyMode === 'flip' ? 'พลิกการ์ด' : 'ฝึกพิมพ์ตอบ'}
+            modeLabel={
+              studyMode === 'flip'
+                ? 'พลิกการ์ด'
+                : studyMode === 'type'
+                  ? 'ฝึกพิมพ์ตอบ'
+                  : 'ฝึกฟัง'
+            }
             canUndo={canUndo}
             remainingDailyCount={remainingDailyAfterComplete}
             onUndoLast={() => void handleUndo()}
@@ -859,7 +964,7 @@ function StudySessionInner({
         <div
           key={`stage-${studyMode}`}
           className={`flex flex-col gap-4 ${
-            studyMode === 'type' ? 'view-slide-forward' : 'view-slide-backward'
+            modeSlideDir === 'forward' ? 'view-slide-forward' : 'view-slide-backward'
           }`}
         >
           {/* Animated card wrapper */}
@@ -877,8 +982,10 @@ function StudySessionInner({
                 onFlip={handleFlip}
                 onToggleReading={onToggleReading}
                 onSpeak={speakText}
+                onToggleBookmark={() => void handleToggleBookmark()}
+                onSaveNote={handleSaveNote}
               />
-            ) : (
+            ) : studyMode === 'type' ? (
               <TypingRecallCard
                 key={`${currentCard.id}-${settings.studyDirection}-${repeatNonce}`}
                 card={currentCard}
@@ -894,6 +1001,24 @@ function StudySessionInner({
                 onSpeak={speakText}
                 onRevealedChange={handleTypingRevealedChange}
                 onQuickRate={(rating) => void handleRate(rating)}
+                onToggleBookmark={() => void handleToggleBookmark()}
+                onSaveNote={handleSaveNote}
+              />
+            ) : (
+              <ListeningRecallCard
+                key={`${currentCard.id}-${repeatNonce}`}
+                card={currentCard}
+                sourceTag={sourceTag}
+                showReading={showReading}
+                isRevealed={listenRevealed}
+                isSpeaking={audio.isSpeaking}
+                activeRate={audio.activeRate}
+                audioSupported={audio.isSupported}
+                onReveal={() => setListenRevealed(true)}
+                onToggleReading={onToggleReading}
+                onSpeak={speakText}
+                onToggleBookmark={() => void handleToggleBookmark()}
+                onSaveNote={handleSaveNote}
               />
             )}
           </div>
@@ -930,7 +1055,9 @@ function StudySessionInner({
           <p className="m-0 hidden text-center text-xs text-[var(--ink-hint)] sm:block">
             {studyMode === 'flip'
               ? 'คีย์ลัด: Space พลิกการ์ด · 1–4 ประเมิน · R ฟังเสียง · Z ย้อนกลับ'
-              : 'คีย์ลัด: Enter ตรวจคำตอบ/ไปต่อ · 1–4 ประเมิน · R ฟังเสียง · Z ย้อนกลับ'}
+              : studyMode === 'type'
+                ? 'คีย์ลัด: Enter ตรวจคำตอบ/ไปต่อ · 1–4 ประเมิน · R ฟังเสียง · Z ย้อนกลับ'
+                : 'คีย์ลัด: Space เปิดเฉลย · 1–4 ประเมิน · R ฟังซ้ำ · Z ย้อนกลับ'}
           </p>
         </div>
       ) : null}

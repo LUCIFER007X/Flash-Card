@@ -1,22 +1,34 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
+import { Drawer } from '@/components/Drawer';
 import {
+  IconEye,
   IconLayers,
+  IconNote,
   IconPlus,
   IconRefresh,
+  IconStar,
   IconTarget,
   IconUpload,
+  IconVolume,
 } from '@/components/Icons';
 import { ProgressBar } from '@/components/ProgressBar';
 import { computeDayPackStats } from '@/domain/dayPack';
+import { isWeakCard } from '@/domain/srs';
 import type {
   Card,
+  CardSrsStateName,
   DayPack,
   DayPackStats,
+  Language,
   Level,
   RatingValue,
 } from '@/domain/types';
+import { useAudioTts } from '@/hooks/useAudioTts';
+import { toggleCardBookmark } from '@/storage/repositories';
 
 export interface DayPackGridProps {
+  language?: Language;
   level: Level;
   dayPacks: DayPack[];
   levelCards: Card[];
@@ -24,6 +36,51 @@ export interface DayPackGridProps {
   onDrillDay: (dayPackId: string, mode: 'all' | 'weak') => void;
   onOpenQuickAdd: (dayPackId?: string) => void;
   onOpenBulkImport: () => void;
+  onDataMutated?: () => Promise<void>;
+}
+
+function getCardStatusBadge(
+  state: CardSrsStateName,
+  weak: boolean,
+): { label: string; style: React.CSSProperties } {
+  if (state === 'New') {
+    return {
+      label: 'New',
+      style: {
+        color: 'var(--ink-secondary)',
+        backgroundColor: 'var(--bg-surface-alt)',
+        borderColor: 'var(--border-hairline)',
+      },
+    };
+  }
+  if (state === 'Learning' || state === 'Relearning') {
+    return {
+      label: state,
+      style: {
+        color: 'var(--status-hard-fg)',
+        backgroundColor: 'var(--status-hard-bg)',
+        borderColor: 'var(--status-hard-border)',
+      },
+    };
+  }
+  if (weak) {
+    return {
+      label: 'Review · Weak',
+      style: {
+        color: 'var(--status-again-fg)',
+        backgroundColor: 'var(--status-again-bg)',
+        borderColor: 'var(--status-again-border)',
+      },
+    };
+  }
+  return {
+    label: 'Review',
+    style: {
+      color: 'var(--status-good-fg)',
+      backgroundColor: 'var(--status-good-bg)',
+      borderColor: 'var(--status-good-border)',
+    },
+  };
 }
 
 function renderStatusBadge(stats: DayPackStats) {
@@ -62,6 +119,7 @@ type PackFilter = 'all' | 'in-progress' | 'not-started' | 'mastered';
 const PACKS_PER_PAGE = 24;
 
 export function DayPackGrid({
+  language,
   level,
   dayPacks,
   levelCards,
@@ -69,27 +127,93 @@ export function DayPackGrid({
   onDrillDay,
   onOpenQuickAdd,
   onOpenBulkImport,
+  onDataMutated,
 }: DayPackGridProps) {
   const [statusFilter, setStatusFilter] = useState<PackFilter>('all');
   const [daySearch, setDaySearch] = useState('');
   const [page, setPage] = useState(1);
+  const [previewPackId, setPreviewPackId] = useState<string | null>(null);
+  const [speakingCardId, setSpeakingCardId] = useState<string | null>(null);
+  const [togglingBookmarkId, setTogglingBookmarkId] = useState<string | null>(null);
 
-  const packStatsList = useMemo(() => {
-    const cardsByPackId = new Map<string, Card[]>();
+  const {
+    isSupported: audioSupported,
+    isSpeaking,
+    speak,
+    stop: stopAudio,
+  } = useAudioTts();
+
+  useEffect(() => {
+    return () => {
+      stopAudio();
+    };
+  }, [stopAudio]);
+
+  const cardsByPackId = useMemo(() => {
+    const map = new Map<string, Card[]>();
     for (const card of levelCards) {
-      const bucket = cardsByPackId.get(card.dayPackId);
+      const bucket = map.get(card.dayPackId);
       if (bucket) {
         bucket.push(card);
       } else {
-        cardsByPackId.set(card.dayPackId, [card]);
+        map.set(card.dayPackId, [card]);
       }
     }
+    return map;
+  }, [levelCards]);
 
+  const packStatsList = useMemo(() => {
     const sortedPacks = [...dayPacks].sort((a, b) => a.dayNumber - b.dayNumber);
     return sortedPacks.map((pack) =>
       computeDayPackStats(pack, cardsByPackId.get(pack.id) ?? [], latestRatings),
     );
-  }, [dayPacks, levelCards, latestRatings]);
+  }, [dayPacks, cardsByPackId, latestRatings]);
+
+  const previewStats = useMemo(
+    () =>
+      previewPackId
+        ? (packStatsList.find((item) => item.dayPack.id === previewPackId) ?? null)
+        : null,
+    [packStatsList, previewPackId],
+  );
+
+  const previewCards = useMemo(
+    () => (previewStats ? (cardsByPackId.get(previewStats.dayPack.id) ?? []) : []),
+    [previewStats, cardsByPackId],
+  );
+
+  const canSpeak = Boolean(audioSupported && language?.ttsLang);
+
+  const handleClosePreview = () => {
+    stopAudio();
+    setSpeakingCardId(null);
+    setPreviewPackId(null);
+  };
+
+  const handleSpeakPreviewCard = (card: Card) => {
+    if (!canSpeak || !language?.ttsLang) return;
+    if (isSpeaking && speakingCardId === card.id) {
+      stopAudio();
+      setSpeakingCardId(null);
+      return;
+    }
+    setSpeakingCardId(card.id);
+    speak(card.word, language.ttsLang, {
+      rate: 1,
+      voiceURI: language.preferredVoiceURI,
+    });
+  };
+
+  const handleTogglePreviewBookmark = async (card: Card) => {
+    if (!onDataMutated || togglingBookmarkId === card.id) return;
+    setTogglingBookmarkId(card.id);
+    try {
+      await toggleCardBookmark(card.id);
+      await onDataMutated();
+    } finally {
+      setTogglingBookmarkId(null);
+    }
+  };
 
   const summary = useMemo(() => {
     let totalCards = 0;
@@ -145,7 +269,7 @@ export function DayPackGrid({
     return (
       <section
         aria-label="ชุดคำศัพท์รายวันว่าง"
-        className="flex flex-col items-center gap-4 rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-12 text-center"
+        className="liquid-glass-card flex flex-col items-center gap-4 rounded-[var(--radius-lg)] px-6 py-12 text-center"
       >
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)]">
           <IconLayers size={22} />
@@ -186,43 +310,21 @@ export function DayPackGrid({
 
   return (
     <div className="flex flex-col gap-4">
-      {/* Header summary & quick actions */}
-      <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-0.5">
-          <p className="m-0 text-sm font-semibold text-[var(--ink-primary)]">
-            ชุดคำศัพท์รายวัน · {level.label}
-          </p>
-          <p className="m-0 text-xs text-[var(--ink-secondary)] tabular-nums">
-            {packStatsList.length} ชุด · {summary.totalCards} คำ · แม่นแล้ว{' '}
-            {summary.totalMastered}/{summary.totalCards} · ถึงกำหนด {summary.totalDue} ·
-            ยังไม่แม่น {summary.totalWeak}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onOpenQuickAdd()}
-            className="tactile-press inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]"
-          >
-            <IconPlus size={14} />
-            <span>เพิ่มคำศัพท์</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenBulkImport}
-            className="tactile-press inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
-          >
-            <IconUpload size={14} />
-            <span>นำเข้าชุดคำศัพท์</span>
-          </button>
-        </div>
+      {/* Header summary */}
+      <div className="liquid-glass-card flex flex-col gap-1 rounded-[var(--radius-md)] px-4 py-3">
+        <p className="m-0 text-sm font-semibold text-[var(--ink-primary)]">
+          ชุดคำศัพท์รายวัน · {level.label}
+        </p>
+        <p className="m-0 text-xs text-[var(--ink-secondary)] tabular-nums">
+          {packStatsList.length} ชุด · {summary.totalCards} คำ · แม่นแล้ว{' '}
+          {summary.totalMastered}/{summary.totalCards} · ถึงกำหนด {summary.totalDue} ·
+          ยังไม่แม่น {summary.totalWeak}
+        </p>
       </div>
 
       {/* Filter & Jump bar (scales cleanly for levels with 50–300 Day Packs) */}
       {packStatsList.length > 6 && (
-        <div className="flex flex-col gap-2.5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="liquid-glass-card flex flex-col gap-2.5 rounded-[var(--radius-md)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="กรองชุดรายวันตามสถานะ">
             {(
               [
@@ -291,7 +393,7 @@ export function DayPackGrid({
 
       {/* 1px Hairline Grid of Day Packs */}
       {visiblePacks.length === 0 ? (
-        <div className="flex flex-col items-center gap-2 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-10 text-center">
+        <div className="liquid-glass-card flex flex-col items-center gap-2 rounded-[var(--radius-md)] px-5 py-10 text-center">
           <p className="m-0 text-sm font-medium text-[var(--ink-primary)]">
             ไม่พบชุดรายวันที่ตรงกับตัวกรอง
           </p>
@@ -326,7 +428,7 @@ export function DayPackGrid({
             <article
               key={dayPack.id}
               style={{ '--stagger-index': Math.min(idx, 8) } as React.CSSProperties}
-              className="stagger-item card-hover-lift flex min-w-0 flex-col justify-between gap-4 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 hover:border-[var(--border-strong)]"
+              className="liquid-glass-card stagger-item card-hover-lift flex min-w-0 flex-col justify-between gap-4 rounded-[var(--radius-md)] p-4 hover:border-[var(--border-strong)]"
             >
               {/* Top header */}
               <div className="space-y-3">
@@ -397,15 +499,29 @@ export function DayPackGrid({
 
               {/* Action buttons */}
               <div className="flex flex-col gap-2 border-t border-[var(--border-hairline)] pt-3">
-                <button
-                  type="button"
-                  disabled={!hasAnyWords}
-                  onClick={() => onDrillDay(dayPack.id, 'all')}
-                  className="tactile-press inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-3 py-1.5 text-xs font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45 tabular-nums"
-                >
-                  <IconLayers size={14} />
-                  <span>ฝึกทั้งชุด ({stats.totalCards})</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={!hasAnyWords}
+                    onClick={() => onDrillDay(dayPack.id, 'all')}
+                    className="tactile-press inline-flex min-h-[38px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-3 py-1.5 text-xs font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45 tabular-nums"
+                  >
+                    <IconLayers size={14} />
+                    <span>ฝึกทั้งชุด ({stats.totalCards})</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={!hasAnyWords}
+                    onClick={() => setPreviewPackId(dayPack.id)}
+                    aria-label={`ดูคำศัพท์ใน Day ${dayPack.dayNumber}`}
+                    title={`ดูรายการคำศัพท์ทั้งหมดใน Day ${dayPack.dayNumber}`}
+                    className="tactile-press inline-flex min-h-[38px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] disabled:cursor-not-allowed disabled:opacity-45"
+                  >
+                    <IconEye size={14} />
+                    <span>ดูคำศัพท์</span>
+                  </button>
+                </div>
 
                 <button
                   type="button"
@@ -418,7 +534,7 @@ export function DayPackGrid({
                   }
                   className={`tactile-press inline-flex min-h-[38px] w-full items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border px-3 py-1.5 text-xs font-medium tabular-nums ${
                     hasWeakWords
-                      ? 'border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
+                      ? 'cursor-pointer border-[var(--border-strong)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
                       : 'cursor-not-allowed border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-hint)] opacity-60'
                   }`}
                 >
@@ -440,7 +556,7 @@ export function DayPackGrid({
       {totalPages > 1 && (
         <nav
           aria-label="เปลี่ยนหน้าชุดคำศัพท์รายวัน"
-          className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-2.5 text-xs"
+          className="liquid-glass-card flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-md)] px-4 py-2.5 text-xs"
         >
           <span className="tabular-nums text-[var(--ink-secondary)]">
             แสดง Day {pageStart + 1}–{Math.min(pageStart + PACKS_PER_PAGE, filteredPacks.length)} จาก{' '}
@@ -470,6 +586,162 @@ export function DayPackGrid({
           </div>
         </nav>
       )}
+
+      {/* Day Pack Preview Drawer */}
+      <Drawer
+        open={previewStats !== null}
+        onClose={handleClosePreview}
+        title={
+          previewStats
+            ? `Day ${previewStats.dayPack.dayNumber}${previewStats.dayPack.title ? ` — ${previewStats.dayPack.title}` : ''}`
+            : 'รายการคำศัพท์'
+        }
+        subtitle={
+          previewStats
+            ? `${level.label} · ${previewStats.totalCards} คำ · แม่นแล้ว ${previewStats.masteredCount}/${previewStats.totalCards}`
+            : undefined
+        }
+        widthClassName="w-full max-w-[480px]"
+      >
+        {previewStats && (
+          <div className="flex min-w-0 flex-col gap-4 pb-2">
+            {previewCards.length === 0 ? (
+              <p className="m-0 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-4 py-6 text-center text-sm text-[var(--ink-secondary)]">
+                ยังไม่มีคำศัพท์ในชุดรายวันนี้
+              </p>
+            ) : (
+              <ul className="m-0 list-none divide-y divide-[var(--border-hairline)] rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-0">
+                {previewCards.map((card) => {
+                  const lastRating = latestRatings[card.id];
+                  const weak = isWeakCard(card.srs, lastRating);
+                  const badge = getCardStatusBadge(card.srs.state, weak);
+                  const isCardSpeaking = isSpeaking && speakingCardId === card.id;
+                  const isBookmarked = Boolean(card.bookmarked);
+
+                  return (
+                    <li
+                      key={card.id}
+                      className="flex items-start justify-between gap-3 px-3.5 py-3 transition-colors hover:bg-[var(--bg-hover)]"
+                    >
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                          <span className="break-words text-base font-semibold text-[var(--ink-primary)]">
+                            {card.word}
+                          </span>
+                          {card.reading && (
+                            <span className="break-words text-xs text-[var(--ink-secondary)]">
+                              {card.reading}
+                            </span>
+                          )}
+                          {card.pos && (
+                            <span className="rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 text-[11px] text-[var(--ink-secondary)]">
+                              {card.pos}
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="m-0 break-words text-sm text-[var(--ink-primary)]">
+                          {card.meaning}
+                        </p>
+
+                        <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                          <span
+                            className="inline-flex items-center rounded-[4px] border px-2 py-0.5 text-[11px] font-medium"
+                            style={badge.style}
+                          >
+                            {badge.label}
+                          </span>
+                          {card.note && card.note.trim().length > 0 && (
+                            <span
+                              title={card.note}
+                              className="inline-flex max-w-[220px] items-center gap-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 text-[11px] text-[var(--ink-secondary)]"
+                            >
+                              <IconNote size={11} className="shrink-0 text-[var(--accent-primary)]" />
+                              <span className="truncate">{card.note}</span>
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 items-center gap-1">
+                        {onDataMutated && (
+                          <button
+                            type="button"
+                            disabled={togglingBookmarkId === card.id}
+                            onClick={() => void handleTogglePreviewBookmark(card)}
+                            aria-pressed={isBookmarked}
+                            aria-label={
+                              isBookmarked
+                                ? `เลิกปักหมุดคำศัพท์ ${card.word}`
+                                : `ปักหมุดคำศัพท์ ${card.word}`
+                            }
+                            title={isBookmarked ? 'เลิกปักหมุด' : 'ปักหมุดคำศัพท์'}
+                            className={`tactile-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border transition-colors disabled:opacity-50 ${
+                              isBookmarked
+                                ? 'border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] text-[var(--action-orange)]'
+                                : 'border-transparent text-[var(--ink-hint)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface-alt)] hover:text-[var(--ink-primary)]'
+                            }`}
+                          >
+                            <IconStar size={15} filled={isBookmarked} />
+                          </button>
+                        )}
+
+                        {canSpeak && (
+                          <button
+                            type="button"
+                            onClick={() => handleSpeakPreviewCard(card)}
+                            aria-label={`ฟังเสียงคำศัพท์ ${card.word}`}
+                            title="ฟังเสียงออกเสียง"
+                            className={`tactile-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border transition-colors ${
+                              isCardSpeaking
+                                ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                                : 'border-transparent text-[var(--ink-secondary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface-alt)] hover:text-[var(--ink-primary)]'
+                            }`}
+                          >
+                            {isCardSpeaking ? <AudioEqualizer size="sm" /> : <IconVolume size={15} />}
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+
+            {/* Bottom CTA Buttons */}
+            <div className="flex flex-col gap-2 border-t border-[var(--border-hairline)] pt-4">
+              <button
+                type="button"
+                disabled={previewStats.totalCards === 0}
+                onClick={() => {
+                  const targetId = previewStats.dayPack.id;
+                  handleClosePreview();
+                  onDrillDay(targetId, 'all');
+                }}
+                className="tactile-press inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--btn-primary-bg)] px-4 py-2 text-sm font-medium text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)] disabled:cursor-not-allowed disabled:opacity-45 tabular-nums"
+              >
+                <IconLayers size={16} />
+                <span>ฝึกทั้งชุดนี้ ({previewStats.totalCards})</span>
+              </button>
+
+              {previewStats.weakCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const targetId = previewStats.dayPack.id;
+                    handleClosePreview();
+                    onDrillDay(targetId, 'weak');
+                  }}
+                  className="tactile-press inline-flex min-h-[40px] w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--bg-surface-alt)] px-4 py-2 text-sm font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] tabular-nums"
+                >
+                  <IconTarget size={16} />
+                  <span>ซ่อมคำที่ยังไม่แม่น ({previewStats.weakCount})</span>
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+      </Drawer>
     </div>
   );
 }

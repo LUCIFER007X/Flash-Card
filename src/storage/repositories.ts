@@ -78,7 +78,7 @@ export async function getCardsByLanguage(
 
 export async function getSettings(database: FlashcardDB = db): Promise<UserSettings> {
   const found = await database.settings.get('default');
-  return found ?? { ...DEFAULT_USER_SETTINGS };
+  return found ? { ...DEFAULT_USER_SETTINGS, ...found } : { ...DEFAULT_USER_SETTINGS };
 }
 
 export async function updateSettings(
@@ -89,6 +89,10 @@ export async function updateSettings(
   const next: UserSettings = { ...current, ...patch, id: 'default' };
   await database.settings.put(next);
   return next;
+}
+
+export async function getAllReviewLogs(database: FlashcardDB = db): Promise<ReviewLog[]> {
+  return database.reviewLogs.orderBy('reviewedAt').toArray();
 }
 
 export async function getLatestRatingsByLevel(
@@ -263,7 +267,21 @@ export async function bulkImportCards(
 
 export async function updateCard(
   cardId: string,
-  patch: Partial<Pick<Card, 'word' | 'reading' | 'pos' | 'meaning' | 'example' | 'exampleTrans' | 'dayPackId' | 'levelId'>>,
+  patch: Partial<
+    Pick<
+      Card,
+      | 'word'
+      | 'reading'
+      | 'pos'
+      | 'meaning'
+      | 'example'
+      | 'exampleTrans'
+      | 'dayPackId'
+      | 'levelId'
+      | 'bookmarked'
+      | 'note'
+    >
+  >,
   database: FlashcardDB = db,
 ): Promise<Card | null> {
   const existing = await database.cards.get(cardId);
@@ -273,6 +291,42 @@ export async function updateCard(
   const updated: Card = {
     ...existing,
     ...patch,
+    updatedAt: Date.now(),
+  };
+  await database.cards.put(updated);
+  return updated;
+}
+
+export async function toggleCardBookmark(
+  cardId: string,
+  database: FlashcardDB = db,
+): Promise<Card | undefined> {
+  const existing = await database.cards.get(cardId);
+  if (!existing) {
+    return undefined;
+  }
+  const updated: Card = {
+    ...existing,
+    bookmarked: !existing.bookmarked,
+    updatedAt: Date.now(),
+  };
+  await database.cards.put(updated);
+  return updated;
+}
+
+export async function updateCardNote(
+  cardId: string,
+  note: string,
+  database: FlashcardDB = db,
+): Promise<Card | undefined> {
+  const existing = await database.cards.get(cardId);
+  if (!existing) {
+    return undefined;
+  }
+  const trimmed = note.trim();
+  const updated: Card = {
+    ...existing,
+    note: trimmed.length > 0 ? trimmed : undefined,
     updatedAt: Date.now(),
   };
   await database.cards.put(updated);

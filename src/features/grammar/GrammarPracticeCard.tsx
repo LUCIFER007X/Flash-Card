@@ -8,6 +8,7 @@ import {
   type FormEvent,
   type MouseEvent,
 } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
 import {
   IconAlertCircle,
   IconCheckCircle,
@@ -83,16 +84,6 @@ const RATING_CONFIGS: readonly RatingButtonConfig[] = [
     borderVar: 'var(--status-easy-border)',
   },
 ];
-
-function AudioEqualizer() {
-  return (
-    <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-    </span>
-  );
-}
 
 interface GrammarRatingBarProps {
   point: GrammarPoint;
@@ -302,7 +293,7 @@ function FlipPracticeInner({
           <div
             aria-hidden={isFlipped}
             onClick={handleFlip}
-            className="card-face-front flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-front)] p-5 sm:min-h-[360px] sm:p-7"
+            className="card-face-front liquid-glass-card surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] p-5 sm:min-h-[360px] sm:p-7"
           >
             {/* Top metadata */}
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -382,7 +373,7 @@ function FlipPracticeInner({
           <div
             aria-hidden={!isFlipped}
             onClick={handleFlip}
-            className="card-face-back flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-back)] p-5 sm:min-h-[360px] sm:p-7"
+            className="card-face-back liquid-glass-card surface-card flex min-h-[320px] cursor-pointer flex-col justify-between rounded-[var(--radius-lg)] p-5 sm:min-h-[360px] sm:p-7"
           >
             {/* Top row */}
             <div className="flex flex-wrap items-start justify-between gap-2">
@@ -691,7 +682,7 @@ function ClozePracticeInner({
   return (
     <div className="flex w-full min-w-0 flex-col gap-4">
       <div
-        className={`w-full rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-card-front)] p-5 sm:p-7 ${
+        className={`liquid-glass-card w-full rounded-[var(--radius-lg)] p-5 sm:p-7 ${
           isShaking ? 'animate-typing-shake' : ''
         }`}
       >

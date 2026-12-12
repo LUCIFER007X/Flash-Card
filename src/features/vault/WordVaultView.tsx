@@ -1,14 +1,16 @@
 import { useMemo, useRef, useState } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
   IconCheck,
   IconDatabase,
-  IconDownload,
   IconEdit,
+  IconNote,
   IconPlus,
   IconRefresh,
   IconSearch,
+  IconStar,
   IconTrash,
   IconUpload,
   IconVolume,
@@ -24,7 +26,7 @@ import type {
   RatingValue,
 } from '@/domain/types';
 import { useAudioTts } from '@/hooks/useAudioTts';
-import { deleteCard, updateCard } from '@/storage/repositories';
+import { deleteCard, toggleCardBookmark, updateCard } from '@/storage/repositories';
 
 export interface WordVaultViewProps {
   language: Language;
@@ -35,15 +37,15 @@ export interface WordVaultViewProps {
   latestRatingsByLevel: Record<string, Record<string, RatingValue>>;
   onOpenQuickAdd: (dayPackId?: string) => void;
   onOpenBulkImport: () => void;
-  onOpenBackup: () => void;
   onDataMutated: () => Promise<void>;
 }
 
 type ScopeFilter = 'level' | 'all';
-type StatusFilter = 'all' | 'New' | 'Learning' | 'Review' | 'Weak';
+type StatusFilter = 'all' | 'Bookmarked' | 'New' | 'Learning' | 'Review' | 'Weak';
 
 const STATUS_PILLS: ReadonlyArray<{ id: StatusFilter; label: string }> = [
   { id: 'all', label: 'ทั้งหมด' },
+  { id: 'Bookmarked', label: 'ปักหมุด' },
   { id: 'New', label: 'New' },
   { id: 'Learning', label: 'Learning' },
   { id: 'Review', label: 'Review' },
@@ -115,6 +117,7 @@ function EditCardForm({
   const [meaning, setMeaning] = useState(card.meaning);
   const [example, setExample] = useState(card.example);
   const [exampleTrans, setExampleTrans] = useState(card.exampleTrans);
+  const [note, setNote] = useState(card.note ?? '');
   const [dayPackId, setDayPackId] = useState(card.dayPackId);
   const [error, setError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -137,6 +140,7 @@ function EditCardForm({
     setError(null);
     setIsSaving(true);
     try {
+      const trimmedNote = note.trim();
       await updateCard(card.id, {
         word: trimmedWord,
         reading: reading.trim(),
@@ -144,6 +148,7 @@ function EditCardForm({
         meaning: trimmedMeaning,
         example: example.trim(),
         exampleTrans: exampleTrans.trim(),
+        note: trimmedNote.length > 0 ? trimmedNote : undefined,
         dayPackId,
       });
       await onSaved();
@@ -292,6 +297,24 @@ function EditCardForm({
         />
       </div>
 
+      <div className="flex flex-col gap-1.5">
+        <label
+          htmlFor="edit-card-note"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-secondary)]"
+        >
+          <IconNote size={13} />
+          <span>โน้ตช่วยจำส่วนตัว</span>
+        </label>
+        <textarea
+          id="edit-card-note"
+          rows={2}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="จดทริคช่วยจำ รากศัพท์ หรือข้อควรระวัง..."
+          className="w-full resize-y rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-hint)]"
+        />
+      </div>
+
       <div className="flex items-center justify-end gap-2 border-t border-[var(--border-hairline)] pt-4">
         <button
           type="button"
@@ -329,7 +352,6 @@ export function WordVaultView({
   latestRatingsByLevel,
   onOpenQuickAdd,
   onOpenBulkImport,
-  onOpenBackup,
   onDataMutated,
 }: WordVaultViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -340,6 +362,7 @@ export function WordVaultView({
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [togglingBookmarkId, setTogglingBookmarkId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [speakingCardId, setSpeakingCardId] = useState<string | null>(null);
 
@@ -416,6 +439,7 @@ export function WordVaultView({
   const statusCounts = useMemo(() => {
     const counts: Record<StatusFilter, number> = {
       all: scopedCards.length,
+      Bookmarked: 0,
       New: 0,
       Learning: 0,
       Review: 0,
@@ -424,6 +448,9 @@ export function WordVaultView({
 
     for (const card of scopedCards) {
       const lastRating = latestRatingsByLevel[card.levelId]?.[card.id];
+      if (card.bookmarked) {
+        counts.Bookmarked += 1;
+      }
       if (card.srs.state === 'New') {
         counts.New += 1;
       } else if (card.srs.state === 'Learning' || card.srs.state === 'Relearning') {
@@ -443,6 +470,9 @@ export function WordVaultView({
 
     return scopedCards.filter((card) => {
       const lastRating = latestRatingsByLevel[card.levelId]?.[card.id];
+      if (statusFilter === 'Bookmarked' && !card.bookmarked) {
+        return false;
+      }
       if (statusFilter === 'New' && card.srs.state !== 'New') {
         return false;
       }
@@ -468,7 +498,8 @@ export function WordVaultView({
         card.word.toLowerCase().includes(normalizedQuery) ||
         card.reading.toLowerCase().includes(normalizedQuery) ||
         card.meaning.toLowerCase().includes(normalizedQuery) ||
-        card.example.toLowerCase().includes(normalizedQuery)
+        card.example.toLowerCase().includes(normalizedQuery) ||
+        (card.note?.toLowerCase().includes(normalizedQuery) ?? false)
       );
     });
   }, [scopedCards, latestRatingsByLevel, statusFilter, searchQuery]);
@@ -499,6 +530,20 @@ export function WordVaultView({
     searchInputRef.current?.focus();
   }
 
+  async function handleToggleBookmark(card: Card) {
+    if (togglingBookmarkId === card.id) return;
+    setActionError(null);
+    setTogglingBookmarkId(card.id);
+    try {
+      await toggleCardBookmark(card.id);
+      await onDataMutated();
+    } catch {
+      setActionError('ไม่สามารถอัปเดตสถานะปักหมุดได้ กรุณาลองใหม่อีกครั้ง');
+    } finally {
+      setTogglingBookmarkId(null);
+    }
+  }
+
   async function handleConfirmDelete(cardId: string) {
     setActionError(null);
     setDeletingId(cardId);
@@ -523,7 +568,7 @@ export function WordVaultView({
   return (
     <section aria-label="คลังคำศัพท์" className="flex min-w-0 flex-col gap-4">
       {/* Top Action & Search Toolbar */}
-      <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 sm:p-4">
+      <div className="liquid-glass-card flex flex-col gap-3 rounded-[var(--radius-md)] p-3 sm:p-4">
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
           {/* Stable instant search input */}
           <div className="relative min-w-0 flex-1 lg:max-w-md">
@@ -582,15 +627,6 @@ export function WordVaultView({
             >
               <IconUpload size={15} />
               <span>นำเข้า TSV/CSV</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onOpenBackup}
-              className="tactile-press inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]"
-            >
-              <IconDownload size={15} />
-              <span>สำรอง / ส่งออก</span>
             </button>
           </div>
         </div>
@@ -696,7 +732,7 @@ export function WordVaultView({
                     setPage(1);
                   }}
                   aria-pressed={active}
-                  className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors"
                   style={
                     active
                       ? {
@@ -711,6 +747,13 @@ export function WordVaultView({
                         }
                   }
                 >
+                  {pill.id === 'Bookmarked' && (
+                    <IconStar
+                      size={12}
+                      filled={active || statusCounts.Bookmarked > 0}
+                      className={active ? 'text-[var(--accent-primary)]' : 'text-[var(--action-orange)]'}
+                    />
+                  )}
                   <span>{pill.label}</span>
                   <span className="tabular-nums opacity-80">{statusCounts[pill.id]}</span>
                 </button>
@@ -758,7 +801,7 @@ export function WordVaultView({
 
       {/* Results Area: Empty States or Table/List */}
       {filteredCards.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-12 text-center">
+        <div className="liquid-glass-card flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] px-5 py-12 text-center">
           <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)]">
             <IconDatabase size={18} />
           </div>
@@ -819,7 +862,7 @@ export function WordVaultView({
       ) : (
         <div
           key={`vault-list-${scope}-${statusFilter}-${safePage}`}
-          className="view-enter overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+          className="liquid-glass-card view-enter overflow-hidden rounded-[var(--radius-md)]"
         >
           {/* Desktop Hairline Table (>= 768px) */}
           <div className="hidden md:block">
@@ -838,7 +881,7 @@ export function WordVaultView({
                   <th scope="col" className="w-32 px-4 py-2.5">
                     สถานะ
                   </th>
-                  <th scope="col" className="w-36 px-4 py-2.5 text-right">
+                  <th scope="col" className="w-40 px-4 py-2.5 text-right">
                     จัดการ
                   </th>
                 </tr>
@@ -879,6 +922,15 @@ export function WordVaultView({
                         {card.example && (
                           <p className="mt-1 line-clamp-1 max-w-[46ch] text-xs text-[var(--ink-hint)]">
                             {card.example}
+                          </p>
+                        )}
+                        {card.note && card.note.trim().length > 0 && (
+                          <p
+                            title={card.note}
+                            className="mt-1 inline-flex max-w-[46ch] items-center gap-1 rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-1.5 py-0.5 text-[11px] text-[var(--ink-secondary)]"
+                          >
+                            <IconNote size={11} className="shrink-0 text-[var(--accent-primary)]" />
+                            <span className="truncate">{card.note}</span>
                           </p>
                         )}
                       </td>
@@ -925,6 +977,25 @@ export function WordVaultView({
                           </div>
                         ) : (
                           <div className="inline-flex items-center justify-end gap-1">
+                            <button
+                              type="button"
+                              disabled={togglingBookmarkId === card.id}
+                              onClick={() => void handleToggleBookmark(card)}
+                              aria-pressed={Boolean(card.bookmarked)}
+                              aria-label={
+                                card.bookmarked
+                                  ? `เลิกปักหมุดคำศัพท์ ${card.word}`
+                                  : `ปักหมุดคำศัพท์ ${card.word}`
+                              }
+                              title={card.bookmarked ? 'เลิกปักหมุด' : 'ปักหมุดคำศัพท์'}
+                              className={`tactile-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border transition-colors disabled:opacity-50 ${
+                                card.bookmarked
+                                  ? 'border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] text-[var(--action-orange)]'
+                                  : 'border-transparent text-[var(--ink-hint)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] hover:text-[var(--ink-primary)]'
+                              }`}
+                            >
+                              <IconStar size={15} filled={Boolean(card.bookmarked)} />
+                            </button>
                             {audioSupported && (
                               <button
                                 type="button"
@@ -938,14 +1009,7 @@ export function WordVaultView({
                                 }`}
                               >
                                 {isSpeaking && speakingCardId === card.id ? (
-                                  <span
-                                    className="inline-flex h-3 items-end gap-[2px]"
-                                    aria-hidden="true"
-                                  >
-                                    <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
-                                    <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
-                                    <span className="eq-bar h-3 w-[2px] rounded-full bg-current" />
-                                  </span>
+                                  <AudioEqualizer size="sm" />
                                 ) : (
                                   <IconVolume size={15} />
                                 )}
@@ -1027,6 +1091,13 @@ export function WordVaultView({
                     <p className="break-words text-xs text-[var(--ink-hint)]">{card.example}</p>
                   )}
 
+                  {card.note && card.note.trim().length > 0 && (
+                    <p className="m-0 inline-flex max-w-full items-center gap-1 self-start rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 py-0.5 text-xs text-[var(--ink-secondary)]">
+                      <IconNote size={12} className="shrink-0 text-[var(--accent-primary)]" />
+                      <span className="line-clamp-1 break-words">{card.note}</span>
+                    </p>
+                  )}
+
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                     <span className="inline-flex items-center rounded-[4px] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2 py-0.5 text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
                       {lv?.label ?? card.levelId} · Day {pack?.dayNumber ?? '—'}
@@ -1057,7 +1128,25 @@ export function WordVaultView({
                         </button>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          disabled={togglingBookmarkId === card.id}
+                          onClick={() => void handleToggleBookmark(card)}
+                          aria-pressed={Boolean(card.bookmarked)}
+                          aria-label={
+                            card.bookmarked
+                              ? `เลิกปักหมุดคำศัพท์ ${card.word}`
+                              : `ปักหมุดคำศัพท์ ${card.word}`
+                          }
+                          className={`tactile-press inline-flex cursor-pointer items-center justify-center rounded-[var(--radius-sm)] border px-2 py-1 text-xs font-medium transition-colors disabled:opacity-50 ${
+                            card.bookmarked
+                              ? 'border-[var(--status-hard-border)] bg-[var(--status-hard-bg)] text-[var(--action-orange)]'
+                              : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-hint)] hover:text-[var(--ink-primary)]'
+                          }`}
+                        >
+                          <IconStar size={13} filled={Boolean(card.bookmarked)} />
+                        </button>
                         {audioSupported && (
                           <button
                             type="button"
@@ -1069,7 +1158,11 @@ export function WordVaultView({
                                 : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-primary)] hover:bg-[var(--bg-hover)]'
                             }`}
                           >
-                            <IconVolume size={13} />
+                            {isSpeaking && speakingCardId === card.id ? (
+                              <AudioEqualizer size="sm" />
+                            ) : (
+                              <IconVolume size={13} />
+                            )}
                             <span>{isSpeaking && speakingCardId === card.id ? 'หยุด' : 'ฟังเสียง'}</span>
                           </button>
                         )}

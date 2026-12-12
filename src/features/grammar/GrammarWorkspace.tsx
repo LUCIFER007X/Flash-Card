@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, useState, type FormEvent } from 'react';
+import { AudioEqualizer } from '@/components/AudioEqualizer';
 import { Drawer } from '@/components/Drawer';
 import {
   IconAlertCircle,
@@ -118,16 +119,6 @@ function prefersReducedMotion(): boolean {
     return false;
   }
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-function AudioEqualizer() {
-  return (
-    <span className="inline-flex h-3.5 items-end gap-[2px]" aria-hidden="true">
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-      <span className="eq-bar h-3.5 w-[2.5px] rounded-full bg-current" />
-    </span>
-  );
 }
 
 interface AddGrammarFormProps {
@@ -840,7 +831,7 @@ function GrammarWorkspaceInner({
       className="flex min-w-0 flex-col gap-4"
     >
       {/* Top Summary & Mode Switcher Bar */}
-      <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3.5">
+      <div className="liquid-glass-card flex flex-col gap-3 rounded-[var(--radius-md)] px-4 py-3.5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[var(--ink-secondary)] tabular-nums">
@@ -926,7 +917,7 @@ function GrammarWorkspaceInner({
       {activeTab === 'library' ? (
         <div key="grammar-library" className="view-slide-backward flex min-w-0 flex-col gap-4">
           {/* Search + Add + Status Filter Toolbar */}
-          <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-3 sm:p-4">
+          <div className="liquid-glass-card flex flex-col gap-3 rounded-[var(--radius-md)] p-3 sm:p-4">
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
               {/* Stable instant search input */}
               <div className="relative min-w-0 flex-1 sm:max-w-md">
@@ -1033,7 +1024,7 @@ function GrammarWorkspaceInner({
 
           {/* Empty State or Hairline List */}
           {filteredPoints.length === 0 ? (
-            <div className="flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-12 text-center">
+            <div className="liquid-glass-card flex flex-col items-center justify-center gap-3 rounded-[var(--radius-md)] px-5 py-12 text-center">
               <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-secondary)]">
                 <IconBookOpen size={18} />
               </div>
@@ -1079,7 +1070,7 @@ function GrammarWorkspaceInner({
               )}
             </div>
           ) : (
-            <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+            <div className="liquid-glass-card overflow-hidden rounded-[var(--radius-md)]">
               <ul className="m-0 list-none divide-y divide-[var(--border-hairline)] p-0">
                 {visiblePoints.map((point) => {
                   const statusMeta = GRAMMAR_STATUS_META[point.status];
@@ -1216,7 +1207,7 @@ function GrammarWorkspaceInner({
         /* PRACTICE MODE */
         <div key="grammar-practice" className="view-slide-forward mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-4">
           {/* Practice Controls Toolbar */}
-          <div className="flex flex-col gap-3 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 py-3">
+          <div className="liquid-glass-card flex flex-col gap-3 rounded-[var(--radius-md)] px-4 py-3">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
               {/* Scope Selector or Focused Single-Point Banner */}
               {focusedPoint ? (
@@ -1398,7 +1389,7 @@ function GrammarWorkspaceInner({
           {practiceTotalCount === 0 ? (
             <section
               aria-label="ไม่มีหัวข้อสำหรับฝึก"
-              className="flex flex-col items-center gap-4 rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-6 py-10 text-center sm:py-12"
+              className="liquid-glass-card flex flex-col items-center gap-4 rounded-[var(--radius-lg)] px-6 py-10 text-center sm:py-12"
             >
               <span
                 className="inline-flex h-12 w-12 items-center justify-center rounded-[var(--radius-md)] border"
@@ -1466,7 +1457,7 @@ function GrammarWorkspaceInner({
           ) : isPracticeComplete ? (
             <section
               aria-label="สรุปผลการฝึกไวยากรณ์"
-              className="w-full rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8"
+              className="liquid-glass-card w-full rounded-[var(--radius-lg)] p-6 sm:p-8"
             >
               <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-3">

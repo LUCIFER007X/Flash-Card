@@ -2,9 +2,9 @@ export type CardSrsStateName = 'New' | 'Learning' | 'Review' | 'Relearning';
 
 export type RatingValue = 1 | 2 | 3 | 4;
 
-export type StudyMode = 'flip' | 'type';
+export type StudyMode = 'flip' | 'type' | 'listen';
 
-export type ThemeName = 'kanso-light' | 'mono-dark';
+export type ThemeName = 'kanso-light' | 'mono-dark' | 'apple-warm' | 'apple-emerald';
 
 export type StudyDirection = 'word-first' | 'meaning-first';
 
@@ -63,6 +63,8 @@ export interface Card {
   example: string; // Native sentence
   exampleTrans: string; // Thai translation
   srs: CardSrsState;
+  bookmarked?: boolean;
+  note?: string;
   createdAt: number;
   updatedAt: number;
 }
@@ -117,6 +119,7 @@ export interface UserSettings {
   maxReviewsPerDay: number; // default 20
   autoPlayAudio: boolean; // default false
   studyDirection: StudyDirection;
+  shaderEnabled?: boolean; // default true
   lastBackupAt?: number;
   syncedCatalogLevels?: Record<string, number>;
   syncedGrammarLevels?: Record<string, number>;
@@ -200,4 +203,5 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   maxReviewsPerDay: 20,
   autoPlayAudio: false,
   studyDirection: 'word-first',
+  shaderEnabled: true,
 };

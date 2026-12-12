@@ -10,12 +10,14 @@ export interface UseThemeResult {
 const THEME_STORAGE_KEY = 'flashcard-theme';
 
 const THEME_COLOR_MAP: Record<ThemeName, string> = {
-  'kanso-light': '#F7F4EE',
-  'mono-dark': '#11100E',
+  'kanso-light': '#F5F7FB',
+  'mono-dark': '#05070D',
+  'apple-warm': '#FAF4EB',
+  'apple-emerald': '#F1F7F4',
 };
 
 function isValidTheme(value: string | null): value is ThemeName {
-  return value === 'kanso-light' || value === 'mono-dark';
+  return value !== null && Object.prototype.hasOwnProperty.call(THEME_COLOR_MAP, value);
 }
 
 function readCachedTheme(): ThemeName | null {
@@ -37,7 +39,7 @@ function applyThemeToDocument(theme: ThemeName): void {
 
   document.documentElement.dataset.theme = theme;
 
-  const themeColor = THEME_COLOR_MAP[theme];
+  const themeColor = THEME_COLOR_MAP[theme] ?? THEME_COLOR_MAP['kanso-light'];
   let metaThemeColor = document.querySelector<HTMLMetaElement>(
     'meta[name="theme-color"]',
   );
@@ -69,7 +71,7 @@ export function useTheme(initialTheme?: ThemeName): UseThemeResult {
 
   const toggleTheme = useCallback(() => {
     setThemeState((current) =>
-      current === 'kanso-light' ? 'mono-dark' : 'kanso-light',
+      current === 'mono-dark' ? 'kanso-light' : 'mono-dark',
     );
   }, []);
 

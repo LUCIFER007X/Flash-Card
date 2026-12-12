@@ -1,7 +1,6 @@
 import type { Language, ThemeName } from '../../domain/types';
 import {
   IconChevronRight,
-  IconDatabase,
   IconLayers,
   IconMoon,
   IconSettings,
@@ -17,7 +16,6 @@ export interface SidebarProps {
   selectedLevelId: string;
   onSelectLanguage: (languageId: string) => void;
   onSelectLevel: (languageId: string, levelId: string) => void;
-  onOpenBackup: () => void;
   onOpenSettings: () => void;
   needsBackupReminder: boolean;
   theme: ThemeName;
@@ -31,7 +29,6 @@ export function Sidebar({
   selectedLevelId,
   onSelectLanguage,
   onSelectLevel,
-  onOpenBackup,
   onOpenSettings,
   needsBackupReminder,
   theme,
@@ -42,7 +39,7 @@ export function Sidebar({
   return (
     <aside
       aria-label="เมนูภาษาและระดับ"
-      className="apple-glass hidden md:flex md:sticky md:top-0 md:h-screen w-[252px] shrink-0 flex-col border-r border-[var(--border-hairline)] bg-[var(--bg-sidebar)] text-[var(--ink-primary)]"
+      className="liquid-glass !border-y-0 !border-l-0 hidden md:flex md:sticky md:top-0 md:h-screen w-[252px] shrink-0 flex-col text-[var(--ink-primary)]"
     >
       <div className="flex items-center gap-2.5 px-4 pt-4 pb-3.5">
         <span
@@ -213,39 +210,13 @@ export function Sidebar({
         </ul>
       </nav>
 
-      <div className="space-y-1.5 border-t border-[var(--border-hairline)] p-2.5">
-        <button
-          type="button"
-          onClick={onOpenBackup}
-          aria-label={
-            needsBackupReminder
-              ? 'สำรองข้อมูล .json / .tsv (แนะนำให้สำรองข้อมูล)'
-              : 'สำรองข้อมูล .json / .tsv'
-          }
-          title={
-            needsBackupReminder
-              ? 'แนะนำให้สำรองข้อมูลล่าสุด (.json / .tsv)'
-              : 'นำเข้าและส่งออกข้อมูล (.json / .tsv)'
-          }
-          className="tactile-press flex w-full cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-2 text-left text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
-        >
-          <IconDatabase size={15} />
-          <span className="min-w-0 flex-1 truncate">
-            สำรองข้อมูล .json / .tsv
-          </span>
-          {needsBackupReminder ? (
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 shrink-0 rounded-full bg-[var(--status-hard-fg)]"
-            />
-          ) : null}
-        </button>
-
+      <div className="border-t border-[var(--border-hairline)] p-2.5">
         <div className="grid grid-cols-2 gap-1.5">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
+            title={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
             className="tactile-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
           >
             {isDark ? <IconSun size={15} /> : <IconMoon size={15} />}
@@ -255,11 +226,26 @@ export function Sidebar({
           <button
             type="button"
             onClick={onOpenSettings}
-            aria-label="เปิดการตั้งค่า"
-            className="tactile-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+            aria-label={
+              needsBackupReminder
+                ? 'เปิดการตั้งค่า (แนะนำให้สำรองข้อมูล)'
+                : 'เปิดการตั้งค่า'
+            }
+            title={
+              needsBackupReminder
+                ? 'เปิดการตั้งค่า · แนะนำให้สำรองข้อมูลล่าสุด'
+                : 'เปิดการตั้งค่า'
+            }
+            className="tactile-press relative inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
           >
             <IconSettings size={15} />
             <span className="truncate">ตั้งค่า</span>
+            {needsBackupReminder ? (
+              <span
+                aria-hidden="true"
+                className="h-2 w-2 shrink-0 rounded-full bg-[var(--action-orange)]"
+              />
+            ) : null}
           </button>
         </div>
       </div>

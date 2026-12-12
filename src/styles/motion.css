@@ -1,17 +1,43 @@
 /* ==========================================================================
-   Motion & Chromium Anti-Blur Rules
-   Reference: docs/DESIGN_SPEC.md Section 3 + Hallmark Motion Language
+   Motion, Liquid Glass Materials & Chromium Anti-Blur Rules
    ========================================================================== */
 
-/* Elevated tactile Apple card surface (hairline + ambient shadow + top sheen) */
+/* Authentic Apple Liquid Glass Utility Classes */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+}
+
+.liquid-glass-card {
+  background: var(--glass-bg-strong);
+  backdrop-filter: saturate(190%) blur(26px);
+  -webkit-backdrop-filter: saturate(190%) blur(26px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+}
+
+.liquid-glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: saturate(200%) blur(20px);
+  -webkit-backdrop-filter: saturate(200%) blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--pill-shadow), var(--glass-specular);
+}
+
+/* Elevated tactile Apple card surface (Liquid Glass rim & ambient depth) */
 .surface-card {
-  box-shadow: var(--surface-shadow), var(--surface-inset);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
 }
 
 /* Apple Frosted Translucent Glass Material (Sidebar & Sticky Bars) */
 .apple-glass {
-  backdrop-filter: saturate(180%) blur(24px);
-  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
 }
 
 /* 3D Card Flip (Zero Layout Shift via CSS Grid 1/1 stacking) */
@@ -42,7 +68,18 @@
   min-width: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  box-shadow: var(--surface-shadow), var(--surface-inset);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+}
+
+/* Prevent Chromium backdrop-filter from flattening preserve-3d during 3D card flip */
+.card-face-front.surface-card,
+.card-face-back.surface-card,
+.card-face-front.liquid-glass-card,
+.card-face-back.liquid-glass-card,
+.card-face-front.liquid-glass,
+.card-face-back.liquid-glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .card-face-back {
@@ -171,8 +208,8 @@
   left: 0;
   pointer-events: none;
   border-radius: calc(var(--radius-sm) - 1px);
-  border: 0.5px solid var(--border-hairline);
-  background-color: var(--bg-surface);
+  border: 0.5px solid var(--glass-border);
+  background-color: var(--glass-bg-strong);
   box-shadow: var(--pill-shadow);
   transition:
     transform 260ms var(--ease-spring),

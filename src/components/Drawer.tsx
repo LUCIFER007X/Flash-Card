@@ -86,7 +86,7 @@ export function Drawer({
   return createPortal(
     <div className="fixed inset-0 z-50 flex justify-end">
       <div
-        className={`fixed inset-0 bg-black/38 backdrop-blur-[8px] ${
+        className={`fixed inset-0 bg-black/32 backdrop-blur-[10px] ${
           isExiting ? 'drawer-backdrop-exit' : 'drawer-backdrop-enter'
         }`}
         aria-hidden="true"
@@ -100,10 +100,13 @@ export function Drawer({
         aria-labelledby={titleId}
         aria-describedby={subtitle ? subtitleId : undefined}
         tabIndex={-1}
-        className={`relative z-10 flex h-full flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--ink-primary)] sm:rounded-l-[16px] ${
+        className={`liquid-glass-card relative z-10 flex h-full flex-col border-0 border-l border-l-[var(--glass-border)] text-[var(--ink-primary)] sm:rounded-l-[22px] ${
           isExiting ? 'drawer-panel-exit' : 'drawer-panel-enter'
         } ${widthClassName}`.trim()}
-        style={{ boxShadow: '-16px 0 48px rgba(0, 0, 0, 0.22)' }}
+        style={{
+          boxShadow:
+            '-18px 0 52px rgba(0, 0, 0, 0.22), inset 1px 0 0 rgba(255, 255, 255, 0.22)',
+        }}
       >
         <header className="flex items-start justify-between gap-3 border-b border-[var(--border-hairline)] px-5 py-4">
           <div className="min-w-0 flex-1">
