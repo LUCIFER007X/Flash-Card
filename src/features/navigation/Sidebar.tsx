@@ -1,12 +1,15 @@
 import type { Language, ThemeName } from '../../domain/types';
 import {
   IconChevronRight,
+  IconCloud,
   IconLayers,
+  IconLogOut,
   IconMoon,
   IconSettings,
   IconSun,
 } from '../../components/Icons';
 import { ProgressBar } from '../../components/ProgressBar';
+import type { CloudSyncState } from '../../hooks/useAuth';
 import type { LevelSummary } from './types';
 
 export interface SidebarProps {
@@ -20,6 +23,10 @@ export interface SidebarProps {
   needsBackupReminder: boolean;
   theme: ThemeName;
   onToggleTheme: () => void;
+  userEmail?: string;
+  syncState?: CloudSyncState;
+  onSyncNow?: () => void;
+  onSignOut?: () => void;
 }
 
 export function Sidebar({
@@ -33,6 +40,10 @@ export function Sidebar({
   needsBackupReminder,
   theme,
   onToggleTheme,
+  userEmail,
+  syncState,
+  onSyncNow,
+  onSignOut,
 }: SidebarProps) {
   const isDark = theme === 'mono-dark';
 
@@ -210,7 +221,51 @@ export function Sidebar({
         </ul>
       </nav>
 
-      <div className="border-t border-[var(--border-hairline)] p-2.5">
+      <div className="space-y-2 border-t border-[var(--border-hairline)] p-2.5">
+        {userEmail && (
+          <div className="flex items-center justify-between gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5">
+            <button
+              type="button"
+              onClick={onSyncNow}
+              disabled={syncState === 'syncing'}
+              title={
+                syncState === 'syncing'
+                  ? 'กำลังซิงก์ข้อมูล...'
+                  : syncState === 'offline'
+                    ? 'ออฟไลน์ — คลิกเพื่อลองซิงก์'
+                    : syncState === 'error'
+                      ? 'ซิงก์ไม่สำเร็จ — คลิกเพื่อลองใหม่'
+                      : 'ซิงก์ข้อมูลข้ามเครื่องแล้ว — คลิกเพื่อซิงก์ทันที'
+              }
+              className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 text-left text-xs text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] disabled:opacity-60"
+            >
+              <IconCloud
+                size={13}
+                className={
+                  syncState === 'syncing'
+                    ? 'shrink-0 animate-pulse text-[var(--accent-primary)]'
+                    : syncState === 'error'
+                      ? 'shrink-0 text-[var(--status-again-fg)]'
+                      : syncState === 'synced'
+                        ? 'shrink-0 text-[var(--status-good-fg)]'
+                        : 'shrink-0 text-[var(--ink-hint)]'
+                }
+              />
+              <span className="truncate">{userEmail}</span>
+            </button>
+            {onSignOut && (
+              <button
+                type="button"
+                onClick={onSignOut}
+                aria-label="ออกจากระบบ"
+                title="ออกจากระบบ"
+                className="tactile-press inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[var(--ink-hint)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+              >
+                <IconLogOut size={13} />
+              </button>
+            )}
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-1.5">
           <button
             type="button"

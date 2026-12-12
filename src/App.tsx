@@ -32,6 +32,7 @@ import {
   type ThemeName,
   type UserSettings,
 } from '@/domain/types';
+import { AuthScreen } from '@/features/auth/AuthScreen';
 import { MobileTopBar } from '@/features/navigation/MobileTopBar';
 import { Sidebar } from '@/features/navigation/Sidebar';
 import type { LevelSummary } from '@/features/navigation/types';
@@ -39,6 +40,7 @@ import {
   StudyWorkspace,
   type StudySessionSource,
 } from '@/features/study/StudyWorkspace';
+import { useAuth } from '@/hooks/useAuth';
 
 const DayPackGrid = lazy(() =>
   import('@/features/days/DayPackGrid').then((m) => ({ default: m.DayPackGrid })),
@@ -312,6 +314,17 @@ export function App() {
     [setTheme],
   );
 
+  const auth = useAuth({
+    onSynced: async () => {
+      await refreshData();
+    },
+  });
+
+  const handleDataMutated = useCallback(async () => {
+    await refreshData();
+    auth.scheduleSync();
+  }, [refreshData, auth]);
+
   useEffect(() => {
     let active = true;
     (async () => {
@@ -555,8 +568,9 @@ export function App() {
       }
       const next = await updateSettings(patch, db);
       setSnapshot((prev) => (prev ? { ...prev, settings: next } : prev));
+      auth.scheduleSync();
     },
-    [setTheme],
+    [setTheme, auth],
   );
 
   const handleToggleTheme = useCallback(() => {
@@ -568,9 +582,9 @@ export function App() {
   const handleUpdateLanguageVoice = useCallback(
     async (languageId: string, voiceURI: string | undefined) => {
       await updateLanguageVoice(languageId, voiceURI, db);
-      await refreshData();
+      await handleDataMutated();
     },
-    [refreshData],
+    [handleDataMutated],
   );
 
   const handleAddCustomLanguage = useCallback(
@@ -584,8 +598,9 @@ export function App() {
       }
       setSessionSource({ type: 'daily' });
       await refreshData(language.id);
+      auth.scheduleSync();
     },
-    [refreshData],
+    [refreshData, auth],
   );
 
   const handleDrillDay = useCallback((dayPackId: string, mode: 'all' | 'weak') => {
@@ -594,7 +609,7 @@ export function App() {
     setActiveTab('study');
   }, []);
 
-  if (loading) {
+  if (loading || auth.loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--bg-canvas)] text-[var(--ink-secondary)]">
         <div className="flex items-center gap-2.5 rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-5 py-3 text-sm">
@@ -602,6 +617,18 @@ export function App() {
           <span>กำลังเตรียมคลังคำศัพท์ในเครื่อง...</span>
         </div>
       </div>
+    );
+  }
+
+  if (auth.configured && !auth.user) {
+    return (
+      <AuthScreen
+        theme={theme}
+        shaderEnabled={settings.shaderEnabled ?? true}
+        onToggleTheme={handleToggleTheme}
+        onSignIn={auth.signIn}
+        onSignUp={auth.signUp}
+      />
     );
   }
 
@@ -651,6 +678,10 @@ export function App() {
           needsBackupReminder={needsBackupReminder}
           theme={theme}
           onToggleTheme={handleToggleTheme}
+          userEmail={auth.user?.email}
+          syncState={auth.syncState}
+          onSyncNow={() => void auth.syncNow()}
+          onSignOut={() => void auth.signOut()}
         />
 
         {/* Mobile Compact Top Bar + Horizontal Level Strip */}
@@ -857,7 +888,7 @@ export function App() {
                     ? () => handleSelectLevel(selectedLanguage.id, nextLevel.id)
                     : undefined
                 }
-                onDataMutated={refreshData}
+                onDataMutated={handleDataMutated}
                 onUpdateSettings={handleUpdateSettings}
               />
             )}
@@ -879,7 +910,7 @@ export function App() {
                   onDrillDay={handleDrillDay}
                   onOpenQuickAdd={openQuickAddDrawer}
                   onOpenBulkImport={openBulkImportDrawer}
-                  onDataMutated={refreshData}
+                  onDataMutated={handleDataMutated}
                 />
               </Suspense>
             )}
@@ -908,7 +939,7 @@ export function App() {
                   language={selectedLanguage}
                   level={selectedLevel}
                   grammarPoints={currentLevelGrammarPoints}
-                  onDataMutated={refreshData}
+                  onDataMutated={handleDataMutated}
                 />
               </Suspense>
             )}
@@ -930,7 +961,7 @@ export function App() {
                   latestRatingsByLevel={latestRatingsByLevel}
                   onOpenQuickAdd={openQuickAddDrawer}
                   onOpenBulkImport={openBulkImportDrawer}
-                  onDataMutated={refreshData}
+                  onDataMutated={handleDataMutated}
                 />
               </Suspense>
             )}
@@ -1034,7 +1065,7 @@ export function App() {
             dayPacksByLevel={dayPacksByLevel}
             defaultDayPackId={quickAddState.dayPackId}
             wordsPerDayPack={settings.wordsPerDayPack}
-            onCreated={refreshData}
+            onCreated={handleDataMutated}
           />
         )}
 
@@ -1047,7 +1078,7 @@ export function App() {
             existingDayPacks={currentLevelDayPacks}
             existingCardCountsByPackId={currentLevelCardCountsByPackId}
             wordsPerDayPack={settings.wordsPerDayPack}
-            onImported={refreshData}
+            onImported={handleDataMutated}
           />
         )}
 
@@ -1058,8 +1089,8 @@ export function App() {
             currentLevel={selectedLevel}
             currentLevelCards={currentLevelCards}
             lastBackupAt={settings.lastBackupAt}
-            onRestored={refreshData}
-            onExported={refreshData}
+            onRestored={handleDataMutated}
+            onExported={handleDataMutated}
           />
         )}
 
@@ -1075,6 +1106,15 @@ export function App() {
             onOpenBackup={() => {
               setSettingsOpen(false);
               openBackupDrawer();
+            }}
+            userEmail={auth.user?.email}
+            syncState={auth.syncState}
+            lastSyncedAt={auth.lastSyncedAt}
+            syncError={auth.syncError}
+            onSyncNow={() => void auth.syncNow()}
+            onSignOut={() => {
+              setSettingsOpen(false);
+              void auth.signOut();
             }}
           />
         )}

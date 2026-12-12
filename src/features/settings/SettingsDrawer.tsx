@@ -5,9 +5,12 @@ import {
   IconAlertCircle,
   IconCheck,
   IconChevronDown,
+  IconCloud,
   IconDownload,
+  IconLogOut,
   IconMoon,
   IconPlus,
+  IconRefresh,
   IconSliders,
   IconSun,
   IconVolume,
@@ -24,6 +27,7 @@ import type {
   ThemeName,
   UserSettings,
 } from '@/domain/types';
+import type { CloudSyncState } from '@/hooks/useAuth';
 import { CLOUD_VOICE_URI, useAudioTts } from '@/hooks/useAudioTts';
 import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 
@@ -39,6 +43,12 @@ export interface SettingsDrawerProps {
   ) => Promise<void>;
   onAddCustomLanguage: (language: Language, levels: Level[]) => Promise<void>;
   onOpenBackup: () => void;
+  userEmail?: string;
+  syncState?: CloudSyncState;
+  lastSyncedAt?: number | null;
+  syncError?: string | null;
+  onSyncNow?: () => void;
+  onSignOut?: () => void;
 }
 
 type SettingsTab = 'appearance' | 'study' | 'audio' | 'data';
@@ -302,6 +312,12 @@ export function SettingsDrawer({
   onUpdateLanguageVoice,
   onAddCustomLanguage,
   onOpenBackup,
+  userEmail,
+  syncState,
+  lastSyncedAt,
+  syncError,
+  onSyncNow,
+  onSignOut,
 }: SettingsDrawerProps) {
   const idPrefix = useId();
   const {
@@ -1040,6 +1056,55 @@ export function SettingsDrawer({
         {/* TAB 4: Languages & Backup */}
         {activeTab === 'data' && (
           <div key="tab-data" className={`${tabDirection} space-y-4`}>
+            {/* Account & Cloud Sync Card */}
+            {userEmail && (
+              <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex items-center gap-1.5 text-sm font-semibold text-[var(--ink-primary)]">
+                      <IconCloud size={15} className="shrink-0 text-[var(--accent-primary)]" />
+                      <span className="truncate">{userEmail}</span>
+                    </div>
+                    <p className="text-xs text-[var(--ink-secondary)]">
+                      {syncState === 'syncing'
+                        ? 'กำลังซิงก์ข้อมูลข้ามเครื่อง...'
+                        : syncState === 'offline'
+                          ? 'ออฟไลน์ — จะซิงก์อัตโนมัติเมื่อกลับมาออนไลน์'
+                          : syncState === 'error'
+                            ? `ซิงก์ไม่สำเร็จ: ${syncError ?? 'ลองใหม่อีกครั้ง'}`
+                            : lastSyncedAt
+                              ? `ซิงก์ล่าสุดเมื่อ ${formatBackupTimestamp(lastSyncedAt)}`
+                              : 'เชื่อมต่อซิงก์ข้ามเครื่องแล้ว'}
+                    </p>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    {onSyncNow && (
+                      <button
+                        type="button"
+                        disabled={syncState === 'syncing'}
+                        onClick={onSyncNow}
+                        className="tactile-press inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-hover)] disabled:opacity-50"
+                      >
+                        <IconRefresh size={13} />
+                        <span>ซิงก์ตอนนี้</span>
+                      </button>
+                    )}
+                    {onSignOut && (
+                      <button
+                        type="button"
+                        onClick={onSignOut}
+                        className="tactile-press inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--status-again-border)] bg-[var(--status-again-bg)] px-3 py-1.5 text-xs font-medium text-[var(--status-again-fg)] hover:opacity-90"
+                      >
+                        <IconLogOut size={13} />
+                        <span>ออกจากระบบ</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* Backup Status Card */}
             <div className="rounded-[var(--radius-md)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] p-4">
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
