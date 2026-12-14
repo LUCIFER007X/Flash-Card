@@ -319,11 +319,12 @@ export function App() {
       await refreshData();
     },
   });
+  const { scheduleSync } = auth;
 
   const handleDataMutated = useCallback(async () => {
     await refreshData();
-    auth.scheduleSync();
-  }, [refreshData, auth]);
+    scheduleSync();
+  }, [refreshData, scheduleSync]);
 
   useEffect(() => {
     let active = true;
@@ -568,9 +569,9 @@ export function App() {
       }
       const next = await updateSettings(patch, db);
       setSnapshot((prev) => (prev ? { ...prev, settings: next } : prev));
-      auth.scheduleSync();
+      scheduleSync();
     },
-    [setTheme, auth],
+    [setTheme, scheduleSync],
   );
 
   const handleToggleTheme = useCallback(() => {
@@ -598,9 +599,9 @@ export function App() {
       }
       setSessionSource({ type: 'daily' });
       await refreshData(language.id);
-      auth.scheduleSync();
+      scheduleSync();
     },
-    [refreshData, auth],
+    [refreshData, scheduleSync],
   );
 
   const handleDrillDay = useCallback((dayPackId: string, mode: 'all' | 'weak') => {

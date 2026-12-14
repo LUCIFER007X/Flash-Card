@@ -64,13 +64,18 @@ export function useAuth(options: UseAuthOptions = {}): UseAuthResult {
   const onSyncedRef = useRef(options.onSynced);
   const debounceTimerRef = useRef<number | null>(null);
   const inFlightRef = useRef(false);
+  const pendingSyncRef = useRef(false);
 
   useEffect(() => {
     onSyncedRef.current = options.onSynced;
   }, [options.onSynced]);
 
   const runSync = useCallback(async (userId: string) => {
-    if (!supabase || inFlightRef.current) {
+    if (!supabase) {
+      return;
+    }
+    if (inFlightRef.current) {
+      pendingSyncRef.current = true;
       return;
     }
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
@@ -79,14 +84,18 @@ export function useAuth(options: UseAuthOptions = {}): UseAuthResult {
     }
 
     inFlightRef.current = true;
-    setSyncState('syncing');
-    setSyncError(null);
     try {
-      const { syncedAt } = await syncWithCloud(userId);
-      setLastSyncedAt(syncedAt);
-      setSyncState('synced');
-      await onSyncedRef.current?.();
+      do {
+        pendingSyncRef.current = false;
+        setSyncState('syncing');
+        setSyncError(null);
+        const { syncedAt } = await syncWithCloud(userId);
+        setLastSyncedAt(syncedAt);
+        setSyncState('synced');
+        await onSyncedRef.current?.();
+      } while (pendingSyncRef.current && userRef.current?.id === userId);
     } catch (err) {
+      pendingSyncRef.current = false;
       const offline = typeof navigator !== 'undefined' && !navigator.onLine;
       setSyncState(offline ? 'offline' : 'error');
       setSyncError(
@@ -209,12 +218,17 @@ export function useAuth(options: UseAuthOptions = {}): UseAuthResult {
 
   const signOut = useCallback(async () => {
     if (!supabase) return;
+    const hadPending = debounceTimerRef.current !== null || pendingSyncRef.current;
     if (debounceTimerRef.current !== null) {
       window.clearTimeout(debounceTimerRef.current);
       debounceTimerRef.current = null;
     }
+    pendingSyncRef.current = false;
+    if (hadPending && userRef.current) {
+      await runSync(userRef.current.id).catch(() => {});
+    }
     await supabase.auth.signOut();
-  }, []);
+  }, [runSync]);
 
   return {
     configured: isSupabaseConfigured,

@@ -86,7 +86,12 @@ export async function updateSettings(
   database: FlashcardDB = db,
 ): Promise<UserSettings> {
   const current = await getSettings(database);
-  const next: UserSettings = { ...current, ...patch, id: 'default' };
+  const next: UserSettings = {
+    ...current,
+    ...patch,
+    updatedAt: patch.updatedAt ?? Date.now(),
+    id: 'default',
+  };
   await database.settings.put(next);
   return next;
 }
@@ -361,7 +366,11 @@ export async function updateLanguageVoice(
   preferredVoiceURI: string | undefined,
   database: FlashcardDB = db,
 ): Promise<void> {
-  await database.languages.update(languageId, { preferredVoiceURI });
+  await database.transaction('rw', database.languages, database.settings, async () => {
+    await database.languages.update(languageId, { preferredVoiceURI });
+    const current = await getSettings(database);
+    await database.settings.put({ ...current, updatedAt: Date.now(), id: 'default' });
+  });
 }
 
 export async function getGrammarByLevel(

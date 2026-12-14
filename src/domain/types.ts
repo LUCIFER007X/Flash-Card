@@ -121,6 +121,7 @@ export interface UserSettings {
   studyDirection: StudyDirection;
   shaderEnabled?: boolean; // default true
   lastBackupAt?: number;
+  updatedAt?: number;
   syncedCatalogLevels?: Record<string, number>;
   syncedGrammarLevels?: Record<string, number>;
 }

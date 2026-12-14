@@ -10,7 +10,11 @@ import {
 } from '@/domain/types';
 import { db, type FlashcardDB } from './db';
 import { getSettings } from './repositories';
-import { STARTER_LANGUAGES, STARTER_LEVELS } from './seed';
+import {
+  seedDatabaseIfEmpty,
+  STARTER_LANGUAGES,
+  STARTER_LEVELS,
+} from './seed';
 import { supabase } from './supabase';
 
 export interface CloudSyncPayload {
@@ -124,14 +128,26 @@ export async function mergeCloudSyncPayload(
       database.settings,
     ],
     async () => {
+      const localSettings = await getSettings(database);
+      const localSettingsUpdatedAt = localSettings.updatedAt ?? 0;
+      const remoteSettingsUpdatedAt =
+        payload.settings?.updatedAt ?? payload.updatedAt ?? 0;
+      const remoteSettingsNewer = remoteSettingsUpdatedAt > localSettingsUpdatedAt;
+
       if (Array.isArray(payload.customLanguages) && payload.customLanguages.length > 0) {
         await database.languages.bulkPut(payload.customLanguages);
       }
 
-      if (payload.languageVoices && typeof payload.languageVoices === 'object') {
-        for (const [langId, voiceURI] of Object.entries(payload.languageVoices)) {
-          if (voiceURI) {
-            await database.languages.update(langId, { preferredVoiceURI: voiceURI });
+      if (
+        remoteSettingsNewer &&
+        payload.languageVoices &&
+        typeof payload.languageVoices === 'object'
+      ) {
+        const allLangs = await database.languages.toArray();
+        for (const lang of allLangs) {
+          const nextVoice = payload.languageVoices[lang.id];
+          if (lang.preferredVoiceURI !== nextVoice) {
+            await database.languages.update(lang.id, { preferredVoiceURI: nextVoice });
           }
         }
       }
@@ -190,12 +206,16 @@ export async function mergeCloudSyncPayload(
         }
       }
 
-      if (payload.settings && typeof payload.settings === 'object') {
-        const localSettings = await getSettings(database);
+      if (
+        remoteSettingsNewer &&
+        payload.settings &&
+        typeof payload.settings === 'object'
+      ) {
         await database.settings.put({
           ...DEFAULT_USER_SETTINGS,
           ...localSettings,
           ...payload.settings,
+          updatedAt: remoteSettingsUpdatedAt,
           id: 'default',
           // Always preserve local catalog/grammar sync watermarks for this device.
           syncedCatalogLevels: localSettings.syncedCatalogLevels,
@@ -213,6 +233,9 @@ export async function syncWithCloud(
   if (!supabase) {
     throw new Error('ยังไม่ได้ตั้งค่า Supabase');
   }
+
+  // Ensure starter languages/levels exist before merging cloud custom data on a fresh device.
+  await seedDatabaseIfEmpty(database);
 
   const { data: row, error: pullError } = await supabase
     .from('user_sync_state')
