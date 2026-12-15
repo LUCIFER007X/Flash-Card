@@ -78,6 +78,20 @@ export function buildDrillDayQueue(input: BuildDrillDayQueueInput): Card[] {
   return selectWeakCardsInPack(ordered, lastRatingByCardId);
 }
 
+export function shuffleItems<T>(
+  items: readonly T[],
+  random: () => number = Math.random,
+): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    const tmp = copy[i]!;
+    copy[i] = copy[j]!;
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
 export interface CheckTypedAnswerInput {
   input: string;
   expected: string;

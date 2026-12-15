@@ -18,7 +18,7 @@ export interface MobileTopBarProps {
   onOpenSettings: () => void;
   needsBackupReminder?: boolean;
   theme: ThemeName;
-  onToggleTheme: () => void;
+  onToggleTheme: (originEl?: HTMLElement | null) => void;
 }
 
 export function MobileTopBar({
@@ -79,7 +79,7 @@ export function MobileTopBar({
         <div className="flex shrink-0 items-center gap-1.5">
           <button
             type="button"
-            onClick={onToggleTheme}
+            onClick={(e) => onToggleTheme(e.currentTarget)}
             aria-label={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
             className="tactile-press inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
           >

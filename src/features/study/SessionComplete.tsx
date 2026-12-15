@@ -1,10 +1,13 @@
+import { CelebrationConfetti } from '@/components/CelebrationConfetti';
 import {
   IconCheckCircle,
   IconChevronRight,
   IconLayers,
   IconRefresh,
+  IconShuffle,
   IconUndo,
 } from '@/components/Icons';
+import { NumberTicker } from '@/components/NumberTicker';
 import type { RatingValue } from '@/domain/types';
 
 export interface SessionCompleteProps {
@@ -16,6 +19,7 @@ export interface SessionCompleteProps {
   remainingDailyCount?: number;
   onUndoLast: () => void;
   onRepeatSession: () => void;
+  onShuffleRepeatSession?: () => void;
   onContinueDailyQueue?: () => void;
   onOpenDayPacks: () => void;
   onSelectNextLevel?: () => void;
@@ -67,6 +71,7 @@ export function SessionComplete({
   remainingDailyCount = 0,
   onUndoLast,
   onRepeatSession,
+  onShuffleRepeatSession,
   onContinueDailyQueue,
   onOpenDayPacks,
   onSelectNextLevel,
@@ -74,8 +79,9 @@ export function SessionComplete({
   return (
     <section
       aria-label="สรุปผลการทบทวน"
-      className="w-full rounded-[var(--radius-lg)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 sm:p-8"
+      className="liquid-glass-card w-full rounded-[var(--radius-lg)] p-6 sm:p-8"
     >
+      <CelebrationConfetti />
       {/* Header */}
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-start gap-3">
@@ -101,7 +107,7 @@ export function SessionComplete({
 
         <div className="flex items-baseline gap-1.5">
           <span className="text-3xl font-semibold text-[var(--ink-primary)] tabular-nums">
-            {reviewedCount}
+            <NumberTicker value={reviewedCount} />
           </span>
           <span className="text-sm text-[var(--ink-secondary)]">คำที่ทบทวน</span>
         </div>
@@ -150,7 +156,7 @@ export function SessionComplete({
         <button
           type="button"
           onClick={onRepeatSession}
-          className={`tactile-press inline-flex min-h-[40px] items-center gap-2 rounded-[var(--radius-sm)] px-4 py-2 text-sm font-medium ${
+          className={`tactile-press inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-4 py-2 text-sm font-medium ${
             remainingDailyCount > 0 && onContinueDailyQueue
               ? 'border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] text-[var(--ink-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)]'
               : 'bg-[var(--btn-primary-bg)] text-[var(--btn-primary-fg)] hover:bg-[var(--btn-primary-hover)]'
@@ -159,6 +165,17 @@ export function SessionComplete({
           <IconRefresh size={16} />
           <span>ทบทวนรอบนี้ซ้ำ</span>
         </button>
+
+        {onShuffleRepeatSession && (
+          <button
+            type="button"
+            onClick={onShuffleRepeatSession}
+            className="tactile-press inline-flex min-h-[40px] cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--accent-border)] bg-[var(--accent-soft)] px-4 py-2 text-sm font-medium text-[var(--accent-primary)] hover:opacity-90"
+          >
+            <IconShuffle size={16} />
+            <span>สุ่มและทบทวนซ้ำ</span>
+          </button>
+        )}
 
         <button
           type="button"

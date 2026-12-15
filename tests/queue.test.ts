@@ -3,6 +3,7 @@ import {
   buildDailyRoutineQueue,
   buildDrillDayQueue,
   checkTypedAnswer,
+  shuffleItems,
 } from '@/domain/queue';
 import { createInitialSrsState } from '@/domain/srs';
 import type { Card, DayPack } from '@/domain/types';
@@ -160,5 +161,14 @@ describe('domain/queue', () => {
         acceptSegments: true,
       }).isCorrect,
     ).toBe(false);
+  });
+
+  it('shuffles items without mutating input or dropping elements', () => {
+    const source = ['a', 'b', 'c', 'd', 'e'];
+    const shuffled = shuffleItems(source, () => 0);
+    expect(source).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(shuffled).toHaveLength(source.length);
+    expect([...shuffled].sort()).toEqual(source);
+    expect(shuffled).not.toEqual(source);
   });
 });

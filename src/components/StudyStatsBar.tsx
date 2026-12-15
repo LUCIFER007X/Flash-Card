@@ -1,4 +1,5 @@
 import type { ActivityLevel, StudyStats } from '@/domain/stats';
+import { NumberTicker } from './NumberTicker';
 
 export interface StudyStatsBarProps {
   stats: StudyStats;
@@ -32,8 +33,6 @@ const BAR_STYLE_BY_LEVEL: Record<
 };
 
 export function StudyStatsBar({ stats, className = '' }: StudyStatsBarProps) {
-  const accuracyLabel =
-    stats.accuracy30d === null ? '—' : `${stats.accuracy30d}%`;
   const streakTooltip =
     stats.longestStreakDays > 0
       ? `ต่อเนื่องสูงสุด ${stats.longestStreakDays} วัน`
@@ -49,7 +48,7 @@ export function StudyStatsBar({ stats, className = '' }: StudyStatsBarProps) {
           <span>
             วันนี้{' '}
             <strong className="font-semibold tabular-nums text-[var(--ink-primary)]">
-              {stats.todayCount}
+              <NumberTicker value={stats.todayCount} />
             </strong>{' '}
             คำ
           </span>
@@ -59,7 +58,7 @@ export function StudyStatsBar({ stats, className = '' }: StudyStatsBarProps) {
           <span title={streakTooltip}>
             ต่อเนื่อง{' '}
             <strong className="font-semibold tabular-nums text-[var(--ink-primary)]">
-              {stats.currentStreakDays}
+              <NumberTicker value={stats.currentStreakDays} />
             </strong>{' '}
             วัน
           </span>
@@ -69,7 +68,13 @@ export function StudyStatsBar({ stats, className = '' }: StudyStatsBarProps) {
           <span title="อัตราตอบถูก (ดี / ง่าย) ในช่วง 30 วันที่ผ่านมา">
             แม่นยำ{' '}
             <strong className="font-semibold tabular-nums text-[var(--ink-primary)]">
-              {accuracyLabel}
+              {stats.accuracy30d === null ? (
+                '—'
+              ) : (
+                <>
+                  <NumberTicker value={stats.accuracy30d} />%
+                </>
+              )}
             </strong>
           </span>
         </div>

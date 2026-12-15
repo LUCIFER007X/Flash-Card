@@ -10,12 +10,17 @@ import {
   IconKeyboard,
   IconLayers,
   IconRotateCw,
+  IconShuffle,
   IconSwap,
   IconTarget,
 } from '@/components/Icons';
 import { ProgressBar } from '@/components/ProgressBar';
 import { StudyStatsBar } from '@/components/StudyStatsBar';
-import { buildDailyRoutineQueue, buildDrillDayQueue } from '@/domain/queue';
+import {
+  buildDailyRoutineQueue,
+  buildDrillDayQueue,
+  shuffleItems,
+} from '@/domain/queue';
 import { computeStudyStats } from '@/domain/stats';
 import type {
   Card,
@@ -216,6 +221,7 @@ function StudySessionInner({
   const [isCommitting, setIsCommitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [repeatNonce, setRepeatNonce] = useState(0);
+  const [isShuffled, setIsShuffled] = useState(false);
 
   const motionTimerRef = useRef<number | null>(null);
 
@@ -599,6 +605,57 @@ function StudySessionInner({
     }));
   };
 
+  const handleShuffleDeck = () => {
+    if (effectiveCardIds.length < 2 || isCommitting) {
+      return;
+    }
+    audio.stop();
+    setErrorMessage(null);
+    setIsFlipped(false);
+    setTypingRevealed(false);
+    setTypingRecommendedRating(null);
+    setListenRevealed(false);
+    setDeckMotion('enter');
+    scheduleMotionReset(250);
+    setIsShuffled(true);
+    setRepeatNonce((n) => n + 1);
+
+    setSession((prev) => {
+      const prefix = effectiveCardIds.slice(0, prev.currentIndex);
+      const remaining = effectiveCardIds.slice(prev.currentIndex);
+      const shuffledRemaining = shuffleItems(remaining);
+      return {
+        ...prev,
+        locked: true,
+        cardIds: [...prefix, ...shuffledRemaining],
+        backlogWarning: effectiveBacklogWarning,
+        totalDueReviewsAvailable: effectiveTotalDueAvailable,
+        dueReviewCount: effectiveDueCount,
+        newCardCount: effectiveNewCount,
+      };
+    });
+  };
+
+  const handleShuffleRepeatSession = () => {
+    audio.stop();
+    setErrorMessage(null);
+    setIsFlipped(false);
+    setTypingRevealed(false);
+    setTypingRecommendedRating(null);
+    setListenRevealed(false);
+    setDeckMotion('idle');
+    setIsShuffled(true);
+    setRepeatNonce((n) => n + 1);
+    setSession((prev) => ({
+      ...prev,
+      locked: effectiveCardIds.length > 0,
+      cardIds: shuffleItems(effectiveCardIds),
+      currentIndex: 0,
+      ratingCounts: { ...EMPTY_RATING_COUNTS },
+      undoStack: [],
+    }));
+  };
+
   const isAnswerVisible =
     studyMode === 'flip'
       ? isFlipped
@@ -787,11 +844,29 @@ function StudySessionInner({
               type="button"
               onClick={onToggleReading}
               aria-pressed={showReading}
-              className="tactile-press inline-flex min-h-[32px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+              className="tactile-press inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
             >
               {showReading ? <IconEyeOff size={14} /> : <IconEye size={14} />}
               <span>{showReading ? 'ซ่อนคำอ่าน' : 'แสดงคำอ่าน'}</span>
             </button>
+
+            {totalCount > 1 && !isSessionComplete && (
+              <button
+                type="button"
+                onClick={handleShuffleDeck}
+                disabled={isCommitting || totalCount - session.currentIndex < 2}
+                aria-pressed={isShuffled}
+                title="สุ่มลำดับคำศัพท์ที่เหลือในชุดนี้เพื่อทดสอบความจำจริง"
+                className={`tactile-press inline-flex min-h-[32px] cursor-pointer items-center gap-1.5 rounded-[var(--radius-sm)] border px-2.5 py-1 text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                  isShuffled
+                    ? 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-primary)]'
+                    : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]'
+                }`}
+              >
+                <IconShuffle size={14} />
+                <span>{isShuffled ? 'สุ่มใหม่' : 'สุ่มคำ'}</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -961,6 +1036,9 @@ function StudySessionInner({
             remainingDailyCount={remainingDailyAfterComplete}
             onUndoLast={() => void handleUndo()}
             onRepeatSession={handleRepeatSession}
+            onShuffleRepeatSession={
+              effectiveCardIds.length > 1 ? handleShuffleRepeatSession : undefined
+            }
             onContinueDailyQueue={
               remainingDailyAfterComplete > 0 ? onReloadFreshQueue : undefined
             }

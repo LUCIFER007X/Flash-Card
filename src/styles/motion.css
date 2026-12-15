@@ -435,6 +435,13 @@
   -moz-appearance: textfield;
 }
 
+/* Animated Theme Toggler (View Transitions radial reveal) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 /* Reduced Motion: cross-fade 140ms, disable slide/shake/equalizer */
 @media (prefers-reduced-motion: reduce) {
   .card-scene {

@@ -4,8 +4,6 @@ import {
   IconAlertCircle,
   IconCheck,
   IconCheckCircle,
-  IconEye,
-  IconEyeOff,
   IconNote,
   IconStar,
   IconVolume,
@@ -24,7 +22,7 @@ export interface TypingRecallCardProps {
   isSpeaking: boolean;
   activeRate: 1 | 0.7 | null;
   audioSupported: boolean;
-  onToggleReading: () => void;
+  onToggleReading?: () => void;
   onSpeak: (text: string, rate: 1 | 0.7) => void;
   onRevealedChange: (revealed: boolean, recommendedRating: RatingValue | null) => void;
   onQuickRate: (rating: RatingValue) => void;
@@ -44,7 +42,6 @@ export function TypingRecallCard({
   isSpeaking,
   activeRate,
   audioSupported,
-  onToggleReading,
   onSpeak,
   onRevealedChange,
   onQuickRate,
@@ -201,17 +198,6 @@ export function TypingRecallCard({
         </div>
 
         <div className="flex items-center gap-2">
-          {isPromptWord && hasReading && (
-            <button
-              type="button"
-              onClick={onToggleReading}
-              aria-pressed={showReading}
-              className="tactile-press inline-flex min-h-[32px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-            >
-              {showReading ? <IconEyeOff size={14} /> : <IconEye size={14} />}
-              <span>{showReading ? 'ซ่อนคำอ่าน' : 'แสดงคำอ่าน'}</span>
-            </button>
-          )}
           <span className="text-xs font-medium text-[var(--ink-hint)]">
             {isPromptWord ? 'พิมพ์ความหมาย' : 'พิมพ์คำศัพท์'}
           </span>
@@ -463,18 +449,6 @@ export function TypingRecallCard({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {hasReading && (
-                  <button
-                    type="button"
-                    onClick={onToggleReading}
-                    aria-pressed={showReading}
-                    className="tactile-press inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                  >
-                    {showReading ? <IconEyeOff size={14} /> : <IconEye size={14} />}
-                    <span>{showReading ? 'ซ่อนคำอ่าน' : 'แสดงคำอ่าน'}</span>
-                  </button>
-                )}
-
                 <button
                   type="button"
                   disabled={!audioSupported}

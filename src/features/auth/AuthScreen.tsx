@@ -15,7 +15,7 @@ import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
 export interface AuthScreenProps {
   theme: ThemeName;
   shaderEnabled: boolean;
-  onToggleTheme: () => void;
+  onToggleTheme: (originEl?: HTMLElement | null) => void;
   onSignIn: (email: string, password: string) => Promise<AuthResult>;
   onSignUp: (email: string, password: string) => Promise<AuthResult>;
 }
@@ -80,7 +80,7 @@ export function AuthScreen({
       <div className="fixed top-4 right-4 z-20">
         <button
           type="button"
-          onClick={onToggleTheme}
+          onClick={(e) => onToggleTheme(e.currentTarget)}
           aria-label={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
           className="liquid-glass-pill tactile-press inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-xs font-medium text-[var(--ink-primary)]"
         >

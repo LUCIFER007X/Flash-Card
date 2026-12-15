@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import type { ThemeName } from '../domain/types';
 
 export interface UseThemeResult {
@@ -51,6 +52,55 @@ function applyThemeToDocument(theme: ThemeName): void {
   metaThemeColor.content = themeColor;
 }
 
+export function runAnimatedThemeTransition(
+  originEl: HTMLElement | null | undefined,
+  applyTheme: () => void,
+): void {
+  if (
+    typeof document === 'undefined' ||
+    typeof window === 'undefined' ||
+    !('startViewTransition' in document) ||
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  ) {
+    applyTheme();
+    return;
+  }
+
+  const rect = originEl?.getBoundingClientRect();
+  const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+  const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+  const maxRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+
+  const transition = (
+    document as Document & {
+      startViewTransition: (cb: () => void) => { ready: Promise<void> };
+    }
+  ).startViewTransition(() => {
+    flushSync(() => {
+      applyTheme();
+    });
+  });
+
+  void transition.ready.then(() => {
+    document.documentElement.animate(
+      {
+        clipPath: [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${maxRadius}px at ${x}px ${y}px)`,
+        ],
+      },
+      {
+        duration: 420,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        pseudoElement: '::view-transition-new(root)',
+      },
+    );
+  });
+}
+
 export function useTheme(initialTheme?: ThemeName): UseThemeResult {
   const [theme, setThemeState] = useState<ThemeName>(
     () => readCachedTheme() ?? initialTheme ?? 'kanso-light',
@@ -66,6 +116,7 @@ export function useTheme(initialTheme?: ThemeName): UseThemeResult {
   }, [theme]);
 
   const setTheme = useCallback((next: ThemeName) => {
+    applyThemeToDocument(next);
     setThemeState(next);
   }, []);
 

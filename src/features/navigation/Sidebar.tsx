@@ -22,7 +22,7 @@ export interface SidebarProps {
   onOpenSettings: () => void;
   needsBackupReminder: boolean;
   theme: ThemeName;
-  onToggleTheme: () => void;
+  onToggleTheme: (originEl?: HTMLElement | null) => void;
   userEmail?: string;
   syncState?: CloudSyncState;
   onSyncNow?: () => void;
@@ -269,7 +269,7 @@ export function Sidebar({
         <div className="grid grid-cols-2 gap-1.5">
           <button
             type="button"
-            onClick={onToggleTheme}
+            onClick={(e) => onToggleTheme(e.currentTarget)}
             aria-label={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
             title={isDark ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
             className="tactile-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2 py-2 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"

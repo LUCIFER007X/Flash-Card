@@ -2,8 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { AudioEqualizer } from '@/components/AudioEqualizer';
 import {
   IconCheck,
-  IconEye,
-  IconEyeOff,
   IconHeadphones,
   IconNote,
   IconStar,
@@ -36,7 +34,6 @@ export function ListeningRecallCard({
   activeRate,
   audioSupported,
   onReveal,
-  onToggleReading,
   onSpeak,
   onToggleBookmark,
   onSaveNote,
@@ -259,18 +256,6 @@ export function ListeningRecallCard({
                 {isSlowSpeaking ? <AudioEqualizer size="sm" /> : <IconVolumeSlow size={15} />}
                 <span className="tabular-nums">0.7x</span>
               </button>
-
-              {hasReading && onToggleReading && (
-                <button
-                  type="button"
-                  onClick={onToggleReading}
-                  aria-pressed={showReading}
-                  className="tactile-press inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-                >
-                  {showReading ? <IconEyeOff size={14} /> : <IconEye size={14} />}
-                  <span>{showReading ? 'ซ่อนคำอ่าน' : 'แสดงคำอ่าน'}</span>
-                </button>
-              )}
             </div>
           </div>
 

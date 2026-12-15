@@ -2,8 +2,6 @@ import { useLayoutEffect, useRef, useState, type FormEvent, type MouseEvent } fr
 import { AudioEqualizer } from '@/components/AudioEqualizer';
 import {
   IconCheck,
-  IconEye,
-  IconEyeOff,
   IconNote,
   IconRotateCw,
   IconStar,
@@ -22,7 +20,7 @@ export interface Flashcard3DProps {
   activeRate: 1 | 0.7 | null;
   audioSupported: boolean;
   onFlip: () => void;
-  onToggleReading: () => void;
+  onToggleReading?: () => void;
   onSpeak: (text: string, rate: 1 | 0.7) => void;
   onToggleBookmark?: () => void;
   onSaveNote?: (note: string) => Promise<void> | void;
@@ -38,7 +36,6 @@ export function Flashcard3D({
   activeRate,
   audioSupported,
   onFlip,
-  onToggleReading,
   onSpeak,
   onToggleBookmark,
   onSaveNote,
@@ -204,20 +201,6 @@ export function Flashcard3D({
     </div>
   );
 
-  const renderReadingToggle = (tabIndex: number) =>
-    hasReading ? (
-      <button
-        type="button"
-        tabIndex={tabIndex}
-        onClick={stopAndRun(onToggleReading)}
-        aria-pressed={showReading}
-        className="tactile-press inline-flex min-h-[32px] items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface-alt)] px-2.5 py-1 text-xs font-medium text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
-      >
-        {showReading ? <IconEyeOff size={14} /> : <IconEye size={14} />}
-        <span>{showReading ? 'ซ่อนคำอ่าน' : 'แสดงคำอ่าน'}</span>
-      </button>
-    ) : null;
-
   const frontTabIndex = isFlipped ? -1 : 0;
   const backTabIndex = isFlipped ? 0 : -1;
 
@@ -324,9 +307,7 @@ export function Flashcard3D({
             </div>
 
             <div className="flex items-center gap-2">
-              {studyDirection === 'meaning-first' ? (
-                renderReadingToggle(backTabIndex)
-              ) : (
+              {studyDirection === 'word-first' && (
                 <div
                   className="flex items-center gap-2"
                   onClick={(e) => e.stopPropagation()}

@@ -109,7 +109,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: [
         'icons/icon.svg',
         'icons/icon-maskable.svg',
@@ -122,8 +122,8 @@ export default defineConfig({
         short_name: 'Flash-Card',
         description:
           'Personal Multi-Language Flashcard Web App — Local-First, Offline PWA with Day Packs & FSRS',
-        theme_color: '#F7F4EE',
-        background_color: '#F7F4EE',
+        theme_color: '#F5F7FB',
+        background_color: '#F5F7FB',
         display: 'standalone',
         start_url: basePath,
         scope: basePath,

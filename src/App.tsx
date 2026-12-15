@@ -75,7 +75,7 @@ const SettingsDrawer = lazy(() =>
   })),
 );
 import { useSlidingIndicator } from '@/hooks/useSlidingIndicator';
-import { useTheme } from '@/hooks/useTheme';
+import { runAnimatedThemeTransition, useTheme } from '@/hooks/useTheme';
 import {
   syncAllCatalogPacks,
   syncAllGrammarPacks,
@@ -574,11 +574,17 @@ export function App() {
     [setTheme, scheduleSync],
   );
 
-  const handleToggleTheme = useCallback(() => {
-    const nextTheme: ThemeName =
-      theme === 'mono-dark' ? 'kanso-light' : 'mono-dark';
-    void handleUpdateSettings({ theme: nextTheme });
-  }, [handleUpdateSettings, theme]);
+  const handleToggleTheme = useCallback(
+    (originEl?: HTMLElement | null) => {
+      const nextTheme: ThemeName =
+        theme === 'mono-dark' ? 'kanso-light' : 'mono-dark';
+      runAnimatedThemeTransition(originEl, () => {
+        setTheme(nextTheme);
+      });
+      void handleUpdateSettings({ theme: nextTheme });
+    },
+    [handleUpdateSettings, setTheme, theme],
+  );
 
   const handleUpdateLanguageVoice = useCallback(
     async (languageId: string, voiceURI: string | undefined) => {
