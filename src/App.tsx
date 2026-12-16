@@ -15,8 +15,11 @@ import {
   IconBookOpen,
   IconDatabase,
   IconLayers,
+  IconMoon,
+  IconPanelLeft,
   IconSettings,
   IconSparkles,
+  IconSun,
 } from '@/components/Icons';
 import { ProgressBar } from '@/components/ProgressBar';
 import { isCardDue, isMasteredCard } from '@/domain/srs';
@@ -251,7 +254,26 @@ export function App() {
   const snapshotReqIdRef = useRef(0);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem('flashcard-sidebar-collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const handleToggleSidebar = useCallback(() => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem('flashcard-sidebar-collapsed', next ? '1' : '0');
+      } catch {
+        // Ignore storage access errors
+      }
+      return next;
+    });
+  }, []);
   const [backupOpen, setBackupOpen] = useState(false);
   const [bulkImportOpen, setBulkImportOpen] = useState(false);
   const [quickAddState, setQuickAddState] = useState<{
@@ -532,6 +554,9 @@ export function App() {
 
   const handleSelectLanguage = useCallback(
     (languageId: string) => {
+      if (languageId === selectedLanguageIdRef.current) {
+        return;
+      }
       setViewTransitionClass('view-level-enter');
       selectedLanguageIdRef.current = languageId;
       setSelectedLanguageId(languageId);
@@ -679,6 +704,8 @@ export function App() {
           selectedLanguageId={selectedLanguage.id}
           levelSummariesByLang={levelSummariesByLang}
           selectedLevelId={selectedLevel.id}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={handleToggleSidebar}
           onSelectLanguage={handleSelectLanguage}
           onSelectLevel={handleSelectLevel}
           onOpenSettings={openSettingsDrawer}
@@ -710,6 +737,45 @@ export function App() {
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="px-4 pt-5 pb-3 md:px-8 md:pt-7 md:pb-4">
             <div className="mx-auto flex w-full max-w-5xl flex-col gap-3.5 sm:flex-row sm:items-end sm:justify-between">
+              <div className="flex min-w-0 items-start gap-2.5">
+                {sidebarCollapsed && (
+                  <div className="liquid-glass-pill hidden shrink-0 items-center gap-0.5 rounded-[12px] p-1 md:inline-flex">
+                    <button
+                      type="button"
+                      onClick={handleToggleSidebar}
+                      aria-label="เปิดแถบภาษาและระดับ"
+                      title="เปิดแถบภาษาและระดับ"
+                      className="tactile-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+                    >
+                      <IconPanelLeft size={16} />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={(e) => handleToggleTheme(e.currentTarget)}
+                      aria-label={theme === 'mono-dark' ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
+                      title={theme === 'mono-dark' ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
+                      className="tactile-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+                    >
+                      {theme === 'mono-dark' ? <IconSun size={15} /> : <IconMoon size={15} />}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={openSettingsDrawer}
+                      aria-label="เปิดการตั้งค่า"
+                      title="ตั้งค่า"
+                      className="tactile-press relative inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[var(--ink-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+                    >
+                      <IconSettings size={15} />
+                      {needsBackupReminder && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[var(--action-orange)]"
+                        />
+                      )}
+                    </button>
+                  </div>
+                )}
+
               {activeTab === 'alphabet' ? (
                 <div
                   key={`alphabet-${selectedLanguage.id}`}
@@ -752,6 +818,7 @@ export function App() {
                   </h1>
                 </div>
               )}
+              </div>
 
               {/* Apple Segmented Control with GPU Sliding Pill Indicator */}
               <nav

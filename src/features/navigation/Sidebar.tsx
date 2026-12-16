@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Language, ThemeName } from '../../domain/types';
 import {
   IconChevronRight,
@@ -5,6 +6,7 @@ import {
   IconLayers,
   IconLogOut,
   IconMoon,
+  IconPanelLeft,
   IconSettings,
   IconSun,
 } from '../../components/Icons';
@@ -17,6 +19,8 @@ export interface SidebarProps {
   selectedLanguageId: string;
   levelSummariesByLang: Record<string, LevelSummary[]>;
   selectedLevelId: string;
+  collapsed: boolean;
+  onToggleCollapse: () => void;
   onSelectLanguage: (languageId: string) => void;
   onSelectLevel: (languageId: string, levelId: string) => void;
   onOpenSettings: () => void;
@@ -34,6 +38,8 @@ export function Sidebar({
   selectedLanguageId,
   levelSummariesByLang,
   selectedLevelId,
+  collapsed,
+  onToggleCollapse,
   onSelectLanguage,
   onSelectLevel,
   onOpenSettings,
@@ -46,17 +52,21 @@ export function Sidebar({
   onSignOut,
 }: SidebarProps) {
   const isDark = theme === 'mono-dark';
+  const [foldedLangId, setFoldedLangId] = useState<string | null>(null);
 
   return (
     <aside
       aria-label="เมนูภาษาและระดับ"
-      className="liquid-glass !border-y-0 !border-l-0 hidden md:flex md:sticky md:top-0 md:h-screen w-[252px] shrink-0 flex-col text-[var(--ink-primary)]"
+      aria-hidden={collapsed}
+      inert={collapsed}
+      className={`liquid-glass !border-y-0 !border-l-0 hidden md:flex md:sticky md:top-0 md:h-dvh shrink-0 flex-col overflow-hidden text-[var(--ink-primary)] transition-[width,opacity] duration-250 ease-[var(--ease-out)] ${
+        collapsed
+          ? 'w-0 !border-r-0 opacity-0 pointer-events-none'
+          : 'w-[252px] opacity-100'
+      }`}
     >
-      <div className="flex items-center gap-2.5 px-4 pt-4 pb-3.5">
-        <span
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)]"
-          style={{ boxShadow: '0 2px 8px rgba(184, 66, 27, 0.24)' }}
-        >
+      <div className="flex w-[252px] items-center gap-2.5 px-4 pt-4 pb-3.5">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] bg-[var(--accent-primary)] text-[var(--btn-primary-fg)] shadow-sm">
           <IconLayers size={16} />
         </span>
         <div className="min-w-0 flex-1">
@@ -67,9 +77,18 @@ export function Sidebar({
             Local-First · Offline
           </div>
         </div>
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label="เก็บแถบด้านข้าง"
+          title="เก็บแถบด้านข้าง"
+          className="tactile-press inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-[var(--ink-hint)] hover:bg-[var(--bg-hover)] hover:text-[var(--ink-primary)]"
+        >
+          <IconPanelLeft size={16} />
+        </button>
       </div>
 
-      <nav className="min-h-0 flex-1 overflow-y-auto px-2.5 py-3">
+      <nav className="min-h-0 w-[252px] flex-1 overflow-y-auto px-2.5 py-3">
         <div className="mb-2 px-2 text-xs font-medium text-[var(--ink-hint)]">
           ภาษาและระดับ
         </div>
@@ -77,6 +96,7 @@ export function Sidebar({
         <ul className="space-y-1">
           {languages.map((language) => {
             const isSelectedLang = language.id === selectedLanguageId;
+            const isExpanded = isSelectedLang && foldedLangId !== language.id;
             const summaries = levelSummariesByLang[language.id] ?? [];
             const totalDueForLang = summaries.reduce(
               (acc, item) => acc + item.dueCards,
@@ -87,8 +107,15 @@ export function Sidebar({
               <li key={language.id}>
                 <button
                   type="button"
-                  onClick={() => onSelectLanguage(language.id)}
-                  aria-expanded={isSelectedLang}
+                  onClick={() => {
+                    if (isSelectedLang) {
+                      setFoldedLangId((prev) => (prev === language.id ? null : language.id));
+                    } else {
+                      setFoldedLangId(null);
+                      onSelectLanguage(language.id);
+                    }
+                  }}
+                  aria-expanded={isExpanded}
                   className={`tactile-press flex w-full cursor-pointer items-center gap-2.5 rounded-[var(--radius-sm)] border px-2.5 py-2 text-left transition-colors ${
                     isSelectedLang
                       ? 'border-transparent bg-[var(--accent-soft)] text-[var(--accent-primary)]'
@@ -114,7 +141,7 @@ export function Sidebar({
                     </span>
                   </span>
 
-                  {!isSelectedLang && totalDueForLang > 0 ? (
+                  {!isExpanded && totalDueForLang > 0 ? (
                     <span className="tabular-nums shrink-0 text-xs text-[var(--ink-hint)]">
                       {totalDueForLang}
                     </span>
@@ -122,17 +149,17 @@ export function Sidebar({
 
                   <span
                     className={`shrink-0 text-[var(--ink-hint)] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                      isSelectedLang ? 'rotate-90 text-[var(--ink-primary)]' : ''
+                      isExpanded ? 'rotate-90 text-[var(--ink-primary)]' : ''
                     }`}
                   >
                     <IconChevronRight size={15} />
                   </span>
                 </button>
 
-                <div className="accordion-grid" data-open={isSelectedLang}>
+                <div className="accordion-grid" data-open={isExpanded}>
                   <div className="accordion-inner">
                     <ul
-                      aria-hidden={!isSelectedLang}
+                      aria-hidden={!isExpanded}
                       className="mt-1 ml-3.5 space-y-1 border-l border-[var(--border-hairline)] pl-2.5 pb-1"
                     >
                       {summaries.length === 0 ? (
@@ -158,7 +185,7 @@ export function Sidebar({
                             <li key={summary.level.id}>
                               <button
                                 type="button"
-                                tabIndex={isSelectedLang ? 0 : -1}
+                                tabIndex={isExpanded ? 0 : -1}
                                 onClick={() =>
                                   onSelectLevel(language.id, summary.level.id)
                                 }
@@ -221,7 +248,7 @@ export function Sidebar({
         </ul>
       </nav>
 
-      <div className="space-y-2 border-t border-[var(--border-hairline)] p-2.5">
+      <div className="w-[252px] space-y-2 border-t border-[var(--border-hairline)] p-2.5">
         {userEmail && (
           <div className="flex items-center justify-between gap-1.5 rounded-[var(--radius-sm)] border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-1.5">
             <button

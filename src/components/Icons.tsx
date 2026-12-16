@@ -434,3 +434,12 @@ export function IconShuffle(props: IconProps) {
     </SvgIcon>
   );
 }
+
+export function IconPanelLeft(props: IconProps) {
+  return (
+    <SvgIcon {...props}>
+      <rect x="3" y="4" width="18" height="16" rx="2.5" />
+      <line x1="9" y1="4" x2="9" y2="20" />
+    </SvgIcon>
+  );
+}
